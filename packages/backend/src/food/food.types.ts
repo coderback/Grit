@@ -23,9 +23,15 @@ export interface NormalizedFood {
   // builds keep working; live Open Food Facts results have none of them.
   foodId?: string;
   kind?: 'generic' | 'branded' | 'dish' | 'user';
-  /** fdc | off | cofid | cnf | ciqual | fineli, or memory for Smart log's */
+  /**
+   * fdc | off | cofid | cnf | ciqual | fineli, user for a product a GRIT
+   * user added, or memory for Smart log's
+   */
   source?: string;
-  /** From a government table or a manufacturer's own data */
+  /**
+   * From a government table or a manufacturer's own data, or a product
+   * GRIT users added whose label two of them read the same
+   */
   verified?: boolean;
   basis?: 'measured' | 'label';
   /** Portions; labels carry no weight ("1 slice"), the app adds it */
@@ -34,6 +40,8 @@ export interface NormalizedFood {
   nutrients?: Partial<Record<NutrientCode, number>>;
   /** The user has logged it before, or Smart log remembers it */
   mine?: boolean;
+  /** Users reported its numbers; it's out of search until it's reviewed */
+  underReview?: boolean;
 }
 
 // OFF sometimes sends numbers as strings ("30"), so numeric fields accept both

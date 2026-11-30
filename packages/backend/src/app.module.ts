@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { FoodModule } from './food/food.module';
 import { MealParseModule } from './meal-parse/meal-parse.module';
+import { ContributionsModule } from './contributions/contributions.module';
 import { ExercisesModule } from './exercises/exercises.module';
 import { ActivityModule } from './activity/activity.module';
 import { HabitsModule } from './habits/habits.module';
@@ -45,6 +46,7 @@ import { UserThrottlerGuard } from './observability/throttler.guard';
     UsersModule,
     FoodModule,
     MealParseModule,
+    ContributionsModule,
     ExercisesModule,
     ActivityModule,
     HabitsModule,
