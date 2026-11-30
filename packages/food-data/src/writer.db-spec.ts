@@ -182,6 +182,54 @@ describe('writing foods', () => {
     expect(await versions('off_test-0001')).toBe(before);
   });
 
+  it("keeps GRIT's quality adjustment when the source's own figure changes", async () => {
+    await writeFoods(client, [rec({ externalId: 'test-0201', quality: 0.5 })]);
+    // The backend lowered it by 0.2 (say, users reported it)
+    await client.query(
+      `UPDATE foods SET quality = 0.3 WHERE id = 'off_test-0201'`,
+    );
+    await writeFoods(client, [rec({ externalId: 'test-0201', quality: 0.6 })]);
+    const { rows } = await client.query<{
+      quality: number;
+      sourceQuality: number;
+    }>(`SELECT quality, "sourceQuality" FROM foods WHERE id = 'off_test-0201'`);
+    expect(rows[0].sourceQuality).toBeCloseTo(0.6);
+    expect(rows[0].quality).toBeCloseTo(0.4);
+  });
+
+  it("a user's product takes Open Food Facts' values when the import brings it", async () => {
+    // Added by a GRIT user after a barcode miss (see the backend's contributions)
+    await writeFoods(client, [
+      rec({
+        source: 'user',
+        externalId: '5000000000107',
+        name: 'Test crackers',
+        barcodes: ['5000000000107'],
+        nutrients: { kcal: 430, protein_g: 9, carbs_g: 70, fat_g: 12 },
+        quality: 0.4,
+      }),
+    ]);
+    await writeFoods(client, [
+      rec({
+        externalId: 'test-0202',
+        name: 'Test Crackers Original',
+        barcodes: ['5000000000107'],
+        nutrients: { kcal: 433, protein_g: 9.2, carbs_g: 70, fat_g: 12.1 },
+      }),
+    ]);
+    const { rows } = await client.query(
+      `SELECT f.id, f.source, f.name FROM foods f
+       JOIN food_barcodes b ON b."foodId" = f.id WHERE b.code = '5000000000107'`,
+    );
+    expect(rows).toEqual([
+      {
+        id: 'user_5000000000107',
+        source: 'off',
+        name: 'Test Crackers Original',
+      },
+    ]);
+  });
+
   it('treats two records with the same barcode in one batch as one food', async () => {
     const stats = await writeFoods(client, [
       rec({

@@ -169,10 +169,10 @@ WHERE s.stage_id = w.stage_id`,
 
   foods: `
 INSERT INTO foods (id, name, brand, kind, category, ingredients, countries,
-  quality, verified, source, "searchText", "coreText", "imageUrl", popularity,
-  "updatedAt")
+  quality, "sourceQuality", verified, source, "searchText", "coreText",
+  "imageUrl", popularity, "updatedAt")
 SELECT food_id, name, brand, kind, category, ingredients, countries,
-  quality, verified, source, search_text,
+  quality, quality, verified, source, search_text,
   -- Generic foods and dishes are always searched in full (the core);
   -- products join it once someone logs or scans them
   CASE WHEN kind <> 'branded' THEN search_text END,
@@ -181,7 +181,13 @@ FROM s_food WHERE owns
 ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name, brand = EXCLUDED.brand, kind = EXCLUDED.kind,
   category = EXCLUDED.category, ingredients = EXCLUDED.ingredients,
-  countries = EXCLUDED.countries, quality = EXCLUDED.quality,
+  countries = EXCLUDED.countries,
+  -- quality is the source's figure adjusted by what GRIT's users found
+  -- (the backend's food-quality.ts): it follows the source's changes and
+  -- keeps the adjustment
+  quality = LEAST(1, GREATEST(0,
+    foods.quality + EXCLUDED."sourceQuality" - foods."sourceQuality")),
+  "sourceQuality" = EXCLUDED."sourceQuality",
   verified = EXCLUDED.verified, source = EXCLUDED.source,
   "searchText" = EXCLUDED."searchText",
   "coreText" = CASE WHEN EXCLUDED.kind <> 'branded' OR foods."coreText" IS NOT NULL
@@ -189,11 +195,11 @@ ON CONFLICT (id) DO UPDATE SET
   "imageUrl" = EXCLUDED."imageUrl",
   "updatedAt" = now()
 WHERE (foods.name, foods.brand, foods.kind, foods.category, foods.ingredients,
-       foods.countries, foods.quality, foods.verified, foods.source,
+       foods.countries, foods."sourceQuality", foods.verified, foods.source,
        foods."searchText", foods."coreText", foods."imageUrl")
   IS DISTINCT FROM
       (EXCLUDED.name, EXCLUDED.brand, EXCLUDED.kind, EXCLUDED.category,
-       EXCLUDED.ingredients, EXCLUDED.countries, EXCLUDED.quality,
+       EXCLUDED.ingredients, EXCLUDED.countries, EXCLUDED."sourceQuality",
        EXCLUDED.verified, EXCLUDED.source, EXCLUDED."searchText",
        CASE WHEN EXCLUDED.kind <> 'branded' OR foods."coreText" IS NOT NULL
             THEN EXCLUDED."searchText" END,

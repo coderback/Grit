@@ -230,7 +230,12 @@ required, implausible values dropped), copied into temporary tables with
 - a record is matched to its food by `(source, externalId)`, then by
   barcode (GTIN-13), so a product from USDA and OFF is one food;
 - the best source's values are shown: government tables, then USDA
-  Branded, then OFF; the others add barcodes, names and a source row;
+  Branded, then OFF, then a product a GRIT user added (Phase 8, source
+  `user`, never imported); the others add barcodes, names and a source row;
+- a record's `quality` is written as the food's `sourceQuality`. The
+  food's `quality` is the backend's score (Phase 8, `food-quality.service.ts`):
+  it starts at the source's figure, and when that changes the score moves
+  by the same amount, keeping what GRIT's users added to it;
 - rows are only written when something changed, so **a second run of the
   same data changes nothing** (the final counts are all 0 apart from
   `read`/`skipped`), and a re-run after a failure picks up where it stopped.
