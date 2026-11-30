@@ -17,11 +17,14 @@ export const SOURCES = [
 ] as const;
 export type SourceId = (typeof SOURCES)[number];
 
+/** Products GRIT users added after a barcode miss (Phase 8): never imported. */
+export const USER_SOURCE = 'user';
+
 export type FoodKind = 'generic' | 'branded' | 'dish';
 
 /** One food as a source describes it, before cleaning. Values per 100 g. */
 export interface FoodRecord {
-  source: SourceId;
+  source: SourceId | typeof USER_SOURCE;
   externalId: string;
   /** When the source last changed this row: its release date or last edit */
   fetchedAt: Date;
@@ -64,9 +67,10 @@ export interface CleanRecord extends Required<
 /**
  * Which source's values a food shows when several describe it: government
  * tables first, then USDA's branded products (from manufacturers), then
- * Open Food Facts (crowd-sourced).
+ * Open Food Facts (crowd-sourced), then a product one GRIT user added.
  */
 export function rankOf(source: string, kind: string) {
+  if (source === USER_SOURCE) return 0;
   if (source === 'off') return 1;
   if (source === 'fdc' && kind === 'branded') return 2;
   return 3;
@@ -74,10 +78,13 @@ export function rankOf(source: string, kind: string) {
 
 /** The SQL twin of rankOf, for a row of `foods`. */
 export const RANK_SQL = (alias: string) =>
-  `(CASE WHEN ${alias}.source = 'off' THEN 1 WHEN ${alias}.source = 'fdc' AND ${alias}.kind = 'branded' THEN 2 ELSE 3 END)`;
+  `(CASE WHEN ${alias}.source = '${USER_SOURCE}' THEN 0 WHEN ${alias}.source = 'off' THEN 1 WHEN ${alias}.source = 'fdc' AND ${alias}.kind = 'branded' THEN 2 ELSE 3 END)`;
 
 /** A food's id: stable, so re-imports and other environments agree. */
-export function foodIdOf(source: SourceId, externalId: string) {
+export function foodIdOf(
+  source: SourceId | typeof USER_SOURCE,
+  externalId: string,
+) {
   return `${source}_${externalId.replace(/[^A-Za-z0-9-]+/g, '-')}`;
 }
 

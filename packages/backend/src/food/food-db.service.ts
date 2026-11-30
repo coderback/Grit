@@ -198,9 +198,11 @@ export class FoodDbService {
         : Prisma.sql`${key} OPERATOR(extensions.<%) ${column}`;
     const core = matchOn(Prisma.sql`f."coreText"`);
     const all = matchOn(Prisma.sql`f."searchText"`);
+    // Foods held for review (repeated reports) or removed by a reviewer
+    // aren't searchable
     const kinds = opts.kinds?.length
-      ? Prisma.sql`AND f.kind IN (${Prisma.join(opts.kinds)})`
-      : Prisma.empty;
+      ? Prisma.sql`AND f.status = 'active' AND f.kind IN (${Prisma.join(opts.kinds)})`
+      : Prisma.sql`AND f.status = 'active'`;
     const mine = opts.userId
       ? Prisma.sql`
           SELECT "foodId" FROM food_logs
@@ -326,12 +328,16 @@ export class FoodDbService {
     return food ? toNormalized(food, true) : null;
   }
 
-  /** A scanned code, as written or (for 8 digits) as an expanded UPC-E. */
+  /**
+   * A scanned code, as written or (for 8 digits) as an expanded UPC-E. A
+   * food held for review is still found, marked `underReview`; one a
+   * reviewer removed isn't.
+   */
   async byBarcode(code: string) {
     const codes = barcodeCandidates(code);
     if (!codes.length) return null;
     const hits = await this.prisma.foodBarcode.findMany({
-      where: { code: { in: codes } },
+      where: { code: { in: codes }, food: { status: { not: 'removed' } } },
       include: { food: { include: FOOD_PARTS } },
     });
     // The code as written wins over the UPC-E reading
@@ -362,19 +368,22 @@ export class FoodDbService {
   }
 
   /**
-   * Saves a food found outside the database (a barcode looked up live), so
-   * the next lookup is local. Returns null when it isn't worth keeping (no
-   * name or calories). If another request saved it first, returns that.
+   * Saves a food found outside the database (a barcode looked up live, or a
+   * product a user added), so the next lookup is local. Returns null when
+   * it isn't worth keeping (no name or calories). If another request saved
+   * it first, returns that.
    */
-  async saveRecord(record: FoodRecord) {
+  async saveRecord(record: FoodRecord, opts: { addedById?: string } = {}) {
     const clean = cleanRecord(record);
     if (!clean) return null;
     const existing = clean.barcodes.length
       ? await this.prisma.foodBarcode.findFirst({
           where: { code: { in: clean.barcodes } },
-          select: { foodId: true },
+          select: { foodId: true, food: { select: { status: true } } },
         })
       : null;
+    // A reviewer removed the food with this barcode: it isn't brought back
+    if (existing?.food.status === 'removed') return null;
     if (existing) return this.byId(existing.foodId);
 
     try {
@@ -388,12 +397,14 @@ export class FoodDbService {
           ingredients: clean.ingredients,
           countries: clean.countries,
           quality: clean.quality,
+          sourceQuality: clean.quality,
           verified: clean.verified,
           source: clean.source,
           searchText: clean.searchText,
           // A product someone scanned is one people have: always searchable
           coreText: clean.searchText,
           imageUrl: clean.imageUrl,
+          addedById: opts.addedById,
           barcodes: { create: clean.barcodes.map((code) => ({ code })) },
           servings: { create: clean.servings },
           nutrients: {
@@ -476,7 +487,14 @@ export class FoodDbService {
 export function toNormalized(
   food: Pick<
     FoodWithParts,
-    'id' | 'name' | 'brand' | 'kind' | 'source' | 'verified' | 'imageUrl'
+    | 'id'
+    | 'name'
+    | 'brand'
+    | 'kind'
+    | 'source'
+    | 'verified'
+    | 'imageUrl'
+    | 'status'
   > & {
     servings: FoodWithParts['servings'];
     nutrients: FoodWithParts['nutrients'];
@@ -519,6 +537,7 @@ export function toNormalized(
     verified: food.verified,
     ...(basis === 'measured' || basis === 'label' ? { basis } : {}),
     servings,
+    ...(food.status === 'review' ? { underReview: true } : {}),
   };
   if (withNutrients) {
     out.nutrients = Object.fromEntries(

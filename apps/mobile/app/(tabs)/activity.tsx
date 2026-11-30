@@ -23,6 +23,7 @@ import { LowNutrientsCard } from '@/components/stats/LowNutrientsCard';
 import { LogWeightSheet } from '@/components/stats/LogWeightSheet';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { Colors } from '@/constants/colors';
+import { verifiedShareText } from '@/lib/foodTrust';
 import { addDaysStr, dayLabel, localDateStr, weekLabel, weekStartStr } from '@/lib/date';
 
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -160,6 +161,8 @@ export default function ActivityScreen() {
     today: d.date === today,
   }));
   const loggedDays = (foodWeek?.days ?? []).filter(d => d.entries > 0);
+  // "92% of this week's logs are verified" (Phase 8)
+  const verifiedShare = verifiedShareText(foodWeek?.logs, foodWeek?.verifiedLogs);
   const avgCalories = loggedDays.length
     ? Math.round(loggedDays.reduce((s, d) => s + d.calories, 0) / loggedDays.length)
     : 0;
@@ -237,6 +240,11 @@ export default function ActivityScreen() {
             )}
           </View>
           {calData.length > 0 && <LineChart data={calData} goalVal={calorieGoal} color={Colors.orange} gradId="calGrad" />}
+          {verifiedShare && (
+            <Text style={{ fontSize: 12, color: Colors.teal, fontFamily: 'DMSans-Medium', marginTop: 6 }} accessibilityHint="Verified foods come from a government table, the manufacturer, or a label two GRIT users read the same">
+              ✓ {verifiedShare}
+            </Text>
+          )}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
             {calData.map(d => (
               <Text key={d.label} style={{ flex: 1, fontSize: 10, color: d.today ? Colors.orange : Colors.muted, fontFamily: d.today ? 'DMSans-Bold' : 'DMSans-Regular', textAlign: 'center' }}>

@@ -305,17 +305,80 @@ before the app: the app sends new fields that older backends reject.
 - Deltas never say which Open Food Facts products were deleted; a monthly
   full reconcile from the export would.
 
-## Phases 8–9 (planned)
+## Phase 8 — Data quality and regional foods (in progress)
+
+8.1 and 8.2 are built. 8.3 (regional foods) waits for search data or a
+chosen region (see the plan).
+
+- **Adding missing products (8.1):**
+  - after a barcode miss, the scanner offers "Add it": photograph the
+    nutrition label (and optionally the ingredients), and the label is read
+    into a form to check, per 100 g. A label with only a per-serving
+    column is scaled. Or type the numbers in. Reading uses one of the
+    day's 30 AI readings and needs the AI consent; the photos aren't kept;
+  - automatic checks: energy within 15% of 4·protein + 4·carbs + 9·fat
+    (with fibre at 2 kcal/g or without, whichever is closer; 10 kcal of
+    slack for foods with almost none), every value within physical
+    limits, sugars and saturates within their totals, and the serving's
+    energy matching the per-100 g values;
+  - a product that passes is added for everyone, labelled "Unverified"
+    and ranked lower. One that fails isn't added: the user fixes the
+    numbers or logs it just for themselves;
+  - a second user's reading of the same label that agrees (energy within
+    10%, macros within 10% or 1.5 g) marks it verified. The log sheet
+    offers "Have the pack? Check the label" on unverified products;
+  - the person who added a product can correct it until it's verified;
+  - "Report a problem" on any database food. A differing reading counts as
+    a report. Two reports from different users (three for government and
+    manufacturer data) hold a food out of search until it's reviewed;
+    barcode scans still find it, marked as being checked;
+  - 20 products and 20 reports a day per user; shops' own codes (loose
+    produce, deli counters) and pro-eating-disorder names are refused;
+  - sharing with Open Food Facts: product details only, never the user's.
+    The toggle starts from Settings → Privacy → "Share products I add with
+    Open Food Facts", which is off by default.
+- **Quality and duplicates (8.2):**
+  - each food's quality score (0–1, used in search ranking) is its
+    source's own figure (now kept apart, as `sourceQuality`) adjusted by
+    agreeing readings (+0.15 each, two at most), energy that doesn't add up
+    (−0.2), product data over 3 years old (−0.1), open reports (−0.1 each,
+    three at most) and how often users changed the numbers after logging
+    (up to −0.1, from 10 logs, counting only users who allowed "Improve
+    GRIT's food data"). Re-imports keep the adjustment;
+  - duplicates among branded products: same brand, close names (trigram
+    similarity) and close values. The same brand and name with nearly
+    the same values merge straight away; likely ones go to a review list.
+    A merge keeps the better source's values and every barcode, name,
+    serving, source, log, favourite and reading;
+  - the review list for the people in `ADMIN_USER_IDS`
+    (`GET /admin/food-review`): merge or keep apart duplicates, and
+    restore or remove reported foods. A removed food is gone from search
+    and barcode lookups too;
+  - nightly at 03:17 UTC: duplicates among products added or changed in
+    the last day (5,000 at most a night), every food's quality score, and
+    retries of products waiting to go to Open Food Facts;
+  - Stats shows "92% of this week's logs are verified".
+
+**After deploying Phase 8.1–8.2:** apply the migration to Supabase, then
+deploy the backend before the app. Set `ADMIN_USER_IDS` to your Supabase
+user id to use the review list. Products are shared with Open Food Facts
+only once `OFF_USER_ID` and `OFF_PASSWORD` (an Open Food Facts account for
+GRIT) are set; until then consented products wait, and the last week's
+are retried nightly. The app needs a new build for the "Add it" flow.
+
+**Not done yet in Phase 8:**
+- 8.3, regional foods: production has no search events yet to pick a
+  region from.
+- The review list is an API, not a screen.
+- Agreement compares energy and macros only, so a reading that agrees on
+  those but not on sugars or sodium still verifies.
+
+## Phase 9 (planned)
 
 See [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped by the
 research in
 [`reports/GRIT health fitness nutrition moat.md`](../reports/GRIT%20health%20fitness%20nutrition%20moat.md).
-Ordered from easiest to hardest, each phase is released on its own:
 
-- **Phase 8 — Data quality and regional foods (about 3 weeks):**
-  label-photo contributions with checks and verification, quality scores,
-  merging duplicates, and regional dishes, names and units where users'
-  searches miss.
 - **Phase 9 — ML and research (about 5 weeks):**
   - nutrition: the name matcher, portion defaults, the micronutrient
     estimator and a public accuracy page;
@@ -352,6 +415,12 @@ Ordered from easiest to hardest, each phase is released on its own:
   `EXPO_ACCESS_TOKEN` on the server if push security is turned on for
   the Expo project. Crash reports go to the backend logs; add Sentry
   later if you want dashboards and alerting.
+- Food review list (Phase 8): set `ADMIN_USER_IDS` on the server to your
+  Supabase user id (comma-separated for more people).
+- Sharing products with Open Food Facts (Phase 8): create an Open Food
+  Facts account for GRIT and set `OFF_USER_ID` and `OFF_PASSWORD` on the
+  server. Optionally point `OFF_WRITE_URL` at
+  `https://world.openfoodfacts.net` (their test server) first.
 - Railway: confirm the health check uses `/health` (set in
   `railway.toml`) and optionally set `CORS_ORIGINS` to the web app's URL.
 - Password reset: add `grit://reset-password` (and the web app's

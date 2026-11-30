@@ -592,12 +592,18 @@ export class FoodService {
         proteinG: true,
         carbsG: true,
         fatG: true,
+        food: { select: { verified: true } },
       },
     });
 
     return {
       weekStart: monday,
       weekEnd: days[6],
+      // "92% of this week's logs are verified": logged from a food whose
+      // numbers come from a government table, the manufacturer, or a label
+      // two users read the same
+      logs: logs.length,
+      verifiedLogs: logs.filter((l) => l.food?.verified).length,
       days: days.map((date) => {
         const dayLogs = logs.filter(
           (l) => localDateOf(l.loggedAt, offset) === date,

@@ -102,6 +102,9 @@ model User {
   foodMemories      FoodMemory[]
   notifications     Notification[]         @relation("recipient")
   notificationsSent Notification[]         @relation("actor")
+  foodsAdded        Food[]                 @relation("foodsAdded")
+  foodSubmissions   FoodSubmission[]
+  foodReports       FoodReport[]
 
   @@map("users")
 }
@@ -609,47 +612,63 @@ model HealthMetric {
 }
 
 // ── GRIT's food database (Phase 7) ───────────────────────────────────────────
-// Shared by everyone and filled by the importers in packages/food-data, not
-// by users. Nutrients are per 100 g, in the units listed in
-// src/food/nutrients.ts.
+// Shared by everyone and filled by the importers in packages/food-data, and
+// (Phase 8) by products GRIT users add after a barcode miss. Nutrients are
+// per 100 g, in the units listed in src/food/nutrients.ts.
 
 // One food, however many products and sources describe it
 model Food {
-  id          String   @id @default(cuid())
-  name        String
-  brand       String?
+  id            String   @id @default(cuid())
+  name          String
+  brand         String?
   // generic | branded | dish | restaurant | user
-  kind        String
-  category    String?
+  kind          String
+  category      String?
   // As printed, for branded foods
-  ingredients String?
+  ingredients   String?
   // Where it's sold or which national table lists it, e.g. ["gb", "us"]
-  countries   String[]
-  // 0–1: how complete and trustworthy the entry is
-  quality     Float    @default(0)
+  countries     String[]
+  // 0–1, used in search ranking: the source's quality adjusted by what
+  // GRIT's users found (see src/food/food-quality.ts)
+  quality       Float    @default(0)
+  // 0–1: the source's own view of the entry (how complete, how trusted).
+  // Written by the importers; quality is worked out from it
+  sourceQuality Float    @default(0)
   // How many times GRIT users have logged it
-  popularity  Int      @default(0)
-  // From a government table or a manufacturer's own data
-  verified    Boolean  @default(false)
-  // The source whose values are shown: fdc | off | cofid | cnf | ciqual | fineli
-  source      String
+  popularity    Int      @default(0)
+  // From a government table or a manufacturer's own data, or a product
+  // GRIT users added whose label two users read the same
+  verified      Boolean  @default(false)
+  // The source whose values are shown: fdc | off | cofid | cnf | ciqual |
+  // fineli, or user for a product a GRIT user added
+  source        String
+  // active, or review: held out of search after repeated reports until
+  // someone reviews it
+  status        String   @default("active")
+  // The user who added it, for products GRIT users added
+  addedById     String?
   // Lowercased, accent-free name, brand and other names, for search
-  searchText  String
+  searchText    String
   // The same, for foods always searched in full: generic foods and dishes,
   // and products GRIT users have logged or scanned. Null for the long tail
   // of products, which a search only samples (see FoodDbService.search)
-  coreText    String?
-  imageUrl    String?
-  updatedAt   DateTime @updatedAt
+  coreText      String?
+  imageUrl      String?
+  updatedAt     DateTime @updatedAt
 
-  barcodes  FoodBarcode[]
-  servings  FoodServing[]
-  nutrients FoodNutrient[]
-  names     FoodName[]
-  sources   FoodSource[]
-  logs      FoodLog[]
-  memories  FoodMemory[]
-  favorites FavoriteFood[]
+  barcodes    FoodBarcode[]
+  servings    FoodServing[]
+  nutrients   FoodNutrient[]
+  names       FoodName[]
+  sources     FoodSource[]
+  logs        FoodLog[]
+  memories    FoodMemory[]
+  favorites   FavoriteFood[]
+  addedBy     User?            @relation("foodsAdded", fields: [addedById], references: [id], onDelete: SetNull)
+  submissions FoodSubmission[]
+  reports     FoodReport[]
+  duplicates  FoodDuplicate[]  @relation("duplicate")
+  duplicateOf FoodDuplicate[]  @relation("duplicateOther")
 
   @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
   @@index([coreText(ops: raw("gin_trgm_ops"))], type: Gin)
@@ -717,7 +736,7 @@ model FoodName {
 model FoodSource {
   id         String   @id @default(cuid())
   foodId     String
-  // fdc | off | cofid | cnf | ciqual | fineli
+  // fdc | off | cofid | cnf | ciqual | fineli, or user (the barcode)
   source     String
   externalId String
   // When the source last changed this row (its release date, or the
@@ -728,4 +747,82 @@ model FoodSource {
   @@unique([source, externalId])
   @@index([foodId])
   @@map("food_sources")
+}
+
+// ── Contributions and data quality (Phase 8) ────────────────────────────────
+
+// A product label a user read in: after a barcode miss, or to check a
+// product another user added. The photos aren't kept, only what the user
+// confirmed.
+model FoodSubmission {
+  id           String    @id @default(cuid())
+  userId       String
+  // GTIN-13
+  barcode      String
+  // The food it added or was compared with; null when it failed the checks
+  foodId       String?
+  name         String
+  brand        String?
+  // Per 100 g, as confirmed, by nutrient code: { "kcal": 250, "fat_g": 9 }
+  nutrients    Json
+  servingLabel String?
+  servingGrams Float?
+  ingredients  String?
+  // The automatic checks it failed (see src/food/label-checks.ts)
+  problems     String[]
+  // added (a new food) | agreed | differs (with the food's values) | failed
+  outcome      String
+  // The user agreed to share it with Open Food Facts, and when it was sent
+  shareOff     Boolean   @default(false)
+  sharedAt     DateTime?
+  createdAt    DateTime  @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food Food? @relation(fields: [foodId], references: [id], onDelete: SetNull)
+
+  @@index([barcode])
+  @@index([foodId])
+  @@index([userId, createdAt])
+  @@map("food_submissions")
+}
+
+// "These numbers are wrong": one per user and food
+model FoodReport {
+  id         String    @id @default(cuid())
+  userId     String
+  foodId     String
+  // wrong_values | wrong_product | not_food | other
+  reason     String
+  note       String?
+  createdAt  DateTime  @default(now())
+  // When a reviewer dealt with it
+  resolvedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food Food @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, foodId])
+  @@index([foodId])
+  @@map("food_reports")
+}
+
+// Two foods that look like the same product, for a reviewer to merge or
+// keep apart (close matches are merged straight away)
+model FoodDuplicate {
+  id        String   @id @default(cuid())
+  // The pair, with foodId < otherId
+  foodId    String
+  otherId   String
+  // 0–1: how alike they are
+  score     Float
+  // open | distinct (a reviewer kept them apart)
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+
+  food  Food @relation("duplicate", fields: [foodId], references: [id], onDelete: Cascade)
+  other Food @relation("duplicateOther", fields: [otherId], references: [id], onDelete: Cascade)
+
+  @@unique([foodId, otherId])
+  @@index([otherId])
+  @@map("food_duplicates")
 }
