@@ -10,7 +10,8 @@ import {
 import { MIN_SEARCH_LENGTH, useFoodSearch, type NormalizedFood } from '@/hooks/useFoodLog';
 import { recordSearch } from '@/lib/searchEvents';
 import { searchServing } from '@/lib/servings';
-import { VerifiedPill } from '@/components/food/VerifiedPill';
+import { UnverifiedPill, VerifiedPill } from '@/components/food/VerifiedPill';
+import { isUnverifiedUserFood } from '@/lib/foodTrust';
 import { Colors } from '@/constants/colors';
 
 /** Wait this long after the last keystroke before searching */
@@ -52,7 +53,7 @@ export function FoodSearchBar({ onSelect }: FoodSearchBarProps) {
           accessibilityLabel={[
             item.name,
             item.brand,
-            item.verified ? 'verified' : null,
+            item.verified ? 'verified' : isUnverifiedUserFood(item) ? 'unverified' : null,
             serving ? `${serving}, ${kcal} kcal` : `${kcal} kcal per 100 g`,
           ].filter(Boolean).join(', ')}
           onPress={() => {
@@ -86,6 +87,7 @@ export function FoodSearchBar({ onSelect }: FoodSearchBarProps) {
                 {item.name}
               </Text>
               {item.verified === true && <VerifiedPill />}
+              {isUnverifiedUserFood(item) && <UnverifiedPill />}
             </View>
             {!!sub && (
               <Text

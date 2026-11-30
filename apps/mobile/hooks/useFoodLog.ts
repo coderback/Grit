@@ -84,10 +84,12 @@ export interface NormalizedFood {
   /** A food from GRIT's database (absent on live Open Food Facts results) */
   foodId?: string;
   kind?: 'generic' | 'branded' | 'dish' | 'user';
-  /** fdc, off, cofid, cnf, ciqual, fineli or memory */
+  /** fdc, off, cofid, cnf, ciqual, fineli, user (added by a GRIT user) or memory */
   source?: string;
-  /** From a government table or the manufacturer's own data */
+  /** From a government table or the manufacturer's own data, or a label two users read the same */
   verified?: boolean;
+  /** Users reported its numbers; it's out of search until someone checks it */
+  underReview?: boolean;
   basis?: 'measured' | 'label';
   servings?: FoodServing[];
   /** Per 100 g; only from a barcode or item lookup, not from search */
@@ -112,7 +114,8 @@ export interface FoodWeekDay extends MacroTotals {
 
 /** Calories and macros per day for the week containing `date` (default: this week). */
 export function useFoodWeek(date?: string) {
-  return useQuery<{ weekStart: string; weekEnd: string; days: FoodWeekDay[] }>({
+  // logs and verifiedLogs: this week's logs, and those from verified foods (Phase 8)
+  return useQuery<{ weekStart: string; weekEnd: string; days: FoodWeekDay[]; logs?: number; verifiedLogs?: number }>({
     queryKey: ['food-week', date ?? 'current'],
     queryFn: () => api.get('/food-logs/week', { params: { date } }).then((r) => r.data),
   });

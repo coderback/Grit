@@ -22,8 +22,8 @@ that carry no health data.
 |---|---|---|
 | Supabase (auth, storage) | Sign-in details; profile photos (public bucket) | Service provider. No health data except what's in the database it hosts |
 | Expo push service (`expo-notifications`) | Push tokens and the text of each push | **Watch:** push text includes streak counts, the weekly summary (workouts, active minutes, days with food logged) and coach check-ins ("No meals logged for 3 days"). Expo is a service provider, but see recommendation below |
-| Azure OpenAI (backend `openai` client) | Meal text and photos, coach chats with a summary of the user's logs | Only after the AI consent in the app; see section 2 |
-| Open Food Facts (backend) | Search terms and barcodes, from the server, with no user identity | Fine |
+| Azure OpenAI (backend `openai` client) | Meal text and photos, coach chats with a summary of the user's logs, and (Phase 8) photos of a product's nutrition label and ingredients | Only after the AI consent in the app; see section 2. GRIT doesn't keep the label photos |
+| Open Food Facts (backend) | Search terms and barcodes, from the server, with no user identity. Since Phase 8, products a user added, if they chose to share them: name, brand, serving, label values and ingredients, under GRIT's account, never the user's identity | Fine |
 | Apple HealthKit / Health Connect (`@kingstinct/react-native-healthkit`, `react-native-health-connect`) | Read on the phone, sent only to GRIT's backend. If the user turns it on, GRIT writes logged meals (calories, macros, caffeine) back to the phone's health app | Fine; no HealthKit data in iCloud or used for ads |
 | AsyncStorage and React Query persistence (`@react-native-async-storage/async-storage`, `@tanstack/*-persist*`), Phase 6 | The workout in progress, finished workouts waiting for a connection, and the cached plan, on the phone only | Fine; nothing leaves the phone. Cleared from the cache on sign-out; a waiting workout is only sent for the account it belongs to |
 | Expo modules (camera, image picker, haptics, fonts, secure store, …) | Nothing leaves the phone | Fine |
@@ -98,15 +98,25 @@ Facebook SDK, PostHog and so on).
 | **Pro-eating-disorder names:** display names and challenge names containing terms like "thinspo" or "proana" are refused, also when split up ("thin-spo") | `common/safety.ts`, `users.service.ts`, `challenges.service.ts` |
 | **Cycle data (Phase 6):** menstrual flow and period days are read only with their own consent (Settings → Health data), off by default. Turning it off deletes what was imported. Cycle data never appears in the feed or challenges, never reaches the coach's context, and notes about it are never kept in coach memory (the model is told not to, and a word filter drops any it proposes). No third-party code runs on its screen | `health.service.ts`, `users.service.ts`, `ai.service.ts`, `coach-memory.ts`, `settings/health.tsx` |
 | **Health data in other users' view:** a workout logged set by set shows in the feed as counts only (sets and PRs), never weights | `social.service.ts` |
-| **Separate data permissions**, all off by default: improving food data, training on health data, training on workout data, and sharing products with Open Food Facts. Since Phase 7, "Improve GRIT's food data" decides whether a user's logs count toward a food's popularity, which shapes everyone's search ranking. The others record the user's choice for when GRIT uses them | Settings → Privacy, `food.service.ts` |
+| **Separate data permissions**, all off by default: improving food data, training on health data, training on workout data, and sharing products with Open Food Facts. Since Phase 7, "Improve GRIT's food data" decides whether a user's logs count toward a food's popularity, and since Phase 8 toward its quality score (how often users corrected it); both shape everyone's search ranking. Since Phase 8, "Share products I add with Open Food Facts" is the starting choice on each product a user adds, which they can change per product. Training on health and workout data records the user's choice for when GRIT uses it | Settings → Privacy, `food.service.ts`, `food-quality.service.ts`, `contributions.service.ts` |
 | **Nutrient wording (Phase 7):** nutrients are "low" or a "good source", never "deficient" or anything diagnostic. Only finished days that were logged fully enough are judged, and only on nutrients most of the day's calories carry, so missing data is never read as low. The coach suggests everyday foods that fit the user's diet, never supplements, and the "running low" check-in isn't sent to users who answered yes to the eating-disorder question. Targets are US Dietary Reference Intakes; the Nutrients screen says they don't cover pregnancy or breastfeeding | `nutrients/`, `ai.service.ts`, `coach-checkins.ts`, `app/nutrients.tsx` |
 
 **To review with a dietitian:** the floors and the loss-rate cap are the
 clinical rules of thumb from the research, not law.
 
-**Not covered yet:** GRIT's feed has no free-text posts or comments, so
-names are the only user-written text other people see. If posts or comments
-are added, they need the same check plus reporting.
+**User-added products (Phase 8):** the names, brands and ingredients of
+products users add are the other user-written text other people see.
+Names and brands get the same pro-eating-disorder check as display names,
+and any database food can be reported ("Report a problem" on the log
+sheet). Two reports from different users (three for government or
+manufacturer data) take a food out of search until someone on the review
+list (`ADMIN_USER_IDS`) restores or removes it. Adding and reporting are
+each limited to 20 a day per user. A product only reaches other users once
+it passes the automatic checks, and stays labelled "Unverified" until a
+second user's reading of the label agrees.
+
+**Not covered yet:** GRIT's feed has no free-text posts or comments. If
+they are added, they need the same check plus reporting.
 
 ---
 

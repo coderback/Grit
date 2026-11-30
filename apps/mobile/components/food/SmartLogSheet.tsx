@@ -2,8 +2,6 @@ import React, { useRef, useState } from 'react';
 import { View, Text, Pressable, Image, Platform, ActivityIndicator } from 'react-native';
 import BottomSheet, { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import * as Haptics from 'expo-haptics';
-import * as ImagePicker from 'expo-image-picker';
-import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import { SheetTextInput, sheetKeyboardProps } from '@/components/ui/SheetTextInput';
 import { Button } from '@/components/ui/Button';
 import { useLogParsedMeal, useParseMeal, type ItemSource, type ParsedItem } from '@/hooks/useSmartLog';
@@ -14,10 +12,7 @@ import { loggedAtFor } from '@/lib/date';
 import { MEALS, mealForHour, type Meal } from '@/lib/meals';
 import { Colors } from '@/constants/colors';
 import { VerifiedPill } from '@/components/food/VerifiedPill';
-
-
-/** Photos are shrunk before upload: plenty for the model, a few hundred kB. */
-const PHOTO_WIDTH = 1024;
+import { pickPhoto } from '@/lib/photo';
 
 const CONFIDENCE_LABELS = { high: 'high confidence', medium: 'medium confidence', low: 'low confidence' } as const;
 
@@ -80,27 +75,8 @@ export function SmartLogSheet({ date, initialMeal, onClose }: { date?: string; i
   const [meal, setMeal] = useState<Meal>(initialMeal ?? mealForHour(new Date().getHours()));
 
   async function addPhoto(fromCamera: boolean) {
-    try {
-      if (fromCamera) {
-        const perm = await ImagePicker.requestCameraPermissionsAsync();
-        if (!perm.granted) {
-          notify('Camera is off', 'Allow camera access for GRIT in Settings, or choose a photo instead.');
-          return;
-        }
-      }
-      const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1 };
-      const picked = fromCamera
-        ? await ImagePicker.launchCameraAsync(options)
-        : await ImagePicker.launchImageLibraryAsync(options);
-      if (picked.canceled || !picked.assets?.[0]) return;
-      const asset = picked.assets[0];
-      const resize = !asset.width || asset.width > PHOTO_WIDTH ? [{ resize: { width: PHOTO_WIDTH } }] : [];
-      const image = await manipulateAsync(asset.uri, resize, { compress: 0.7, format: SaveFormat.JPEG, base64: true });
-      if (!image.base64) throw new Error('Could not read that photo.');
-      setPhoto({ uri: image.uri, base64: image.base64 });
-    } catch (err: any) {
-      notify("Couldn't use that photo", err?.message ?? 'Try another one.');
-    }
+    const picked = await pickPhoto(fromCamera);
+    if (picked) setPhoto(picked);
   }
 
   async function read(extra?: string) {

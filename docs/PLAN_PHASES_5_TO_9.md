@@ -649,6 +649,11 @@ duplicating them.
 
 # Phase 8 — Data quality and regional foods (about 3 weeks)
 
+> **Status:** 8.1 and 8.2 are built (see the roadmap for what shipped and
+> how it differs: failing products aren't added at all, a differing
+> reading counts as a report, and sharing with Open Food Facts waits for
+> GRIT's OFF account). 8.3 waits for search data or a chosen region.
+
 **Difficulty: medium-high.** Moderation, merging and curating data take
 judgement as well as code.
 

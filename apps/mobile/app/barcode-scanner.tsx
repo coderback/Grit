@@ -4,8 +4,9 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFoodBarcode } from '@/hooks/useFoodLog';
+import { useFoodBarcode, type NormalizedFood } from '@/hooks/useFoodLog';
 import { LogFoodSheet } from '@/components/food/LogFoodSheet';
+import { AddProductSheet } from '@/components/food/AddProductSheet';
 import { Colors } from '@/constants/colors';
 
 export default function BarcodeScannerScreen() {
@@ -16,6 +17,9 @@ export default function BarcodeScannerScreen() {
   const [permission, requestPermission] = useCameraPermissions();
   const [scannedCode, setScannedCode] = useState<string | null>(null);
   const [showSheet, setShowSheet] = useState(false);
+  // "Add it" after a miss (Phase 8.1), and the product it gave to log
+  const [adding, setAdding] = useState(false);
+  const [added, setAdded] = useState<NormalizedFood | null>(null);
 
   const { data: food, isLoading, error } = useFoodBarcode(scannedCode);
 
@@ -39,15 +43,11 @@ export default function BarcodeScannerScreen() {
     if (error && scannedCode) {
       Alert.alert(
         'Product not found',
-        'No nutritional data found for this barcode. Would you like to log it manually?',
+        "GRIT doesn't have this barcode yet. Add it from the label so it's here next time (for everyone), or log it by hand.",
         [
-          { text: 'Cancel', onPress: () => setScannedCode(null) },
-          {
-            text: 'Log manually',
-            onPress: () => {
-              setShowSheet(true); // opens sheet with empty food
-            },
-          },
+          { text: 'Cancel', style: 'cancel', onPress: () => setScannedCode(null) },
+          { text: 'Log by hand', onPress: () => setShowSheet(true) }, // opens sheet with empty food
+          { text: 'Add it', onPress: () => setAdding(true) },
         ],
       );
     }
@@ -118,7 +118,7 @@ export default function BarcodeScannerScreen() {
         </View>
 
         {/* Rescan button */}
-        {scannedCode && !showSheet && (
+        {scannedCode && !showSheet && !adding && (
           <Pressable accessibilityRole="button"
             onPress={() => setScannedCode(null)}
             style={styles.rescanBtn}
@@ -128,9 +128,21 @@ export default function BarcodeScannerScreen() {
         )}
       </SafeAreaView>
 
+      {adding && scannedCode && (
+        <AddProductSheet
+          barcode={scannedCode}
+          onDone={(f) => {
+            setAdded(f);
+            setAdding(false);
+            setShowSheet(true);
+          }}
+          onClose={() => setAdding(false)}
+        />
+      )}
+
       {showSheet && (
         <LogFoodSheet
-          food={food ?? {
+          food={added ?? food ?? {
             offId: '',
             name: scannedCode ?? 'Unknown',
             brand: null,
@@ -146,6 +158,7 @@ export default function BarcodeScannerScreen() {
           date={date}
           onClose={() => {
             setShowSheet(false);
+            setAdded(null);
             setScannedCode(null);
             router.back();
           }}

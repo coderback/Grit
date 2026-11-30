@@ -11,7 +11,11 @@ import * as Haptics from 'expo-haptics';
 import { useLogFood, type NormalizedFood } from '@/hooks/useFoodLog';
 import { foodKey, useFavoriteFoods, useRemoveFavorite, useSaveFavorite } from '@/hooks/useQuickFoods';
 import { Button } from '@/components/ui/Button';
-import { VerifiedPill } from '@/components/food/VerifiedPill';
+import { UnverifiedPill, VerifiedPill } from '@/components/food/VerifiedPill';
+import { AddProductSheet } from '@/components/food/AddProductSheet';
+import { useReportFood } from '@/hooks/useContribute';
+import { isUnverifiedUserFood, REPORT_REASONS } from '@/lib/foodTrust';
+import { showToast } from '@/stores/toastStore';
 import { useHideTabBar } from '@/stores/uiStore';
 import { Colors } from '@/constants/colors';
 import { loggedAtFor } from '@/lib/date';
@@ -45,10 +49,15 @@ interface LogFoodSheetProps {
   onClose: () => void;
 }
 
-export function LogFoodSheet({ food, initialMeal, date, onClose }: LogFoodSheetProps) {
+export function LogFoodSheet({ food: given, initialMeal, date, onClose }: LogFoodSheetProps) {
   const sheetRef = useRef<BottomSheet>(null);
   useHideTabBar();
   const { mutateAsync: logFood, isPending } = useLogFood();
+  const { mutateAsync: reportFood } = useReportFood();
+  // Checking an unverified product's label (Phase 8.1) can replace the food
+  const [checked, setChecked] = useState<NormalizedFood | null>(null);
+  const [checking, setChecking] = useState(false);
+  const food = checked ?? given;
 
   const [mealType, setMealType] = useState<MealType>(initialMeal ?? 'breakfast');
   const [qty, setQty] = useState('1');
@@ -168,6 +177,30 @@ export function LogFoodSheet({ food, initialMeal, date, onClose }: LogFoodSheetP
     }
   }, [food, isManual, name, manual.calories, usesPicker, amount, unit, mealType, loggedQty, loggedUnit, loggedFoodId, loggedGrams, adjustedCalories, adjustedProtein, adjustedCarbs, adjustedFat, caffeineMg, alcoholG, logFood, onClose, date]);
 
+  function report() {
+    const foodId = food?.foodId;
+    if (!foodId) return;
+    Alert.alert('Report a problem', "What's wrong with this food?", [
+      ...REPORT_REASONS.map((r) => ({
+        text: r.label,
+        onPress: async () => {
+          try {
+            const res = await reportFood({ foodId, reason: r.reason });
+            showToast(
+              res.held
+                ? "Thanks. Others reported it too, so it's hidden from search until it's checked."
+                : "Thanks. We'll check it.",
+              'info',
+            );
+          } catch {
+            notify("Couldn't send that", 'Check your connection and try again.');
+          }
+        },
+      })),
+      { text: 'Cancel', style: 'cancel' as const },
+    ]);
+  }
+
   if (!food) return null;
 
   const directLabel = unit === 'ml' ? 'Millilitres' : 'Grams';
@@ -180,6 +213,7 @@ export function LogFoodSheet({ food, initialMeal, date, onClose }: LogFoodSheetP
         : `Servings · ${formatGrams(amount)} ${unit}`;
 
   return (
+    <>
     <BottomSheet
       ref={sheetRef}
       snapPoints={[isPortion ? '55%' : '75%']}
@@ -230,6 +264,28 @@ export function LogFoodSheet({ food, initialMeal, date, onClose }: LogFoodSheetP
             <View style={{ flexDirection: 'row', marginTop: 6 }}>
               <VerifiedPill size="medium" />
             </View>
+          )}
+          {isUnverifiedUserFood(food) && (
+            <View style={{ marginTop: 6, gap: 4 }}>
+              <View style={{ flexDirection: 'row' }}>
+                <UnverifiedPill size="medium" />
+              </View>
+              <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 12 }}>
+                Added by a GRIT user and not checked yet.
+              </Text>
+              {!!food.barcode && (
+                <Pressable onPress={() => setChecking(true)} accessibilityRole="button" hitSlop={6}>
+                  <Text style={{ color: Colors.orange, fontFamily: 'DMSans-Medium', fontSize: 13 }}>
+                    Have the pack? Check the label
+                  </Text>
+                </Pressable>
+              )}
+            </View>
+          )}
+          {food.underReview && (
+            <Text style={{ color: Colors.orange, fontFamily: 'DMSans-Regular', fontSize: 12, marginTop: 6 }}>
+              Users reported these numbers, so they're being checked. Compare them with the label.
+            </Text>
           )}
         </View>
           <Pressable
@@ -389,7 +445,26 @@ export function LogFoodSheet({ food, initialMeal, date, onClose }: LogFoodSheetP
         </View>
 
         <Button label="Log food" onPress={handleLog} loading={isPending} />
+
+        {!!food.foodId && (
+          <Pressable onPress={report} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center' }}>
+            <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 13 }}>Report a problem with this food</Text>
+          </Pressable>
+        )}
       </BottomSheetScrollView>
     </BottomSheet>
+    {/* On top of the log sheet, as a sibling so it isn't clipped by it */}
+    {checking && !!food.barcode && (
+      <AddProductSheet
+        barcode={food.barcode}
+        mode="check"
+        onDone={(f) => {
+          setChecked(f);
+          setChecking(false);
+        }}
+        onClose={() => setChecking(false)}
+      />
+    )}
+    </>
   );
 }
