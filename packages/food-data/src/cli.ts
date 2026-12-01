@@ -7,6 +7,7 @@ import {
   ciqualJob,
   cnfFile,
   cnfJob,
+  recipesJob,
   cofidFile,
   cofidJob,
   deltaFilesIn,
@@ -45,6 +46,8 @@ Sources:
   cnf         Canada's Canadian Nutrient File 2015 (kept in data/)
   ciqual      France's ANSES-CIQUAL 2025 (from Recherche Data Gouv)
   fineli      Finland's Fineli, release 20 (kept in data/)
+  recipes     GRIT's own regional dishes, worked out from the foods above
+              (import fdc, cofid and cnf first)
 
 Options:
   --file <path>       a local file instead of downloading (repeatable for fdc)
@@ -286,6 +289,8 @@ async function main(argv: string[]) {
           ? cnfJob(await cnfFile(options), log)
           : fineliJob(await fineliFile(options), log),
       ];
+    } else if (source === 'recipes') {
+      jobs = [recipesJob(client, log)];
     } else if (source === 'ciqual') {
       if (files.length > 1) {
         throw new Error('ciqual takes one --file (a zip) or --dir');
@@ -303,7 +308,7 @@ async function main(argv: string[]) {
       ];
     } else {
       throw new Error(
-        `Unknown source "${source}": use fdc, off, off-delta, cofid, cnf, ciqual or fineli`,
+        `Unknown source "${source}": use fdc, off, off-delta, cofid, cnf, ciqual, fineli or recipes`,
       );
     }
 

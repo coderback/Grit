@@ -183,6 +183,31 @@ AMOUNT`, `CONVERSION FACTOR`, `MEASURE NAME` and `FOOD GROUP` are read;
   category; measured, verified, quality 1, `fetchedAt` the release's file
   date (2019-08-08).
 
+### GRIT's recipes (`recipes`)
+
+Regional dishes worked out from foods already in the database, the way
+national tables calculate their recipes (Phase 8.3). Import `fdc`, `cofid`
+and `cnf` first: the job stops, naming them, if an ingredient is missing.
+
+- `src/sources/recipes.ts` does the arithmetic; each region's recipes are
+  data, in `src/sources/recipes-<region>.ts` (Nigeria: `recipes-ng.ts`, 30
+  dishes).
+- A recipe lists its ingredients as they go into the pot (by food id),
+  with water, and a yield: the cooked weight as a share of the
+  ingredients' weight. Values per 100 g are the ingredients' totals over
+  the cooked weight. Dried crayfish and stockfish count as 4.5× their
+  weight of fresh crayfish and cod.
+- Cooked dishes leave out vitamin C, folate and thiamin, which heat
+  destroys. A nutrient is left out when ingredients making up 5% or more
+  of the weight (water aside) lack it.
+- Foods are `grit_<recipe id>`, source `grit`, kind `dish`, measured,
+  not verified, quality 0.7, with local names (Yoruba `yo`, Igbo `ig`,
+  Hausa `ha`, Pidgin `pcm`, `en-NG`) and local portions. What goes into
+  each is in `food_components` (grams as put in the pot per 100 g of
+  dish).
+- Changing a recipe and re-running updates it; with `--full`, dishes taken
+  out are removed.
+
 ## Options
 
 | Option                                                                 |                                                                                                                                                                                                                                                                                                                        |
@@ -326,7 +351,8 @@ nothing.
 - **Fineli**: CC BY 4.0. "Finnish Institute for Health and Welfare (THL),
   Fineli, the Finnish food composition database, release 20."
 
-All three credits are on the app's Food data sources screen
+GRIT's recipes are derived from USDA, CoFID and CNF values, credited
+above. All the credits are on the app's Food data sources screen
 (`apps/mobile/lib/foodSources.ts`).
 
 ## Tests

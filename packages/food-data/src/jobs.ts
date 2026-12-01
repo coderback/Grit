@@ -3,7 +3,7 @@ import { basename, join } from 'path';
 import { Readable } from 'stream';
 import type { ReadableStream as WebReadableStream } from 'stream/web';
 import { createGunzip } from 'zlib';
-import type { Pool } from 'pg';
+import type { Pool, PoolClient } from 'pg';
 import { openArchive, openFiles, type Archive } from './archive';
 import { checkSha256, download, fetchText } from './download';
 import type { FoodRecord } from './record';
@@ -43,6 +43,14 @@ import {
 import { ciqualRecords, CIQUAL_FILES } from './sources/ciqual';
 import { cnfRecords, CNF_FILE, CNF_SHA256 } from './sources/cnf';
 import { fineliRecords, FINELI_FILE, FINELI_SHA256 } from './sources/fineli';
+import {
+  missingIngredients,
+  recipeFoodId,
+  recipeRecord,
+  type IngredientValues,
+  type Recipe,
+} from './sources/recipes';
+import { RECIPES_NG } from './sources/recipes-ng';
 import { removeSources } from './writer';
 
 type Log = (line: string) => void;
@@ -474,6 +482,113 @@ export function ciqualJob(
       }
       log(`CIQUAL: ${records.length} foods`);
       yield* records;
+    },
+  };
+}
+
+// ── GRIT's own recipes (Phase 8.3) ───────────────────────────────────────────
+
+/** Every region's recipes. */
+export const RECIPES: readonly Recipe[] = [...RECIPES_NG];
+
+/** The measured and label values of these foods, per 100 g. */
+export async function ingredientValues(
+  client: Pick<PoolClient, 'query'>,
+  ids: readonly string[],
+): Promise<IngredientValues> {
+  const values: IngredientValues = new Map();
+  const { rows: foods } = await client.query<{ id: string }>(
+    'SELECT id FROM foods WHERE id = ANY($1::text[])',
+    [ids],
+  );
+  for (const f of foods) values.set(f.id, {});
+  const { rows } = await client.query<{
+    foodId: string;
+    nutrient: string;
+    amount: number;
+  }>(
+    `SELECT "foodId", nutrient, amount FROM food_nutrients
+     WHERE "foodId" = ANY($1::text[]) AND basis IN ('measured', 'label')`,
+    [ids],
+  );
+  for (const r of rows) {
+    (values.get(r.foodId) as Record<string, number>)[r.nutrient] = r.amount;
+  }
+  return values;
+}
+
+/**
+ * The recipes, worked out from the foods already in the database (import
+ * fdc, cofid and cnf first). Their components are written once the dishes
+ * are, in `finish`.
+ */
+export function recipesJob(
+  client: Pick<PoolClient, 'query'>,
+  log: Log = () => {},
+  recipes: readonly Recipe[] = RECIPES,
+): Job {
+  let components: { dishId: string; ingredientId: string; grams: number }[] =
+    [];
+  return {
+    name: 'recipes',
+    source: 'grit',
+    prefix: '',
+    complete: true,
+    async *records() {
+      const ids = [
+        ...new Set(recipes.flatMap((r) => r.ingredients.map((i) => i.food))),
+      ];
+      const values = await ingredientValues(client, ids);
+      const missing = missingIngredients(recipes, values);
+      if (missing.length) {
+        throw new Error(
+          `Recipes need foods that aren't in the database: ${missing.join(', ')}. Import fdc, cofid and cnf first.`,
+        );
+      }
+      components = [];
+      for (const recipe of recipes) {
+        const result = recipeRecord(recipe, values);
+        const dishId = recipeFoodId(recipe);
+        for (const c of result.components) components.push({ dishId, ...c });
+        yield result.record;
+      }
+      log(`Recipes: ${recipes.length} dishes`);
+    },
+    async finish(c, { dryRun }) {
+      if (dryRun || !components.length) return 0;
+      const dishes = [...new Set(components.map((x) => x.dishId))];
+      await c.query('BEGIN');
+      try {
+        await c.query(
+          `INSERT INTO food_components ("dishId", "ingredientId", grams)
+           SELECT * FROM unnest($1::text[], $2::text[], $3::float8[])
+           ON CONFLICT ("dishId", "ingredientId") DO UPDATE SET grams = EXCLUDED.grams
+           WHERE food_components.grams IS DISTINCT FROM EXCLUDED.grams`,
+          [
+            components.map((x) => x.dishId),
+            components.map((x) => x.ingredientId),
+            components.map((x) => x.grams),
+          ],
+        );
+        // Ingredients a recipe no longer uses
+        const { rowCount } = await c.query(
+          `DELETE FROM food_components fc
+           WHERE fc."dishId" = ANY($1::text[])
+             AND NOT EXISTS (
+               SELECT 1 FROM unnest($2::text[], $3::text[]) AS k(d, i)
+               WHERE k.d = fc."dishId" AND k.i = fc."ingredientId")`,
+          [
+            dishes,
+            components.map((x) => x.dishId),
+            components.map((x) => x.ingredientId),
+          ],
+        );
+        await c.query('COMMIT');
+        return rowCount ?? 0;
+      } catch (err) {
+        await c.query('ROLLBACK');
+        throw err;
+      }
     },
   };
 }

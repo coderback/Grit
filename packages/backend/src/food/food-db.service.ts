@@ -18,7 +18,8 @@ import {
  *
  * Search is trigram-indexed substring matching on `foods.searchText` (each
  * query word must appear), ranked by: the user's own foods, foods from
- * their country, how closely the name matches, quality and popularity. When
+ * their country, how closely the name matches (whole words first), quality
+ * and popularity. When
  * the words don't all match (a typo, a different word order), it falls back
  * to trigram word similarity.
  */
@@ -243,6 +244,9 @@ export class FoodDbService {
             SELECT 1 FROM food_names n
             WHERE n."foodId" = h.id AND lower(n.name) LIKE ${key + '%'}
           )) AS prefix,
+          -- The query as whole words ("ila" in "obe ila", not in "tequila";
+          -- "pap" itself, not "papaya")
+          (' ' || h."searchText" || ' ') LIKE ${'% ' + key.replace(/[\\%_]/g, '\\$&') + ' %'} AS word,
           ${country} = ANY(h.countries) AS local,
           h.kind, h.quality, h.popularity, h.verified,
           lower(h.name) AS name, lower(coalesce(h.brand, '')) AS brand
@@ -254,6 +258,7 @@ export class FoodDbService {
            + (CASE WHEN local THEN 0.25 ELSE 0 END)
            + 0.5 * sim + 0.2 * wsim
            + (CASE WHEN prefix THEN 0.3 ELSE 0 END)
+           + (CASE WHEN word THEN 0.2 ELSE 0 END)
            + (CASE WHEN kind = 'generic' THEN 0.05 ELSE 0 END)
            + (CASE WHEN verified THEN 0.2 ELSE 0 END)
            + 0.5 * quality

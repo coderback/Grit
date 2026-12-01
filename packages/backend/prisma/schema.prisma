@@ -640,7 +640,8 @@ model Food {
   // GRIT users added whose label two users read the same
   verified      Boolean  @default(false)
   // The source whose values are shown: fdc | off | cofid | cnf | ciqual |
-  // fineli, or user for a product a GRIT user added
+  // fineli, grit for GRIT's own recipes (Phase 8.3), or user for a product
+  // a GRIT user added
   source        String
   // active, or review: held out of search after repeated reports until
   // someone reviews it
@@ -669,6 +670,8 @@ model Food {
   reports     FoodReport[]
   duplicates  FoodDuplicate[]  @relation("duplicate")
   duplicateOf FoodDuplicate[]  @relation("duplicateOther")
+  components  FoodComponent[]  @relation("dish")
+  usedIn      FoodComponent[]  @relation("ingredient")
 
   @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
   @@index([coreText(ops: raw("gin_trgm_ops"))], type: Gin)
@@ -731,12 +734,30 @@ model FoodName {
   @@map("food_names")
 }
 
+// A dish GRIT works out from other foods (Phase 8.3): what goes into it, so
+// its nutrients can be traced to the measured foods they came from
+model FoodComponent {
+  dishId       String
+  ingredientId String
+  // Grams of the ingredient, as it goes into the pot, per 100 g of the
+  // cooked dish
+  grams        Float
+
+  dish       Food @relation("dish", fields: [dishId], references: [id], onDelete: Cascade)
+  ingredient Food @relation("ingredient", fields: [ingredientId], references: [id], onDelete: Cascade)
+
+  @@id([dishId, ingredientId])
+  @@index([ingredientId])
+  @@map("food_components")
+}
+
 // Where each food came from, so values can be traced, refreshed, or removed
 // with their source
 model FoodSource {
   id         String   @id @default(cuid())
   foodId     String
-  // fdc | off | cofid | cnf | ciqual | fineli, or user (the barcode)
+  // fdc | off | cofid | cnf | ciqual | fineli | grit (a recipe id), or user
+  // (the barcode)
   source     String
   externalId String
   // When the source last changed this row (its release date, or the
