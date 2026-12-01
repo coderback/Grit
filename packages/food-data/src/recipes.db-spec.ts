@@ -84,12 +84,12 @@ describe('importing recipes', () => {
     const first = await runJob(client, job);
     expect(first).toMatchObject({ read: 1, foodsInserted: 1 });
 
-    const { rows } = await client.query<{ kcal: number }>(
+    const { rows } = await client.query<{ kcal: number; names: string[] }>(
       `SELECT f.name, f.kind, f.source, f.countries, f.verified, f."coreText" IS NOT NULL AS core,
               (SELECT amount FROM food_nutrients WHERE "foodId" = f.id AND nutrient = 'kcal') AS kcal,
               (SELECT basis FROM food_nutrients WHERE "foodId" = f.id AND nutrient = 'kcal') AS basis,
               (SELECT count(*)::int FROM food_nutrients WHERE "foodId" = f.id AND nutrient = 'vit_c_mg') AS vit_c,
-              (SELECT array_agg(name ORDER BY name) FROM food_names WHERE "foodId" = f.id) AS names,
+              (SELECT array_agg(name) FROM food_names WHERE "foodId" = f.id) AS names,
               (SELECT array_agg(label || ':' || grams || ':' || typical ORDER BY grams) FROM food_servings WHERE "foodId" = f.id) AS servings
        FROM foods f WHERE f.id = 'grit_ng-test-beans'`,
     );
@@ -103,9 +103,10 @@ describe('importing recipes', () => {
       core: true,
       basis: 'measured',
       vit_c: 0,
-      names: ['Wake', 'Ẹ̀wà'],
       servings: ['1 cooking spoon:60:false', '1 plate:300:true'],
     });
+    // Sorted here: the database's collation orders "Ẹ̀wà" differently by locale
+    expect([...rows[0].names].sort()).toEqual(['Wake', 'Ẹ̀wà']);
     expect(rows[0].kcal).toBeCloseTo((2122 / 1500) * 100, 1);
 
     const components = await client.query<{
