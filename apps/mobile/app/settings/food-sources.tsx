@@ -35,6 +35,9 @@ export default function FoodSourcesScreen() {
             </View>
           ))}
         </Section>
+        <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 13, lineHeight: 19, paddingHorizontal: 4 }}>
+          Regional dishes such as jollof rice, egusi soup and moi moi are GRIT's own recipes, worked out from the measured foods in the tables above. Their portions (a wrap of eba, a cooking spoon of stew) are GRIT's estimates.
+        </Text>
       </ScrollView>
     </SafeAreaView>
   );

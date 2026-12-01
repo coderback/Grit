@@ -9,7 +9,7 @@ each one sets up the data or infrastructure the next needs.
 | **5** ✅ | Quick wins and safety | App and backend changes on what GRIT already has; no new infrastructure | about 3 |
 | **6** ✅ | Strength logging and health data | Large app features and native health permissions; product work, no research | about 5 |
 | **7** ✅ | GRIT's own food database | Data pipelines, bulk imports, search performance, a Supabase upgrade | about 4 |
-| **8** | Data quality and regional foods | Contributions, moderation, merging duplicates, curating regional data | about 3 |
+| **8** ✅ | Data quality and regional foods | Contributions, moderation, merging duplicates, curating regional data | about 3 |
 | **9** | ML and research | Test sets, models and statistics; research-heavy and needs real usage data | about 5 |
 
 That's about 20 weeks one after the other, slightly more than the single
@@ -649,10 +649,12 @@ duplicating them.
 
 # Phase 8 — Data quality and regional foods (about 3 weeks)
 
-> **Status:** 8.1 and 8.2 are built (see the roadmap for what shipped and
-> how it differs: failing products aren't added at all, a differing
-> reading counts as a report, and sharing with Open Food Facts waits for
-> GRIT's OFF account). 8.3 waits for search data or a chosen region.
+> **Status:** built (see the roadmap for what shipped and how it differs:
+> failing products aren't added at all, a differing reading counts as a
+> report, and sharing with Open Food Facts waits for GRIT's OFF account).
+> 8.3 started with Nigeria, chosen by hand since there was no search data
+> yet; its dishes are GRIT's own recipes from measured foods, since the
+> West African table needs FAO's permission for commercial use.
 
 **Difficulty: medium-high.** Moderation, merging and curating data take
 judgement as well as code.

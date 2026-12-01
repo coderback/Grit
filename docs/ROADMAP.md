@@ -305,10 +305,10 @@ before the app: the app sends new fields that older backends reject.
 - Deltas never say which Open Food Facts products were deleted; a monthly
   full reconcile from the export would.
 
-## Phase 8 — Data quality and regional foods (in progress)
+## Phase 8 — Data quality and regional foods ✅
 
-8.1 and 8.2 are built. 8.3 (regional foods) waits for search data or a
-chosen region (see the plan).
+All three parts are built. Regional foods (8.3) start with Nigeria, chosen
+by hand since production had no search data yet.
 
 - **Adding missing products (8.1):**
   - after a barcode miss, the scanner offers "Add it": photograph the
@@ -358,6 +358,31 @@ chosen region (see the plan).
     the last day (5,000 at most a night), every food's quality score, and
     retries of products waiting to go to Open Food Facts;
   - Stats shows "92% of this week's logs are verified".
+- **Regional foods, Nigeria first (8.3):**
+  - 30 Nigerian dishes as GRIT's own recipes: rice dishes, stews and
+    soups (egusi, efo riro, ewedu, okra, pepper soup), swallows (eba,
+    amala, pounded yam, fufu, semo, tuwo), beans (moi moi, akara, beans
+    porridge), yam and plantain, suya and snacks, pap and drinks;
+  - each is worked out from measured foods already in the database
+    (USDA, CoFID, CNF), like a national table's recipes: ingredients as
+    they go into the pot, divided by the cooked weight. Cooked dishes leave
+    out vitamin C, folate and thiamin rather than overstate them, and a
+    nutrient that ingredients making up 5% or more of the weight lack is
+    left out;
+  - what goes into each dish is kept (`food_components`), so values trace
+    to their sources;
+  - local names in Yoruba, Igbo, Hausa, Pidgin and Nigerian English, so
+    "ofe okwuru", "miyan kubewa" and "ọbẹ̀ ilá" all find okra soup;
+  - local portions: a wrap of swallow, a cooking spoon of stew, a wrap of
+    moi moi, a stick of suya, a 50 cl bottle of zobo;
+  - the dishes rank first for users in Nigeria, and Smart log matches them
+    like any measured food. Search now puts whole-word matches first, so
+    "ila" finds okra soup before tequila;
+  - credited on Profile → Food data sources.
+
+**After deploying Phase 8.3:** apply the `food_components` migration, then
+run the Food data workflow for `recipes` (after `fdc`, `cofid` and `cnf`,
+which are already in).
 
 **After deploying Phase 8.1–8.2:** apply the migration to Supabase, then
 deploy the backend before the app. Set `ADMIN_USER_IDS` to your Supabase
@@ -367,8 +392,13 @@ GRIT) are set; until then consented products wait, and the last week's
 are retried nightly. The app needs a new build for the "Add it" flow.
 
 **Not done yet in Phase 8:**
-- 8.3, regional foods: production has no search events yet to pick a
-  region from.
+- More regions: the next ones by search misses, once there's search data.
+- Dishes built on ingredients the database lacks (ogbono, bitter leaf,
+  locust beans): they wait for a West African table (FAO's needs its
+  permission for commercial use). Red palm oil's vitamin A isn't counted
+  (USDA's palm oil is refined), and portion weights are GRIT's estimates,
+  to check against a Nigerian food photo atlas.
+- Users in a region aren't yet prompted more often to add products.
 - The review list is an API, not a screen.
 - Agreement compares energy and macros only, so a reading that agrees on
   those but not on sugars or sodium still verifies.
