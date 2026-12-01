@@ -242,6 +242,73 @@ describe('MealParseService (database)', () => {
     });
   });
 
+  it("matches a region's dish to GRIT's recipe for it", async () => {
+    await db.prisma.food.create({
+      data: {
+        id: 'test_mp_quorb_soup',
+        name: 'Quorbix soup',
+        kind: 'dish',
+        source: 'grit',
+        countries: ['ng'],
+        verified: false,
+        quality: 0.7,
+        sourceQuality: 0.7,
+        searchText: searchTextOf('Quorbix soup', null, ['Ofe quorbix']),
+        coreText: searchTextOf('Quorbix soup', null, ['Ofe quorbix']),
+        names: { create: { name: 'Ofe quorbix', lang: 'ig' } },
+        servings: {
+          create: {
+            label: '1 portion (with swallow)',
+            grams: 200,
+            typical: true,
+          },
+        },
+        nutrients: {
+          create: [
+            { nutrient: 'kcal', amount: 245, basis: 'measured' },
+            { nutrient: 'protein_g', amount: 16, basis: 'measured' },
+            { nutrient: 'carbs_g', amount: 4.4, basis: 'measured' },
+            { nutrient: 'fat_g', amount: 19, basis: 'measured' },
+            { nutrient: 'iron_mg', amount: 2.8, basis: 'measured' },
+          ],
+        },
+      },
+    });
+    const u = await db.user();
+    const reading = {
+      items: [
+        item({
+          name: 'quorbix soup',
+          grams: 200,
+          kcalPer100g: 230,
+          proteinPer100g: 14,
+          carbsPer100g: 5,
+          fatPer100g: 18,
+          category: 'soup',
+        }),
+      ],
+      question: null,
+    };
+    const meals = new MealParseService(
+      db.prisma,
+      food,
+      fakeModel(reading).client,
+      'test',
+      new FoodDbService(db.prisma),
+    );
+    const out = await meals.parse(
+      u.supabaseId,
+      { text: 'quorbix soup and eba', country: 'NG' },
+      0,
+    );
+    expect(out.items[0]).toMatchObject({
+      source: 'database',
+      foodId: 'test_mp_quorb_soup',
+      basis: 'measured',
+      per100: { kcal: 245 },
+    });
+  });
+
   it('skips a dry pack for a cooked reading, links remembered foods, and keeps the link', async () => {
     const seed = (
       id: string,

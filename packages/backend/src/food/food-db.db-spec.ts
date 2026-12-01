@@ -282,6 +282,66 @@ describe('search across many products and languages', () => {
   });
 });
 
+describe('regional dishes', () => {
+  it("finds a region's dish by its local names, with its local portions", async () => {
+    await seed('test_ng_quorb_soup', 'Quorbix soup', {
+      kind: 'dish',
+      source: 'grit',
+      countries: ['ng'],
+      quality: 0.7,
+      verified: false,
+      kcal: 245,
+      names: [
+        { name: 'Ọbẹ̀ quorbix', lang: 'yo' },
+        { name: 'Ofe quorbix', lang: 'ig' },
+        { name: 'Miyan quorbikwa', lang: 'ha' },
+      ],
+      servings: [
+        { label: '1 portion (with swallow)', grams: 200, typical: true },
+        { label: '1 cooking spoon', grams: 60 },
+      ],
+    });
+    for (const q of [
+      'quorbix soup',
+      'ofe quorbix',
+      'obe quorbix',
+      'miyan quorbikwa',
+    ]) {
+      const [top] = await foodDb.search(q, { country: 'NG' });
+      expect(top).toMatchObject({
+        foodId: 'test_ng_quorb_soup',
+        kind: 'dish',
+        source: 'grit',
+      });
+    }
+    const [top] = await foodDb.search('miyan quorbikwa', { country: 'NG' });
+    expect(top.servings?.[0]).toEqual({
+      label: '1 portion (with swallow)',
+      grams: 200,
+      typical: true,
+    });
+  });
+
+  it('puts a whole-word match before the same letters inside another word', async () => {
+    // "zibla" is a whole word in the dish's Yoruba name, and only part of
+    // the other food's name, which a government table makes "verified"
+    await seed('test_zibla_word', 'Zorbik stew', {
+      kind: 'dish',
+      source: 'grit',
+      countries: ['ng'],
+      quality: 0.7,
+      verified: false,
+      names: [{ name: 'Ọbẹ̀ zibla', lang: 'yo' }],
+    });
+    await seed('test_zibla_inside', 'Tezibla drink', { countries: ['ng'] });
+    const results = await foodDb.search('zibla', { country: 'NG' });
+    expect(results.slice(0, 2).map((r) => r.foodId)).toEqual([
+      'test_zibla_word',
+      'test_zibla_inside',
+    ]);
+  });
+});
+
 describe('barcodes and single foods', () => {
   it('finds a barcode however it was written', async () => {
     for (const code of ['099999888775', '0099999888775', '00099999888775']) {
