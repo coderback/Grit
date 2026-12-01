@@ -14,6 +14,8 @@ export const SOURCES = [
   'cnf',
   'ciqual',
   'fineli',
+  // GRIT's own recipes, worked out from the foods above (Phase 8.3)
+  'grit',
 ] as const;
 export type SourceId = (typeof SOURCES)[number];
 

@@ -8,6 +8,7 @@ const TABLES = [
   'food_nutrients',
   'food_names',
   'food_sources',
+  'food_components',
 ] as const;
 
 /**
@@ -35,10 +36,15 @@ export async function testSchema(name: string) {
       );
     }
     for (const t of TABLES.slice(1)) {
-      await admin.query(
-        `ALTER TABLE ${schema}.${t} ADD FOREIGN KEY ("foodId")
-         REFERENCES ${schema}.foods (id) ON DELETE CASCADE`,
-      );
+      // A dish's components point at the dish and at each ingredient
+      const keys =
+        t === 'food_components' ? ['dishId', 'ingredientId'] : ['foodId'];
+      for (const key of keys) {
+        await admin.query(
+          `ALTER TABLE ${schema}.${t} ADD FOREIGN KEY ("${key}")
+           REFERENCES ${schema}.foods (id) ON DELETE CASCADE`,
+        );
+      }
     }
   } finally {
     await admin.end();
