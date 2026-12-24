@@ -13,6 +13,11 @@ export interface ModelItem {
   grams: number;
   /** Whether the user said how much (e.g. "200 g", "2 eggs") */
   quantityStated: boolean;
+  /**
+   * Whether they said anything about how much: an amount, or "a bowl of",
+   * "large", "half". Without it, the grams are the model's guess
+   */
+  amountDescribed: boolean;
   kcalPer100g: number;
   proteinPer100g: number;
   carbsPer100g: number;
@@ -57,8 +62,16 @@ export interface Memory extends Per100 {
   foodId?: string | null;
 }
 
+/** How much of a food people typically eat at one go. */
+export interface Portion {
+  label: string;
+  grams: number;
+}
+
 /** A food from GRIT's database matched to an item. */
 export interface DbMatch extends Per100 {
+  /** From food diaries, so closer than a guess when no amount was given */
+  portion?: Portion;
   foodId?: string;
   basis?: 'measured' | 'label';
   /** From a government table or a manufacturer's own data */
@@ -100,6 +113,7 @@ export const MEAL_SCHEMA = {
           'portion',
           'grams',
           'quantityStated',
+          'amountDescribed',
           'kcalPer100g',
           'proteinPer100g',
           'carbsPer100g',
@@ -115,6 +129,7 @@ export const MEAL_SCHEMA = {
           portion: { type: 'string' },
           grams: { type: 'number' },
           quantityStated: { type: 'boolean' },
+          amountDescribed: { type: 'boolean' },
           kcalPer100g: { type: 'number' },
           proteinPer100g: { type: 'number' },
           carbsPer100g: { type: 'number' },
@@ -283,11 +298,16 @@ export function groundItem(
       caffeine: database.caffeine ?? drink.caffeine,
       alcohol: database.alcohol ?? drink.alcohol,
     };
+    // "Toast", with nothing about how much: what people usually have
+    const usual =
+      item.quantityStated || item.amountDescribed
+        ? undefined
+        : database.portion;
     return {
       name: item.name,
       brand: item.brand,
-      portion: item.portion,
-      grams,
+      portion: usual ? usual.label : item.portion,
+      grams: usual ? clamp(Math.round(usual.grams), 1, 2000) : grams,
       per100,
       source: 'database',
       confidence: item.confidence,
@@ -348,6 +368,7 @@ For each food:
 - name: short and generic ("fried egg", "sourdough toast"), brand only if they named one or it's clearly visible.
 - grams eaten: use their amount if they said it; otherwise a realistic portion for what they described or what the photo shows. Say in "portion" what you assumed ("2 large eggs", "1 tbsp").
 - quantityStated: true only if they gave the amount.
+- amountDescribed: true if they said anything about how much of this food: a number, "a" or "an", "some", a size, or a container ("a banana", "bowl of rice", "large coffee", "half an avocado"). False if they only named it ("toast", "rice with chicken").
 - nutrition per 100 g as eaten (cooked, with typical preparation).
 - Hidden calories are the usual reason trackers undercount: list dressings, sauces, sugar in drinks and toppings as their own items when they're likely to be there.
 - Cooking fat: if they said how it was cooked, or the photo clearly shows it fried or in oil, list the oil or butter as its own item. If it was probably cooked in fat but you can't tell how much, don't add it: set cookingFatUnclear to true and the app will ask. Otherwise cookingFatUnclear is false.

@@ -28,6 +28,7 @@ const item = (over: Record<string, unknown> = {}) => ({
   portion: '1 bowl',
   grams: 60,
   quantityStated: false,
+  amountDescribed: false,
   kcalPer100g: 380,
   proteinPer100g: 13,
   carbsPer100g: 60,
@@ -240,6 +241,86 @@ describe('MealParseService (database)', () => {
       source: 'memory',
       foodId: 'test_mp_cooked',
     });
+  });
+
+  it('starts on what people usually eat when no amount is given', async () => {
+    const seed = (
+      id: string,
+      name: string,
+      serving?: { label: string; grams: number },
+    ) =>
+      db.prisma.food.create({
+        data: {
+          id,
+          name,
+          kind: 'generic',
+          source: id.startsWith('fdc') ? 'fdc' : 'cofid',
+          countries: [id.startsWith('fdc') ? 'us' : 'gb'],
+          verified: true,
+          quality: 1,
+          searchText: searchTextOf(name),
+          coreText: searchTextOf(name),
+          servings: serving && { create: { ...serving, typical: true } },
+          nutrients: {
+            create: [
+              { nutrient: 'kcal', amount: 100, basis: 'measured' },
+              { nutrient: 'protein_g', amount: 5, basis: 'measured' },
+              { nutrient: 'carbs_g', amount: 15, basis: 'measured' },
+              { nutrient: 'fat_g', amount: 2, basis: 'measured' },
+            ],
+          },
+        },
+      });
+    const ids = ['test_a', 'test_b', 'test_c', 'test_d'].map(
+      (id) => `fdc_fndds-${id}`,
+    );
+    try {
+      // The UK's food is the match for a UK user, but its portion is a guess
+      await seed('test_mp_quorble', 'Quorble', {
+        label: 'typical portion',
+        grams: 300,
+      });
+      await seed(ids[0], 'Quorble casserole', { label: '1 cup', grams: 240 });
+      await seed(ids[1], 'Quorble, dried', { label: '1 serving', grams: 9 });
+      await seed(ids[2], 'Quorble, raw', { label: '2 slices', grams: 56 });
+      // Only made with it, and nobody in the diaries ate it on its own
+      await seed(ids[3], 'Vlimsy pie', { label: '1 slice', grams: 120 });
+
+      const u = await db.user();
+      const read = (over: Record<string, unknown>, dto = {}) =>
+        new MealParseService(
+          db.prisma,
+          food,
+          fakeModel({
+            items: [item({ grams: 80, kcalPer100g: 100, ...over })],
+            question: null,
+          }).client,
+          'test',
+          new FoodDbService(db.prisma),
+        )
+          .parse(u.supabaseId, { text: 'x', country: 'gb', ...dto }, 0)
+          .then((r) => r.items[0]);
+
+      expect(await read({ name: 'quorbles' })).toMatchObject({
+        foodId: 'test_mp_quorble',
+        grams: 56,
+        portion: '2 slices',
+        calories: 56,
+      });
+      expect(
+        await read({ name: 'quorbles', amountDescribed: true }),
+      ).toMatchObject({ grams: 80, portion: '1 bowl' });
+      // A photo shows how much
+      expect(
+        await read({ name: 'quorbles' }, { imageBase64: 'aGk=' }),
+      ).toMatchObject({ grams: 80, portion: '1 bowl' });
+      expect(await read({ name: 'vlimsy' })).toMatchObject({
+        foodId: ids[3],
+        grams: 80,
+      });
+    } finally {
+      await db.prisma.food.deleteMany({ where: { id: { in: ids } } });
+    }
   });
 
   it("matches a region's dish to GRIT's recipe for it", async () => {

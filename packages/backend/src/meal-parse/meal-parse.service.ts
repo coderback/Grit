@@ -28,6 +28,7 @@ import {
   type DbMatch,
   type Memory,
   type ModelItem,
+  type Portion,
 } from './meal-parse';
 import type { LogParsedMealDto, ParseMealDto } from './meal-parse.dto';
 
@@ -72,7 +73,7 @@ export class MealParseService {
   private async lookupDatabase(
     item: ModelItem,
     country?: string,
-    opts: { live?: boolean } = {},
+    opts: { live?: boolean; portion?: boolean } = {},
   ): Promise<DbMatch | undefined> {
     const name = item.name.trim();
     const brand = item.brand?.trim();
@@ -109,13 +110,21 @@ export class MealParseService {
         country,
         limit: 8,
       });
-      const pick = generic.find(
+      const matches = generic.filter(
         (h) =>
           h.basis === 'measured' &&
           hasWords(h.name, words) &&
           sameAsEaten(h.calories, item.kcalPer100g),
       );
-      return pick ? matchOf(pick) : undefined;
+      if (!matches.length) return undefined;
+      const match = matchOf(matches[0]);
+      if (!opts.portion) return match;
+      // The best match can be another table's food (a UK user's rice is
+      // CoFID's); its portion comes from the first one with a survey's
+      const portion = matches
+        .map((h) => surveyPortion(h, words))
+        .find((p) => !!p);
+      return portion ? { ...match, portion } : match;
     } catch (err) {
       // The database being down just means we fall back to the estimate
       this.logger.warn(`Smart log database lookup failed: ${String(err)}`);
@@ -229,7 +238,10 @@ export class MealParseService {
                 live: false,
               },
             )
-          : this.lookupDatabase(i, dto.country);
+          : this.lookupDatabase(i, dto.country, {
+              // A photo shows how much there was
+              portion: !image,
+            });
       }),
     );
 
@@ -381,6 +393,30 @@ export class MealParseService {
     if (!count) throw new NotFoundException('Food not found');
     return { ok: true };
   }
+}
+
+/**
+ * How much people typically eat of a survey food (USDA's FNDDS), from food
+ * diaries. Those beat the model's guess in tests; the portions worked out
+ * for other foods don't, so they aren't used here (see
+ * ml/reports/portion-defaults.md).
+ */
+function surveyPortion(
+  f: NormalizedFood,
+  words: string[],
+): Portion | undefined {
+  if (!f.foodId?.startsWith('fdc_fndds-')) return undefined;
+  const usual = f.servings?.find((s) => s.typical);
+  // "1 serving" is USDA's own default, left on foods nobody in the diaries ate
+  if (!usual || usual.label === '1 serving') return undefined;
+  // The food itself, not something made with it: "Tuna, canned" for "tuna",
+  // but not "Tuna casserole" or "Bacon strip, meatless"
+  const asked = new Set(words.flatMap((w) => wordForms(w)));
+  const head = queryWords(searchKey(f.name.split(',')[0]));
+  if (!head.every((w) => wordForms(w).some((form) => asked.has(form)))) {
+    return undefined;
+  }
+  return { label: usual.label, grams: usual.grams };
 }
 
 /** What Smart log takes from a database food, per 100 g. */
