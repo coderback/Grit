@@ -142,6 +142,7 @@ const SETTINGS_ROWS = [
   { icon: '🎯', color: 'orange' as const, label: 'Goals & Targets', sub: 'Calories, macros and weight goal', href: '/settings/goals' as const },
   { icon: '🏋️', color: 'teal' as const, label: 'Workout Plan', sub: 'Your weekly plan from the coach', href: '/plan' as const },
   { icon: '📚', color: 'blue' as const, label: 'Exercise library', sub: 'How to do 800+ exercises', href: '/exercises' as const },
+  { icon: '💪', color: 'orange' as const, label: 'Strength levels', sub: 'Your big lifts next to people who compete', href: '/strength-levels' as const },
   { icon: '👥', color: 'orange' as const, label: 'Friends', sub: 'Find people, requests and followers', href: '/friends' as const },
   { icon: '🔒', color: 'blue' as const, label: 'Privacy', sub: 'Private account and blocked people', href: '/settings/privacy' as const },
   { icon: '❤️', color: 'error' as const, label: Platform.OS === 'android' ? 'Health Connect' : Platform.OS === 'ios' ? 'Apple Health' : 'Health data', sub: 'Sync workouts, steps, sleep and weight', href: '/settings/health' as const },
@@ -343,7 +344,7 @@ export default function ProfileScreen() {
         <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Bold', fontSize: 12, textTransform: 'uppercase', letterSpacing: 0.8, paddingHorizontal: 4 }}>
           Account
         </Text>
-        {SETTINGS_ROWS.map(row => (
+        {SETTINGS_ROWS.filter(row => row.href !== '/strength-levels' || me?.edScreen !== 'yes').map(row => (
           <Pressable
             key={row.label}
             onPress={() => (row.href ? router.push(row.href) : Linking.openURL('mailto:support@gritapp.io'))}

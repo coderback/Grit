@@ -10,9 +10,10 @@ A full-stack fitness and nutrition tracking app for people serious about body co
 grit/
 ├── apps/
 │   └── mobile/          # Expo (React Native) app
-└── packages/
-    ├── backend/         # NestJS REST API
-    └── food-data/       # Importers for GRIT's food database (USDA, Open Food Facts, national tables)
+├── packages/
+│   ├── backend/         # NestJS REST API
+│   └── food-data/       # Importers for GRIT's food database (USDA, Open Food Facts, national tables)
+└── ml/                  # Training, tests and accuracy reports for GRIT's models (Python)
 ```
 
 ---
@@ -124,7 +125,7 @@ The `preview` profile outputs a plain `.apk` (~10–15 min cloud build via EAS).
 | `meal-parse` | `POST /food/parse` (text and/or photo → items, matched to measured foods in the database, then branded ones, then estimated), `POST /food/parse/log`, `GET /food/memories`, `DELETE /food/memories/:id` |
 | `nutrients` | `GET /nutrients/day?date=` (vitamins, minerals, fibre, sodium and saturated fat against US Dietary Reference Intakes, with how much of the day's calories have data), `GET /nutrients/week?date=` (nutrients low on most days) |
 | `health` | `POST /health/import` (workouts with heart rate and distance, daily steps and sleep, weigh-ins, and recovery and cycle metrics from Apple Health / Health Connect; workout calories from heart rate when the device gives none), `GET /health/recent` (with recovery metrics against their 30-day average), `GET /health/cycle` |
-| `workouts` | `POST /workouts` (a finished workout, saved once per `clientId`), `GET /workouts`, `GET/PUT/DELETE /workouts/:id`, `POST /workouts/prepare` (last time, records and the progression rules' targets), `POST /workouts/parse` (Say it), `GET /workouts/exercises/:id/history` |
+| `workouts` | `POST /workouts` (a finished workout, saved once per `clientId`), `GET /workouts`, `GET/PUT/DELETE /workouts/:id`, `POST /workouts/prepare` (last time, records and the progression rules' targets), `POST /workouts/parse` (Say it), `GET /workouts/exercises/:id/history`, `GET /workouts/strength-levels` (squat, bench press and deadlift next to people who compete, if the user turned it on; Phase 9, see [`ml/`](./ml/README.md)) |
 | `activity` | `GET/POST /activity-logs`, `GET /activity-logs/week?date=`, `PATCH/DELETE /activity-logs/:id`, `POST /activity-logs/:id/kudos` |
 | `habits` | `GET/POST/PUT/DELETE /habits`, `POST/DELETE /habits/:id/log?date=`, `GET /habits/streaks`, `GET /habits/:id/streak` |
 | `workout-plan` | `GET /workout-plan`, `POST /workout-plan/generate` (exercises chosen from the library, avoiding injuries in coach notes), `PUT /workout-plan/days/:day` |

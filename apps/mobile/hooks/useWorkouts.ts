@@ -90,7 +90,7 @@ export function useDeleteWorkout() {
   return useMutation({
     mutationFn: (id: string) => api.delete(`/workouts/${id}`).then((r) => r.data),
     onSuccess: () => {
-      for (const key of ['workouts', 'activity-logs', 'activity-week', 'workout-history', 'feed', 'challenges']) {
+      for (const key of ['workouts', 'activity-logs', 'activity-week', 'workout-history', 'strength-levels', 'feed', 'challenges']) {
         qc.invalidateQueries({ queryKey: [key] });
       }
     },
@@ -113,7 +113,7 @@ export interface ExerciseHistory {
 
 export function useExerciseHistory(exerciseId: string | null) {
   return useQuery<ExerciseHistory>({
-    queryKey: ['workout-history', exerciseId],
+    queryKey: ['workout-history', 'strength-levels', exerciseId],
     queryFn: () => api.get(`/workouts/exercises/${encodeURIComponent(exerciseId!)}/history`).then((r) => r.data),
     enabled: !!exerciseId,
   });

@@ -64,6 +64,9 @@ model User {
   // Turning it off deletes what was imported.
   consentCycleData       Boolean   @default(false)
 
+  // Compare squat, bench press and deadlift with people who compete (Phase 9)
+  showStrengthLevels Boolean @default(false)
+
   // Meal descriptions/photos read by the AI today (a daily cap)
   aiParseDay   String?
   aiParseCount Int     @default(0)

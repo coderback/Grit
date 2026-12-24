@@ -29,7 +29,7 @@ queryClient.setMutationDefaults(SAVE_WORKOUT, {
   retryDelay: (n) => Math.min(30_000, 2000 * 2 ** n),
   onSuccess: (_saved, body: SaveWorkoutBody) => {
     useWorkoutStore.getState().markSaved(body.clientId);
-    for (const key of ['activity-logs', 'activity-week', 'workouts', 'workout-plan', 'workout-history', 'workout-prepare', 'feed', 'challenges', 'trends']) {
+    for (const key of ['activity-logs', 'activity-week', 'workouts', 'workout-plan', 'workout-history', 'strength-levels', 'workout-prepare', 'feed', 'challenges', 'trends']) {
       queryClient.invalidateQueries({ queryKey: [key] });
     }
   },
