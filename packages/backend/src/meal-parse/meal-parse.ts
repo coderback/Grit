@@ -383,10 +383,10 @@ Don't give advice. Only food the person ate.`;
  * Whether a database food's calories are close enough to the reading's to
  * be the same thing as eaten: raw rice (365 kcal per 100 g) isn't cooked
  * rice (130), and raw chicken breast (120) isn't roasted (165). Within
- * 20%, or 15 kcal for very light foods.
+ * 20% unless told otherwise, or 15 kcal for very light foods.
  */
-export function sameAsEaten(dbKcal: number, readKcal: number) {
+export function sameAsEaten(dbKcal: number, readKcal: number, within = 0.2) {
   if (!(readKcal > 0)) return false;
   if (readKcal < 40) return Math.abs(dbKcal - readKcal) <= 15;
-  return Math.abs(dbKcal - readKcal) / readKcal <= 0.2;
+  return Math.abs(dbKcal - readKcal) / readKcal <= within;
 }

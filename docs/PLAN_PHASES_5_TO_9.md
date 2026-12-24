@@ -770,7 +770,8 @@ A model ships only if it beats every baseline on its test set.
 
 ## 9.2 Nutrition models (weeks 2–4)
 
-1. **Name matcher:** maps "fried egg on sourdough" or "chicken shawarma" to
+1. **Name matcher** (built with rules alone, which passed the gate; see
+   `ml/reports/name-matcher.md`): maps "fried egg on sourdough" or "chicken shawarma" to
    the right foods in the database.
    - **Candidates:** the top 50 from Postgres search, plus a text-embedding
      search. Embeddings are stored with `pgvector`, from a small open model

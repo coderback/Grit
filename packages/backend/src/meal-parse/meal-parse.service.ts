@@ -34,6 +34,12 @@ import type { LogParsedMealDto, ParseMealDto } from './meal-parse.dto';
 
 export { DAILY_PARSES } from '../common/parse-quota';
 const MAX_ITEMS = 12;
+// Below this fit (see food-match.ts), the AI's own estimate is used instead
+const GOOD_FIT = 0.4;
+// At this fit the name is the food's own. Recipes differ more than single
+// foods do, and have no raw version to mix up, so their calories may too
+const OWN_NAME = 1.1;
+const DISH_RANGE = 0.5;
 
 @Injectable()
 export class MealParseService {
@@ -105,17 +111,36 @@ export class MealParseService {
 
       const words = queryWords(searchKey(name));
       if (!words.length) return undefined;
-      const generic = await this.db.search(name, {
-        kinds: ['generic', 'dish'],
-        country,
-        limit: 8,
-      });
-      const matches = generic.filter(
-        (h) =>
-          h.basis === 'measured' &&
-          hasWords(h.name, words) &&
-          sameAsEaten(h.calories, item.kcalPer100g),
-      );
+      let matches: NormalizedFood[] = [];
+      for (const text of readings(name)) {
+        const found = await this.db.find(text, {
+          kinds: ['generic', 'dish'],
+          country,
+          limit: 8,
+          reading: {
+            kcal: item.kcalPer100g,
+            protein: item.proteinPer100g,
+            carbs: item.carbsPer100g,
+            fat: item.fatPer100g,
+          },
+        });
+        matches = found
+          .filter(
+            ({ food, fit }) =>
+              food.basis === 'measured' &&
+              fit.complete &&
+              fit.score >= GOOD_FIT &&
+              sameAsEaten(
+                food.calories,
+                item.kcalPer100g,
+                isRecipe(food, item) && fit.score >= OWN_NAME
+                  ? DISH_RANGE
+                  : undefined,
+              ),
+          )
+          .map((f) => f.food);
+        if (matches.length) break;
+      }
       if (!matches.length) return undefined;
       const match = matchOf(matches[0]);
       if (!opts.portion) return match;
@@ -434,11 +459,17 @@ function matchOf(f: NormalizedFood): DbMatch {
   };
 }
 
-/**
- * Every word starts a word of the name: "pea" finds "Peas, green" but not
- * "Pears"; "egg" (from "eggs") finds "Egg, whole".
- */
-function hasWords(name: string, words: string[]) {
-  const text = ` ${searchKey(name)}`;
-  return words.every((w) => wordForms(w).some((f) => text.includes(` ${f}`)));
+function isRecipe(food: NormalizedFood, item: ModelItem) {
+  return (
+    food.kind === 'dish' ||
+    item.category === 'mixed_dish' ||
+    item.category === 'sweets_snacks'
+  );
+}
+
+/** "akara (bean fritter)" as "akara", then "bean fritter". */
+function readings(name: string): string[] {
+  const inside = [...name.matchAll(/\(([^)]*)\)/g)].map((m) => m[1].trim());
+  const outside = name.replace(/\([^)]*\)/g, ' ').trim();
+  return [outside, ...inside].filter((t) => searchKey(t).length > 0);
 }
