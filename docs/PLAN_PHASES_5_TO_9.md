@@ -780,7 +780,7 @@ A model ships only if it beats every baseline on its test set.
      corrections.
    - **Gate:** top-1 accuracy at least 75% and top-5 at least 92% on the
      hand-labelled set, ahead of plain search.
-2. **Portion defaults:** realistic default grams for Smart log and search.
+2. **Portion defaults** (built; see `ml/reports/portion-defaults.md`): realistic default grams for Smart log and search.
    - **Data:** portion weights from FNDDS, plus the median amount eaten per
      food and meal from NHANES dietary recalls.
    - **Output:** precomputed into `FoodServing` with `typical = true`.

@@ -405,9 +405,7 @@ are retried nightly. The app needs a new build for the "Add it" flow.
 
 ## Phase 9 (in progress)
 
-Built, not deployed yet:
-
-- **Strength levels:** "stronger than about 62% of men who compete", for
+- **Strength levels** (live on the backend; needs a new app build): "stronger than about 62% of men who compete", for
   squat, bench press and deadlift, by sex, bodyweight and age.
   - Fitted on 186,000 lifters from OpenPowerlifting's public-domain results:
     raw, full-power meets of the last 5 years, each lifter once.
@@ -425,18 +423,29 @@ Built, not deployed yet:
 - **`ml/`:** training code, tests and reports for this and later models. CI
   checks each shipped model against a small sample.
 
-**Before the backend is deployed:** apply the migration
-`20261224120000_phase9_strength_levels` (one column on `users`). The new
-backend reads that column on every profile request, and the old one ignores
-it, so applying it first is safe.
+- **Portion defaults** (built, not deployed yet): foods start on what people
+  really eat instead of USDA's guess or 100 g.
+  - Medians from 13,000 adults' food diaries (NHANES 2017 to 2023) for USDA's
+    survey foods; for the rest, a guess from similar foods, only when the
+    match is strong. Shown as a household measure when one is close ("2
+    slices"), else "typical portion".
+  - Smart log uses the survey's portions when someone says nothing about how
+    much, and there's no photo.
+  - **Gate passed:** closer than the AI's own guesses for 77% of foods, on
+    people the medians weren't worked out from. See
+    [`ml/reports/portion-defaults.md`](../ml/reports/portion-defaults.md).
+  - Alcohol stays at one drink, and GRIT's Nigerian recipes keep their own
+    portions. The amounts are American: check them for other regions once
+    there's logging data.
+  - **After deploying:** run the Food data workflow for `fdc`, `cofid`, `cnf`
+    and `ciqual`. There's no migration.
 
 Still planned (see [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped
 by the research in
 [`reports/GRIT health fitness nutrition moat.md`](../reports/GRIT%20health%20fitness%20nutrition%20moat.md)):
 
 - **Phase 9 — ML and research (about 5 weeks):**
-  - nutrition: the name matcher, portion defaults, the micronutrient
-    estimator and a public accuracy page;
+  - nutrition: the name matcher, the micronutrient estimator and a public accuracy page;
   - fitness: personal burn calibration and a cycle-aware weight trend.
 
 ## Later
