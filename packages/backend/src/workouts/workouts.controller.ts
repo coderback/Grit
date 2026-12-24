@@ -14,6 +14,7 @@ import { Throttle } from '@nestjs/throttler';
 import { AuthGuard } from '../auth/auth.guard';
 import { CurrentUser } from '../common/current-user.decorator';
 import { UtcOffset } from '../common/utc-offset.decorator';
+import { StrengthLevelsService } from './strength-levels.service';
 import { WorkoutsService } from './workouts.service';
 import {
   ParseSetsDto,
@@ -28,7 +29,10 @@ type Me = { supabaseId: string };
 @Controller('workouts')
 @UseGuards(AuthGuard)
 export class WorkoutsController {
-  constructor(private workouts: WorkoutsService) {}
+  constructor(
+    private workouts: WorkoutsService,
+    private strengthLevels: StrengthLevelsService,
+  ) {}
 
   /** Saves a finished workout. Safe to retry with the same clientId. */
   @Post()
@@ -62,6 +66,12 @@ export class WorkoutsController {
     @UtcOffset() offset: number,
   ) {
     return this.workouts.parse(user.supabaseId, body, offset);
+  }
+
+  /** How the user's squat, bench press and deadlift compare with people who compete. */
+  @Get('strength-levels')
+  levels(@CurrentUser() user: Me, @UtcOffset() offset: number) {
+    return this.strengthLevels.levels(user.supabaseId, offset);
   }
 
   @Get('exercises/:exerciseId/history')

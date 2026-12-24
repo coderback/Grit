@@ -212,6 +212,11 @@ export class UpdateUserDto {
   @IsOptional()
   @IsBoolean()
   consentCycleData?: boolean;
+
+  // Compare lifts with people who compete
+  @IsOptional()
+  @IsBoolean()
+  showStrengthLevels?: boolean;
 }
 
 export class SyncUserDto {
