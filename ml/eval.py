@@ -4,11 +4,14 @@ The full tests, on all the data, are in reports/. This one catches a model file
 that was edited, truncated or built by code that has since changed.
 """
 
+import json
 import sys
 from pathlib import Path
 
 import pandas as pd
 
+from portions.evaluate import miss
+from portions.train import PATH as PORTIONS
 from strength.evaluate import check
 from strength.model import Model
 
@@ -26,8 +29,17 @@ def strength() -> list[str]:
     return problems
 
 
+def portion_defaults() -> list[str]:
+    rows = pd.read_csv(SAMPLES / "portions.csv")
+    shipped = json.loads(PORTIONS.read_text())["portions"]["fdc"]
+    ours = miss(rows.food.map(shipped).fillna(rows.usda), rows.eaten).mean()
+    usda = miss(rows.usda, rows.eaten).mean()
+    print(f"\nPortion defaults: average miss {ours:.3f} on {len(rows):,} diary entries, {usda:.3f} with USDA's defaults")
+    return [] if ours < usda * 0.95 else ["Portion defaults aren't closer than USDA's"]
+
+
 if __name__ == "__main__":
-    failed = strength()
+    failed = strength() + portion_defaults()
     if failed:
         print("\nFailed:", *failed, sep="\n- ")
         sys.exit(1)

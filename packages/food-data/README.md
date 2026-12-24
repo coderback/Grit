@@ -69,6 +69,17 @@ kept in [`data/`](data/README.md), as downloaded in a browser.
   and Branded twice a year (April and October/December), FNDDS every two
   years, SR Legacy never (2018-04 is final).
 
+### Portion defaults
+
+`data/portions.json` says how much people typically eat of about 17,800
+generic foods, by source and key. `src/portions.ts` applies it to every import:
+the portion becomes the food's typical serving, as a household measure when one
+is within 10% ("2 slices", "1/2 cup") and otherwise as "typical portion". FNDDS's
+own "1 serving" is replaced; other servings stay as choices. Foods that aren't
+listed keep the source's default. The file is made by [`ml/portions`](../../ml/README.md#portion-defaults);
+after changing it, import `fdc`, `cofid`, `cnf` and `ciqual` again. `npm run
+export-foods` writes the CSV it's trained on.
+
 ### Open Food Facts
 
 - All OFF data goes through `offRecord` in
@@ -111,7 +122,7 @@ kept in [`data/`](data/README.md), as downloaded in a browser.
   α-tocopherol equivalents. No caffeine column. Alcoholic drinks are per
   100 ml, taken as per 100 g.
 - 2,887 foods, 2,854 with energy. Country `gb`, kind `generic`, measured,
-  verified, quality 1, no servings (CoFID has no portions), `fetchedAt` the
+  verified, quality 1, no servings of its own (CoFID has no portions; see Portion defaults), `fetchedAt` the
   release date (2021-03-19).
 
 ### Canada's CNF
@@ -155,7 +166,7 @@ AMOUNT`, `CONVERSION FACTOR`, `MEASURE NAME` and `FOOD GROUP` are read;
   DFE (56702), else total (56700).
 - 3,484 foods, 3,341 with energy. Country `fr`, the French name as another
   name, the subgroup as the category, kind `dish` for starters and dishes
-  (group 01), else `generic`; no servings (CIQUAL has no portions);
+  (group 01), else `generic`; no servings of its own (CIQUAL has no portions);
   measured, verified, quality 1.
 
 ### Finland's Fineli

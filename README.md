@@ -247,7 +247,7 @@ A cloud instance can't run a simulator. Use it for type-checking and linting, or
 
 ### Food data
 
-GRIT's food database is filled by the importers in [`packages/food-data`](./packages/food-data/README.md): USDA FoodData Central (public domain), Open Food Facts (ODbL) and the national tables of the UK (CoFID, Open Government Licence), Canada (CNF, OGL – Canada), France (CIQUAL, Licence Ouverte) and Finland (Fineli, CC BY 4.0), plus GRIT's own regional recipes (Nigerian dishes first) worked out from them. Each is idempotent, so a re-run changes nothing. The [Food data workflow](./.github/workflows/food-data.yml) runs them against the database in the `DIRECT_URL` repository secret: by hand for full imports, and daily for Open Food Facts' changes. Sources are credited in the app under Profile → Food data sources.
+GRIT's food database is filled by the importers in [`packages/food-data`](./packages/food-data/README.md): USDA FoodData Central (public domain), Open Food Facts (ODbL) and the national tables of the UK (CoFID, Open Government Licence), Canada (CNF, OGL – Canada), France (CIQUAL, Licence Ouverte) and Finland (Fineli, CC BY 4.0), plus GRIT's own regional recipes (Nigerian dishes first) worked out from them. Each food starts on the portion people really eat, from the US NHANES food diaries (public domain; see [`ml/reports/portion-defaults.md`](./ml/reports/portion-defaults.md)). Each is idempotent, so a re-run changes nothing. The [Food data workflow](./.github/workflows/food-data.yml) runs them against the database in the `DIRECT_URL` repository secret: by hand for full imports, and daily for Open Food Facts' changes. Sources are credited in the app under Profile → Food data sources.
 
 ---
 

@@ -14,6 +14,7 @@ const item = (over: Partial<ModelItem> = {}): ModelItem => ({
   portion: '1 bowl',
   grams: 80,
   quantityStated: false,
+  amountDescribed: false,
   kcalPer100g: 370,
   proteinPer100g: 13,
   carbsPer100g: 60,
@@ -62,6 +63,29 @@ describe('meal parsing', () => {
     const est = groundItem(item(), undefined, undefined);
     expect(est.source).toBe('estimate');
     expect(est.per100.kcal).toBe(370);
+  });
+
+  it('uses the usual portion only when nothing was said about how much', () => {
+    const db = {
+      kcal: 389,
+      protein: 17,
+      carbs: 66,
+      fat: 7,
+      portion: { label: '1/2 cup', grams: 40.5 },
+    };
+    expect(groundItem(item(), undefined, db)).toMatchObject({
+      grams: 41,
+      portion: '1/2 cup',
+    });
+    for (const said of [{ amountDescribed: true }, { quantityStated: true }]) {
+      expect(groundItem(item(said), undefined, db)).toMatchObject({
+        grams: 80,
+        portion: '1 bowl',
+      });
+    }
+    // Their own usual amount still comes first
+    const mem = { kcal: 380, protein: 12, carbs: 62, fat: 8, usualGrams: 60 };
+    expect(groundItem(item(), mem, db).grams).toBe(60);
   });
 
   it('keeps estimates possible', () => {

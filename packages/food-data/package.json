@@ -6,6 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "import": "tsx src/cli.ts",
+    "export-foods": "tsx src/export-foods.ts",
     "test": "node ../../node_modules/jest/bin/jest.js --config ./jest.config.json",
     "test:db": "node ../../node_modules/jest/bin/jest.js --config ./jest-db.json --runInBand",
     "lint": "eslint \"src/**/*.ts\"",

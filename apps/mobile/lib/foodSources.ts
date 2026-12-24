@@ -4,7 +4,7 @@
  * Nutrients screen. Edit the wording here.
  */
 export interface FoodSource {
-  /** The `source` code foods carry (fdc, off, cofid, cnf, ciqual, fineli) */
+  /** The `source` code foods carry (fdc, off, cofid, cnf, ciqual, fineli), or nhanes for portions */
   code: string;
   name: string;
   /** Who publishes it, or the attribution the licence asks for */
@@ -60,6 +60,13 @@ export const FOOD_SOURCES: FoodSource[] = [
     credit: 'Finnish Institute for Health and Welfare (THL), Fineli, the Finnish food composition database, release 20.',
     licence: 'Creative Commons Attribution 4.0 (CC BY 4.0)',
     url: 'https://fineli.fi',
+  },
+  {
+    code: 'nhanes',
+    name: 'NHANES (typical portions)',
+    credit: 'Portions worked out by GRIT from the National Health and Nutrition Examination Survey, U.S. Centers for Disease Control and Prevention, National Center for Health Statistics.',
+    licence: 'Public domain',
+    url: 'https://wwwn.cdc.gov/nchs/nhanes',
   },
 ];
 
