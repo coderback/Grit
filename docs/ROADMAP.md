@@ -423,7 +423,7 @@ are retried nightly. The app needs a new build for the "Add it" flow.
 - **`ml/`:** training code, tests and reports for this and later models. CI
   checks each shipped model against a small sample.
 
-- **Portion defaults** (built, not deployed yet): foods start on what people
+- **Portion defaults** (live, except French foods): foods start on what people
   really eat instead of USDA's guess or 100 g.
   - Medians from 13,000 adults' food diaries (NHANES 2017 to 2023) for USDA's
     survey foods; for the rest, a guess from similar foods, only when the
@@ -437,15 +437,26 @@ are retried nightly. The app needs a new build for the "Add it" flow.
   - Alcohol stays at one drink, and GRIT's Nigerian recipes keep their own
     portions. The amounts are American: check them for other regions once
     there's logging data.
-  - **After deploying:** run the Food data workflow for `fdc`, `cofid`, `cnf`
-    and `ciqual`. There's no migration.
+  - French foods (`ciqual`) wait for the source's website, which is down for
+    maintenance until 4 January 2027. Then run the Food data workflow for it.
+
+- **Name matcher** (built, not deployed yet): search and Smart log put the food
+  itself first, so "steak" no longer gives steak sauce.
+  - The right food is first for 81% of 438 test phrases (66% before) and in the
+    first five for 92% (85% before). Smart log picks a wrong food for 2% (8%
+    before).
+  - **Gate passed**, with nothing to spare on the first five. See
+    [`ml/reports/name-matcher.md`](../ml/reports/name-matcher.md).
+  - Rules were enough, so there's no trained model, migration or import.
+  - A third of the Nigerian test phrases have no right food in the database:
+    more recipes would help there.
 
 Still planned (see [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped
 by the research in
 [`reports/GRIT health fitness nutrition moat.md`](../reports/GRIT%20health%20fitness%20nutrition%20moat.md)):
 
 - **Phase 9 — ML and research (about 5 weeks):**
-  - nutrition: the name matcher, the micronutrient estimator and a public accuracy page;
+  - nutrition: the micronutrient estimator and a public accuracy page;
   - fitness: personal burn calibration and a cycle-aware weight trend.
 
 ## Later

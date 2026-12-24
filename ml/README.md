@@ -11,6 +11,7 @@ trained on, and beats simpler methods. Each one's report is in `reports/`.
 |---|---|---|
 | Strength levels | `packages/backend/data/strength-levels.json` (17 KB) | [strength-levels.md](reports/strength-levels.md) |
 | Portion defaults | `packages/food-data/data/portions.json` (350 KB) | [portion-defaults.md](reports/portion-defaults.md) |
+| Name matcher | rules in `packages/backend/src/food/food-match.ts` | [name-matcher.md](reports/name-matcher.md) |
 
 ## Set up
 
@@ -54,9 +55,16 @@ public domain. A copy is at <https://gitlab.com/openpowerlifting/opl-data>.
 `samples/strength.csv` holds 10,000 lifters' sex, bodyweight, age and lifts,
 without names or meets.
 
+## Name matcher
+
+Which food someone means by "steak" or "chips". Rules, not a trained model, so
+there's nothing to train: [the report](reports/name-matcher.md) says how to run
+the test. `samples/food-names.csv` holds the graded phrases, and
+`samples/food-name-readings.json` what the AI read for each.
+
 ## Portion defaults
 
-How many grams a food starts on: 56 g (2 slices) of bread, 14 g of olive oil.
+How many grams a food starts on: 56 g (2 slices) of bread, 9 g of olive oil.
 
 ```bash
 npm run export-foods -w packages/food-data -- ../../ml/data/foods.csv   # from the repository root

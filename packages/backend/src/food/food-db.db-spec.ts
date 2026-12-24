@@ -170,6 +170,21 @@ describe('food database search', () => {
     expect(typo.map((r) => r.name)).toContain('Blorvak pie');
   });
 
+  it('puts the food itself before foods named after it, and drops lookalikes', async () => {
+    await seed('test_sauce', 'Quendle sauce', { popularity: 90 });
+    await seed('test_quendle', 'Meat, quendle, roasted');
+    await seed('test_lookalike', 'Quenbrat biscuit');
+    const names = (await foodDb.search('quendle')).map((r) => r.name);
+    expect(names[0]).toBe('Meat, quendle, roasted');
+    expect(names).toContain('Quendle sauce');
+    expect(names).not.toContain('Quenbrat biscuit');
+
+    // A longer name than any food has still finds the closest
+    const longer = await foodDb.find('quendle roasted zimbo');
+    expect(longer[0].food.name).toBe('Meat, quendle, roasted');
+    expect(longer[0].fit.complete).toBe(false);
+  });
+
   it('returns what the app needs: id, servings, verified, per-100 g macros', async () => {
     const [raw] = await foodDb.search('blorvaks raw', { country: 'US' });
     expect(raw).toMatchObject({

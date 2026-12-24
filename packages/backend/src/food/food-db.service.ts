@@ -3,7 +3,8 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { cleanRecord, round4, type FoodRecord } from './food-record';
 import { barcodeCandidates, searchKey } from './food-text';
-import { synonymsOf } from './synonyms';
+import { foodFit, foodQuery, type Fit, type Reading } from './food-match';
+import { otherNamesOf, synonymsOf } from './synonyms';
 import type { NormalizedFood } from './food.types';
 import {
   isNutrientCode,
@@ -26,6 +27,8 @@ import {
 
 export const MIN_QUERY_LENGTH = 3;
 const SEARCH_LIMIT = 25;
+// Foods the database proposes by spelling, for the matcher to put in order
+const CANDIDATES = 150;
 // How long a search may take before it gives up (the app then sees fewer results)
 const SEARCH_TIMEOUT_MS = 2500;
 // Below this, the typo-tolerant search runs too
@@ -33,6 +36,11 @@ const ENOUGH_RESULTS = 5;
 // Products outside the core considered per search: enough to find a brand,
 // few enough to rank in a few milliseconds
 const PRODUCT_SAMPLE = 3000;
+// How alike (0 to 1) letters must be for a misspelt word to find foods; the
+// ones that share no word with it are then dropped
+const FUZZY_THRESHOLD = 0.4;
+// How much a food's contents count against its name, when the AI read some
+const GAP_WEIGHT = 0.45;
 // How many personal foods (from Smart log's memory) lead the results
 const MEMORY_RESULTS = 3;
 // The most remembered foods looked through for them
@@ -60,8 +68,23 @@ type FoodWithParts = Prisma.FoodGetPayload<{ include: typeof FOOD_PARTS }>;
 interface SearchRow {
   id: string;
   mine: boolean;
-  score: number;
-  wsim: number;
+  local: boolean;
+  name: string;
+  brand: string | null;
+  names: string[];
+  kind: string;
+  verified: boolean;
+  quality: number;
+  popularity: number;
+  kcal: number | null;
+  protein: number | null;
+  carbs: number | null;
+  fat: number | null;
+}
+
+export interface FoundFood {
+  food: NormalizedFood;
+  fit: Fit;
 }
 
 export interface SearchOptions {
@@ -71,6 +94,8 @@ export interface SearchOptions {
   /** Only these kinds of food */
   kinds?: string[];
   limit?: number;
+  /** What the AI read for it, so foods with other contents rank lower */
+  reading?: Reading;
 }
 
 /**
@@ -114,89 +139,132 @@ export class FoodDbService {
     const key = searchKey(query);
     if (key.length < MIN_QUERY_LENGTH) return [];
     const limit = opts.limit ?? SEARCH_LIMIT;
-    const words = queryWords(key);
+    const results = (await this.find(query, opts)).map((f) => f.food);
+    if (opts.userId && !opts.kinds) {
+      const memories = await this.memories(opts.userId, queryWords(key), key);
+      return [...memories, ...results].slice(0, limit);
+    }
+    return results;
+  }
+
+  /** The best foods for some words, best first, and how well each fits. */
+  async find(query: string, opts: SearchOptions = {}): Promise<FoundFood[]> {
+    const limit = opts.limit ?? SEARCH_LIMIT;
     const country = opts.country?.toLowerCase() ?? '';
+    const key = searchKey(query);
+    const texts = [key, ...otherNamesOf(key, country)];
+    const byId = new Map<string, SearchRow>();
+    // Found by similar letters alone
+    const lookalikes = new Set<string>();
+    const add = (rows: SearchRow[]) => {
+      for (const r of rows) if (!byId.has(r.id)) byId.set(r.id, r);
+    };
 
     // A ranking query that fails or runs out of time leaves fewer results,
     // never none: the exact matches and the user's memories still come back
-    let rows: SearchRow[] = [];
     try {
-      rows = await this.rank(key, words, country, opts, limit);
+      const found = await Promise.all(
+        texts.map((t) => this.rank(t, queryWords(t), country, opts)),
+      );
+      found.forEach(add);
     } catch (err) {
       this.logger.warn(`Food search failed: ${String(err)}`);
     }
-    if (rows.length < ENOUGH_RESULTS) {
+    if (byId.size < ENOUGH_RESULTS) {
       try {
-        const fuzzy = await this.rank(key, null, country, opts, limit);
-        const seen = new Set(rows.map((r) => r.id));
-        rows = [...rows, ...fuzzy.filter((r) => !seen.has(r.id))]
-          // The user's own foods first, whichever query found them (stable,
-          // so exact matches still lead within each group)
-          .sort((a, b) => Number(b.mine) - Number(a.mine))
-          .slice(0, limit);
+        // All the words but one ("Victoria sponge cake"), and near misses
+        const words = queryWords(key);
+        // "Scone with jam and cream" is at least a scone
+        const main = key.split(/ with | and /)[0];
+        const [alike, ...others] = await Promise.all([
+          this.rank(key, null, country, opts),
+          ...(main !== key
+            ? [this.rank(main, queryWords(main), country, opts)]
+            : []),
+          ...(words.length > 1
+            ? [this.rank(key, words, country, opts, true)]
+            : []),
+        ]);
+        others.forEach(add);
+        for (const r of alike) if (!byId.has(r.id)) lookalikes.add(r.id);
+        add(alike);
       } catch (err) {
         this.logger.warn(`Fuzzy food search failed: ${String(err)}`);
       }
     }
+    const ranked = inOrder(
+      [query, ...texts.slice(1)],
+      [...byId.values()],
+      opts.reading,
+    )
+      .filter(({ row, fit }) => fit.related || !lookalikes.has(row.id))
+      .slice(0, limit * 2);
 
     const foods = await this.prisma.food.findMany({
-      where: { id: { in: rows.map((r) => r.id) } },
+      where: { id: { in: ranked.map((r) => r.row.id) } },
       include: {
         servings: true,
         nutrients: { where: { nutrient: { in: MACRO_CODES } } },
         barcodes: { take: 1, orderBy: { code: 'asc' } },
       },
     });
-    const byId = new Map(foods.map((f) => [f.id, f]));
+    const loaded = new Map(foods.map((f) => [f.id, f]));
 
     // The same food from two national tables reads the same: keep the better one
     const seenNames = new Set<string>();
-    const results: NormalizedFood[] = [];
-    for (const row of rows) {
-      const food = byId.get(row.id);
+    const results: FoundFood[] = [];
+    for (const { row, fit } of ranked) {
+      const food = loaded.get(row.id);
       if (!food) continue;
       const nameKey = `${searchKey(food.name)}|${searchKey(food.brand ?? '')}`;
       if (seenNames.has(nameKey)) continue;
       seenNames.add(nameKey);
-      results.push({ ...toNormalized(food, false), mine: row.mine });
+      results.push({
+        food: { ...toNormalized(food, false), mine: row.mine },
+        fit,
+      });
     }
-
-    if (opts.userId && !opts.kinds) {
-      const memories = await this.memories(opts.userId, words, key);
-      return [...memories, ...results].slice(0, limit);
-    }
-    return results;
+    return results.slice(0, limit);
   }
 
   /**
-   * Ranked food ids. With `words`, every word must appear in the food's
-   * search text (fast, index-backed); without, trigram word similarity
-   * finds near misses.
+   * The foods whose names are closest in spelling, for inOrder() to rank.
+   * With `words`, every word must appear in the food's search text (fast,
+   * index-backed), or all but one with `allButOne`; without, trigram word
+   * similarity finds near misses.
    */
   private async rank(
     key: string,
     words: string[] | null,
     country: string,
     opts: SearchOptions,
-    limit: number,
+    allButOne = false,
   ): Promise<SearchRow[]> {
     // Each word, or another word for the same food ("yoghurt" or "yogurt");
     // without words, trigram word similarity (typos, word order)
-    const matchOn = (column: Prisma.Sql) =>
-      words && words.length
-        ? Prisma.join(
-            words.map(
-              (w) =>
-                Prisma.sql`(${Prisma.join(
-                  wordForms(w).map(
-                    (form) => Prisma.sql`${column} LIKE ${likePattern(form)}`,
-                  ),
-                  ' OR ',
-                )})`,
+    const matchOn = (column: Prisma.Sql) => {
+      if (!words?.length) {
+        return Prisma.sql`${key} OPERATOR(extensions.<%) ${column}`;
+      }
+      const each = words.map(
+        (w) =>
+          Prisma.sql`(${Prisma.join(
+            wordForms(w).map(
+              (form) => Prisma.sql`${column} LIKE ${likePattern(form)}`,
             ),
+            ' OR ',
+          )})`,
+      );
+      if (!allButOne) return Prisma.join(each, ' AND ');
+      const without = each.map(
+        (_, left) =>
+          Prisma.sql`(${Prisma.join(
+            each.filter((_, i) => i !== left),
             ' AND ',
-          )
-        : Prisma.sql`${key} OPERATOR(extensions.<%) ${column}`;
+          )})`,
+      );
+      return Prisma.sql`(${Prisma.join(without, ' OR ')})`;
+    };
     const core = matchOn(Prisma.sql`f."coreText"`);
     const all = matchOn(Prisma.sql`f."searchText"`);
     // Foods held for review (repeated reports) or removed by a reviewer
@@ -253,7 +321,7 @@ export class FoodDbService {
         FROM cand c JOIN foods h ON h.id = c.id
       ),
       ranked AS (
-        SELECT id, mine, wsim, name, brand,
+        SELECT id, mine, local, name, brand,
           ((CASE WHEN mine THEN 1.0 ELSE 0 END)
            + (CASE WHEN local THEN 0.25 ELSE 0 END)
            + 0.5 * sim + 0.2 * wsim
@@ -269,17 +337,24 @@ export class FoodDbService {
       -- called "Baguette" would otherwise fill it, and the national
       -- table's baguette would never be seen
       best AS (
-        SELECT DISTINCT ON (name, brand) id, mine, wsim, score
+        SELECT DISTINCT ON (name, brand) id, mine, local, score
         FROM ranked
         ORDER BY name, brand, score DESC, id
-      )
-      SELECT id, mine, wsim::float8 AS wsim, score::float8 AS score
-      FROM best
-      ORDER BY score DESC, id
-      LIMIT ${limit * 2}`;
+      ),
+      top AS (SELECT * FROM best ORDER BY score DESC, id LIMIT ${CANDIDATES})
+      SELECT t.id, t.mine, coalesce(t.local, false) AS local,
+        f.name, f.brand, f.kind, f.verified, f.quality, f.popularity,
+        ARRAY(SELECT n.name FROM food_names n WHERE n."foodId" = f.id) AS names,
+        (SELECT amount FROM food_nutrients WHERE "foodId" = f.id AND nutrient = 'kcal') AS kcal,
+        (SELECT amount FROM food_nutrients WHERE "foodId" = f.id AND nutrient = 'protein_g') AS protein,
+        (SELECT amount FROM food_nutrients WHERE "foodId" = f.id AND nutrient = 'carbs_g') AS carbs,
+        (SELECT amount FROM food_nutrients WHERE "foodId" = f.id AND nutrient = 'fat_g') AS fat
+      FROM top t JOIN foods f ON f.id = t.id
+      ORDER BY t.score DESC, t.id`;
 
     return this.prisma.$transaction(async (tx) => {
-      await tx.$executeRaw`SELECT set_config('statement_timeout', ${String(SEARCH_TIMEOUT_MS)}, true)`;
+      await tx.$executeRaw`SELECT set_config('statement_timeout', ${String(SEARCH_TIMEOUT_MS)}, true),
+        set_config('pg_trgm.word_similarity_threshold', ${String(FUZZY_THRESHOLD)}, true)`;
       return tx.$queryRaw<SearchRow[]>(sql);
     });
   }
@@ -486,6 +561,44 @@ export class FoodDbService {
         this.logger.warn(`Couldn't count a log for ${foodId}: ${String(err)}`),
     );
   }
+}
+
+/**
+ * Best first: the user's own foods, then how well the name fits (see
+ * food-match.ts), helped a little by being from their country, checked by a
+ * source, and logged often. `texts` are what was typed and other names for it.
+ */
+function inOrder(
+  texts: string[],
+  rows: SearchRow[],
+  reading?: Reading,
+): { row: SearchRow; fit: Fit }[] {
+  const queries = texts.map((t) => foodQuery(t, !reading));
+  return rows
+    .map((row) => {
+      const per100 =
+        row.kcal === null
+          ? undefined
+          : {
+              kcal: row.kcal,
+              protein: row.protein ?? 0,
+              carbs: row.carbs ?? 0,
+              fat: row.fat ?? 0,
+            };
+      const fit = queries
+        .map((q) => foodFit(q, { ...row, per100 }, reading))
+        .reduce((a, b) => (b.score > a.score ? b : a));
+      const score =
+        fit.score -
+        GAP_WEIGHT * Math.min(1.5, fit.gap) +
+        (row.mine ? 1 : 0) +
+        (row.local ? 0.12 : 0) +
+        (row.verified ? 0.1 : 0) +
+        0.2 * row.quality +
+        0.1 * Math.min(1, Math.log1p(row.popularity) / Math.log(101));
+      return { row, fit, score };
+    })
+    .sort((a, b) => b.score - a.score);
 }
 
 /** A database food in the shape the app already reads, plus the Phase 7 fields. */
