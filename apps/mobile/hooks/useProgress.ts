@@ -56,6 +56,7 @@ function invalidateWeight(qc: ReturnType<typeof useQueryClient>) {
   qc.invalidateQueries({ queryKey: ['trends'] });
   qc.invalidateQueries({ queryKey: ['me'] });
   qc.invalidateQueries({ queryKey: ['adaptive'] });
+  qc.invalidateQueries({ queryKey: ['strength-levels'] });
 }
 
 export function useLogWeight() {

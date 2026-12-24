@@ -44,6 +44,8 @@ export interface Me {
   consentOffSharing: boolean;
   /** Reading menstrual data from the health app: its own consent */
   consentCycleData: boolean;
+  /** Compare lifts with people who compete; off unless turned on */
+  showStrengthLevels: boolean;
 }
 
 /** Fields the signed-in user can change with PUT /users/me. */
@@ -73,6 +75,8 @@ export function useUpdateMe() {
       // A weight change is also today's weigh-in; goals move the chart lines
       qc.invalidateQueries({ queryKey: ['weight'] });
       qc.invalidateQueries({ queryKey: ['trends'] });
+      // Weight, age and sex set the comparison
+      qc.invalidateQueries({ queryKey: ['strength-levels'] });
     },
   });
 }

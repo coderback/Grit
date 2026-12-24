@@ -9,6 +9,7 @@ import { useMe } from '@/hooks/useMe';
 import { kgToUnit } from '@/lib/units';
 import { ScreenHeader, Section } from '@/components/settings/SettingsUI';
 import { ExerciseSheet } from '@/components/exercises/ExerciseSheet';
+import { StrengthLevelLine } from '@/components/workout/StrengthLevelLine';
 
 const W = 320;
 const H = 160;
@@ -110,6 +111,8 @@ export default function ExerciseHistoryScreen() {
                 </Text>
               </Section>
             )}
+
+            <StrengthLevelLine exerciseId={data.exercise.id} />
 
             <Section title="Sessions">
               {data.sessions.map((s) => (
