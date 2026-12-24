@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { withPortions, type Portions } from './portions';
 import type { FoodRecord, SourceId } from './record';
 import { removeMissing, writeFoods, type WriteStats } from './writer';
 
@@ -33,6 +34,8 @@ export interface RunOptions {
    */
   maxRemove?: number;
   log?: (line: string) => void;
+  /** Default portions by source and externalId (GRIT's own unless given) */
+  portions?: Portions;
 }
 
 /** The first `limit` items (all when undefined), closing the source after. */
@@ -84,17 +87,21 @@ export async function runJob(
   const started = Date.now();
   let lastLog = 0;
   const seen = options.full ? new Set<string>() : undefined;
-  const stats = await writeFoods(client, take(job.records(), options.limit), {
-    batchSize: options.batchSize,
-    dryRun: options.dryRun,
-    seen,
-    onProgress: (s) => {
-      if (Date.now() - lastLog < 5_000) return;
-      lastLog = Date.now();
-      const rate = s.read / Math.max(1, (Date.now() - started) / 1000);
-      log(`[${job.name}] ${statsLine(s)} (${fmt(Math.round(rate))}/s)`);
+  const stats = await writeFoods(
+    client,
+    withPortions(take(job.records(), options.limit), options.portions),
+    {
+      batchSize: options.batchSize,
+      dryRun: options.dryRun,
+      seen,
+      onProgress: (s) => {
+        if (Date.now() - lastLog < 5_000) return;
+        lastLog = Date.now();
+        const rate = s.read / Math.max(1, (Date.now() - started) / 1000);
+        log(`[${job.name}] ${statsLine(s)} (${fmt(Math.round(rate))}/s)`);
+      },
     },
-  });
+  );
 
   if (seen) {
     if (!seen.size) {

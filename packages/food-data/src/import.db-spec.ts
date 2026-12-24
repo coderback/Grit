@@ -11,7 +11,7 @@ import {
   offFileInput,
   offJob,
 } from './jobs';
-import { runJob, type Job } from './run';
+import { runJob, type Job, type RunOptions } from './run';
 import { testSchema } from './test-db';
 import { FIXTURES, writeCofidWorkbook } from './test-fixtures';
 import { changedAnything, emptyStats, type WriteStats } from './writer';
@@ -49,10 +49,15 @@ function jobs(): Job[] {
   ];
 }
 
-async function runAll(list: Job[], options = {}) {
+// Without GRIT's portions, so these check what each source itself says
+async function runAll(list: Job[], options: RunOptions = {}) {
   const total = emptyStats();
   for (const job of list) {
-    const s = await runJob(client, job, { batchSize: 7, ...options });
+    const s = await runJob(client, job, {
+      batchSize: 7,
+      portions: {},
+      ...options,
+    });
     for (const k of Object.keys(total) as (keyof WriteStats)[]) {
       total[k] += s[k];
     }
@@ -289,5 +294,27 @@ describe('importing the national tables', () => {
         `SELECT count(*)::int AS n FROM foods WHERE "searchText" LIKE '%ruisleipa%'`,
       ),
     ).toBe(1);
+  });
+
+  it("starts foods on GRIT's portions, and a second run changes nothing", async () => {
+    const defaults = async () =>
+      (
+        await client.query<{ typical: string }>(
+          `SELECT "foodId" || ': ' || label || ' ' || grams AS typical
+           FROM food_servings WHERE typical AND "foodId" IN ('cnf_501999', 'ciqual_7603')
+           ORDER BY "foodId"`,
+        )
+      ).rows.map((r) => r.typical);
+    const portions = { cnf: { '501999': 300 }, ciqual: { '7603': 57 } };
+    await runAll(national(), { portions });
+    expect(await defaults()).toEqual([
+      'ciqual_7603: typical portion 57',
+      'cnf_501999: typical portion 300',
+    ]);
+    const again = await runAll(national(), { portions });
+    expect(changedAnything(again)).toBe(false);
+    // And without them, each goes back to its source's own
+    await runAll(national());
+    expect(await defaults()).toEqual(['cnf_501999: 1 serving 195']);
   });
 });
