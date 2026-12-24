@@ -10,6 +10,7 @@ trained on, and beats simpler methods. Each one's report is in `reports/`.
 | Model | Ships as | Report |
 |---|---|---|
 | Strength levels | `packages/backend/data/strength-levels.json` (17 KB) | [strength-levels.md](reports/strength-levels.md) |
+| Portion defaults | `packages/food-data/data/portions.json` (350 KB) | [portion-defaults.md](reports/portion-defaults.md) |
 
 ## Set up
 
@@ -52,3 +53,34 @@ The backend reads the model in
 public domain. A copy is at <https://gitlab.com/openpowerlifting/opl-data>.
 `samples/strength.csv` holds 10,000 lifters' sex, bodyweight, age and lifts,
 without names or meets.
+
+## Portion defaults
+
+How many grams a food starts on: 56 g (2 slices) of bread, 14 g of olive oil.
+
+```bash
+npm run export-foods -w packages/food-data -- ../../ml/data/foods.csv   # from the repository root
+cd ml && python -m portions.train    # about 15 seconds, plus a 360 MB download
+```
+
+The first command writes the foods GRIT imports, with each table's own default.
+The second downloads the NHANES food diaries to `ml/data/nhanes/` (not
+committed), works out the portions, tests them, and writes the report. **Only if
+the gate passes** does it write the portions and the CI sample. Run both again
+after a new USDA survey release (every two years) or a new food table, then
+re-import the tables.
+
+| File | What it does |
+|---|---|
+| `portions/data.py` | Downloads and reads the diaries and the foods |
+| `portions/estimate.py` | The survey's median, and guesses from similar foods |
+| `portions/evaluate.py` | The gate: held-out people, the AI's guesses, held-out foods |
+| `portions/train.py` | Runs it all and writes the report |
+
+The importers read the file in `packages/food-data/src/portions.ts`.
+
+**Data:** the National Health and Nutrition Examination Survey (CDC, National
+Center for Health Statistics), 2017 to March 2020 and August 2021 to August
+2023, public domain. `samples/portions.csv` holds 8,000 entries' food and grams,
+without the person. `samples/portion-guesses.csv` holds the AI's guesses for 135
+food names.

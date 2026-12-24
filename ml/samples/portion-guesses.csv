@@ -1,0 +1,136 @@
+id,name,guess
+fndds:11111000,"Milk, whole",244
+fndds:11113000,"Milk, fat free (skim)",245
+fndds:11350020,"Almond milk, unsweetened",240
+fndds:11435010,"Yogurt, Greek, whole milk, flavors other than fruit",170
+fndds:11511200,"Chocolate milk, reduced fat (2%)",240
+fndds:11830150,"Cocoa powder, not reconstituted",5
+fndds:12350250,"Vegetable dip, regular",30
+fndds:13110102,"Ice cream, vanilla, with additional ingredients",130
+fndds:13110110,"Ice cream, chocolate",100
+fndds:13161600,"Fudgesicle, light",50
+fndds:13210300,Custard,250
+fndds:14104100,"Cheese, Cheddar",28
+fndds:14105010,"Cheese, Gouda or Edam",30
+fndds:14107200,"Cheese, Muenster",28
+fndds:14410110,"Cheese, American",20
+fndds:14410120,"Cheese, American, reduced fat",21
+fndds:21101150,"Beef, steak, cube",150
+fndds:22002050,"Pork, carnitas",113
+fndds:22101310,"Pork, chop, coated, lean and fat eaten",150
+fndds:22311000,Ham,28
+fndds:24154011,"Chicken thigh, grilled without sauce, skin not eaten",100
+fndds:24198731,"Chicken nuggets, from fast food",100
+fndds:25230210,"Ham, prepackaged or deli, luncheon meat",56
+fndds:25231110,"Beef, prepackaged or deli, luncheon meat",56
+fndds:26319140,"Shrimp, fried",100
+fndds:27146360,Sesame chicken,250
+fndds:27510215,"Cheeseburger, from fast food, 1 medium patty",180
+fndds:28340750,"Soup, hot and sour",480
+fndds:31105010,"Egg, whole, fried no added fat",46
+fndds:31105020,"Egg, whole, fried with margarine",50
+fndds:31105090,"Egg, whole, fried, from fast food / restaurant",50
+fndds:41102010,"Black beans, from dried, fat added",170
+fndds:41205017,"Refried beans, from fast food / restaurant",150
+fndds:41810250,Bacon bits,7
+fndds:41810400,"Breakfast link, pattie, or slice, meatless",30
+fndds:42501500,Trail mix with chocolate,40
+fndds:51101010,"Bread, white, toasted",30
+fndds:51101050,"Bread, white, made from home recipe or purchased at a bakery",28
+fndds:51153000,"Roll, white, hard",60
+fndds:51158100,"Roll, Mexican, bolillo",60
+fndds:51180080,"Bagel, with fruit other than raisins",100
+fndds:51185000,Croutons,14
+fndds:51300110,"Bread, whole wheat",32
+fndds:51300120,"Bread, whole wheat, toasted",30
+fndds:51303030,"Muffin, English, whole wheat",57
+fndds:52209010,Hush puppy,35
+fndds:53105270,"Cake or cupcake, chocolate with chocolate icing, bakery",100
+fndds:53244010,"Cookie, butter or sugar, with chocolate icing or filling",50
+fndds:53521110,"Doughnut, yeast type",60
+fndds:53521230,"Doughnut, custard-filled, with icing",85
+fndds:53710400,Cereal or granola bar (General Mills Fiber One Chewy Bar),24
+fndds:53710906,Cereal or granola bar (General Mills Nature Valley Crunchy Granola Bar),42
+fndds:54401021,"Corn chips, plain",28
+fndds:54401055,Cheese flavored corn snacks,28
+fndds:54401081,Cheese flavored corn snacks (Cheetos),28
+fndds:55100010,"Pancakes, plain, frozen",110
+fndds:55702100,"Dosa, plain",100
+fndds:56201052,"Grits, regular or quick, made with water, fat added",240
+fndds:56201220,"Grits, instant, made with water, fat added",240
+fndds:56203135,"Oatmeal, instant, maple flavored, fat added",234
+fndds:56205008,"Rice, white, cooked, no added fat",158
+fndds:57214000,"Cereal, shredded wheat, flavored",40
+fndds:57329000,"Cereal, bran flakes, flavored",40
+fndds:58100360,Chilaquiles,300
+fndds:58104290,"Gordita, meat",180
+fndds:58106200,"Pizza, cheese, from frozen, thin crust",100
+fndds:58106514,"Pizza with pepperoni, from frozen, medium crust",125
+fndds:58106702,"Pizza with meat and vegetables, from frozen, medium crust",400
+fndds:58106736,"Pizza with extra meat and extra vegetables, thin crust",280
+fndds:58130014,"Lasagna with meat, from restaurant",350
+fndds:58148110,"Macaroni or pasta salad, made with mayonnaise",200
+fndds:58160540,"Rice, white, with tomatoes and/or tomato-based sauce, fat added",200
+fndds:61119010,"Orange, raw",131
+fndds:61125010,"Tangerine, raw",88
+fndds:61210250,"Orange juice, 100%, with calcium added, canned, bottled or in a carton",248
+fndds:63101000,"Apple, raw",182
+fndds:63107010,"Banana, raw",118
+fndds:63115010,"Cherries, raw",150
+fndds:63201010,"Blackberries, raw",144
+fndds:63223610,"Strawberries, frozen",150
+fndds:63409020,Chutney,15
+fndds:64100200,"Cranberry juice blend, 100% juice",240
+fndds:64204010,Mango nectar,240
+fndds:71200230,"Potato chips, ruffled, cheese flavored",28
+fndds:71202500,"Potato chips, lightly salted",28
+fndds:71305050,"Potato, scalloped, from dry mix",240
+fndds:71401015,"Potato, french fries, from fresh, baked",150
+fndds:71401020,"Potato, french fries, from frozen, baked",117
+fndds:71401030,"Potato, french fries, fast food",117
+fndds:71401031,"Potato, french fries, restaurant",117
+fndds:71505010,"Potato tots, fast food / restaurant",150
+fndds:71900100,"Plantain, cooked, no added fat",180
+fndds:74101000,"Tomatoes, raw",180
+fndds:74401010,Ketchup,17
+fndds:74402150,"Salsa, red",30
+fndds:75111000,"Cucumber, raw",200
+fndds:75113000,"Lettuce, raw",36
+fndds:75132000,Mixed vegetable juice,240
+fndds:75205021,"Green beans, fresh, cooked, no added fat",125
+fndds:75211032,"Cabbage, green, cooked with butter or margarine",150
+fndds:75213120,"Cactus, cooked, fat added",150
+fndds:75219034,"Mushrooms, fresh, cooked with butter or margarine",100
+fndds:75302080,"Bean salad, yellow and/or green string beans",150
+fndds:75503010,"Pickles, dill",35
+fndds:75506010,Mustard,5
+fndds:75510010,"Olives, green",20
+fndds:75511010,Hot pepper sauce,5
+fndds:81101000,"Butter, stick",113
+fndds:83102000,Caesar dressing,30
+fndds:83106000,"Italian dressing, made with vinegar and oil",30
+fndds:83107000,"Mayonnaise, regular",14
+fndds:83202020,"French or Catalina dressing, light",30
+fndds:89901000,"Bacon, for use with vegetables",30
+fndds:91101010,"Sugar, white, granulated or lump",4
+fndds:91107000,"Sugar substitute, sucralose, powder",1
+fndds:91200040,"Sugar substitute, saccharin, powder",1
+fndds:91304090,Chocolate hazelnut spread,15
+fndds:91612000,Freezer pop,55
+fndds:91746110,"Chocolate candy, candy shell with nuts",30
+fndds:92101000,"Coffee, brewed",240
+fndds:92102400,"Iced Coffee, brewed",240
+fndds:92111010,"Coffee, brewed, decaffeinated",240
+fndds:92121010,"Coffee, instant, pre-sweetened with sugar, reconstituted",240
+fndds:92130010,"Coffee, pre-lightened",240
+fndds:92303010,"Tea, hot, leaf, green",240
+fndds:92308520,"Tea, iced, brewed, green, unsweetened",240
+fndds:92410310,"Soft drink, cola",330
+fndds:92410320,"Soft drink, cola, diet",355
+fndds:92410610,"Soft drink, ginger ale",355
+fndds:92510960,"Lemonade, fruit flavored drink",250
+fndds:92530510,"Cranberry juice drink, with high vitamin C",250
+fndds:92550610,"Fruit flavored drink, with high vitamin C, diet",240
+fndds:93101000,Beer,355
+fndds:93504000,Rum,44
+fndds:95322200,"Sports drink, low calorie (Gatorade G2)",591
