@@ -1,7 +1,7 @@
 # GRIT roadmap
 
 Where GRIT is heading, what's done, and the product decisions behind it.
-Last updated November 2026.
+Last updated December 2026.
 
 ## Decisions
 
@@ -403,17 +403,41 @@ are retried nightly. The app needs a new build for the "Add it" flow.
 - Agreement compares energy and macros only, so a reading that agrees on
   those but not on sugars or sodium still verifies.
 
-## Phase 9 (planned)
+## Phase 9 (in progress)
 
-See [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped by the
-research in
-[`reports/GRIT health fitness nutrition moat.md`](../reports/GRIT%20health%20fitness%20nutrition%20moat.md).
+Built, not deployed yet:
+
+- **Strength levels:** "stronger than about 62% of men who compete", for
+  squat, bench press and deadlift, by sex, bodyweight and age.
+  - Fitted on 186,000 lifters from OpenPowerlifting's public-domain results:
+    raw, full-power meets of the last 5 years, each lifter once.
+  - **Gate passed:** at most 2.6 points out in any bodyweight or age group on
+    meets the model hadn't seen (limit 3), always rising with the weight
+    lifted, and better than three simpler methods. See
+    [`ml/reports/strength-levels.md`](../ml/reports/strength-levels.md),
+    including the first test it failed.
+  - Off until the user turns it on (Profile → Strength levels), and only they
+    see it. It uses the best estimated one-rep max of the last 90 days.
+  - Someone who hasn't given a sex, or chose "other", sees both the men's and
+    women's comparison. It isn't offered after a "yes" to the
+    eating-disorder question, because ranking strength by bodyweight rewards
+    weighing less.
+- **`ml/`:** training code, tests and reports for this and later models. CI
+  checks each shipped model against a small sample.
+
+**Before the backend is deployed:** apply the migration
+`20261224120000_phase9_strength_levels` (one column on `users`). The new
+backend reads that column on every profile request, and the old one ignores
+it, so applying it first is safe.
+
+Still planned (see [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped
+by the research in
+[`reports/GRIT health fitness nutrition moat.md`](../reports/GRIT%20health%20fitness%20nutrition%20moat.md)):
 
 - **Phase 9 — ML and research (about 5 weeks):**
   - nutrition: the name matcher, portion defaults, the micronutrient
     estimator and a public accuracy page;
-  - fitness: personal burn calibration, a cycle-aware weight trend and
-    strength levels from OpenPowerlifting.
+  - fitness: personal burn calibration and a cycle-aware weight trend.
 
 ## Later
 

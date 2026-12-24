@@ -10,7 +10,7 @@ each one sets up the data or infrastructure the next needs.
 | **6** ✅ | Strength logging and health data | Large app features and native health permissions; product work, no research | about 5 |
 | **7** ✅ | GRIT's own food database | Data pipelines, bulk imports, search performance, a Supabase upgrade | about 4 |
 | **8** ✅ | Data quality and regional foods | Contributions, moderation, merging duplicates, curating regional data | about 3 |
-| **9** | ML and research | Test sets, models and statistics; research-heavy and needs real usage data | about 5 |
+| **9** (started) | ML and research | Test sets, models and statistics; research-heavy and needs real usage data | about 5 |
 
 That's about 20 weeks one after the other, slightly more than the single
 Phase 5 plan it replaces (18 weeks), because each phase now ends with its own
@@ -731,6 +731,11 @@ model FoodComponent {
 ---
 
 # Phase 9 — ML and research (about 5 weeks)
+
+> **Status:** started with strength levels (9.3, part 3), which need only
+> public data; see the roadmap. The rest is planned. Parts that need real
+> usage (the name matcher's test set, burn calibration, the cycle-aware
+> trend) wait for users.
 
 **Difficulty: high.** Test sets, models and statistics, each with a gate it
 has to pass before it switches on. Several parts need real data: weeks of
