@@ -1,0 +1,386 @@
+[
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 146.4,
+    "age": 73,
+    "kg": 179.4,
+    "percentile": 74.14
+  },
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 136.6,
+    "age": 34,
+    "kg": 326.5,
+    "percentile": 93.0
+  },
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 151.1,
+    "age": 71,
+    "kg": 252.0,
+    "percentile": 97.66
+  },
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 57.8,
+    "age": 67,
+    "kg": 98.9,
+    "percentile": 52.48
+  },
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 105.9,
+    "age": 70,
+    "kg": 74.8,
+    "percentile": 5.0
+  },
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 142.2,
+    "age": 21,
+    "kg": 408.0,
+    "percentile": 99.0
+  },
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 137.4,
+    "age": 73,
+    "kg": 191.2,
+    "percentile": 85.34
+  },
+  {
+    "sex": "M",
+    "lift": "squat",
+    "bodyweightKg": 86.4,
+    "age": 36,
+    "kg": 265.8,
+    "percentile": 95.62
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 84.4,
+    "age": 45,
+    "kg": 198.9,
+    "percentile": 99.0
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 158.6,
+    "age": 63,
+    "kg": 223.8,
+    "percentile": 99.0
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 150.8,
+    "age": 68,
+    "kg": 150.3,
+    "percentile": 70.51
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 151.9,
+    "age": 59,
+    "kg": 92.3,
+    "percentile": 5.29
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 93.9,
+    "age": 61,
+    "kg": 120.3,
+    "percentile": 60.25
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 138.3,
+    "age": 53,
+    "kg": 110.6,
+    "percentile": 12.57
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 61.5,
+    "age": 43,
+    "kg": 154.2,
+    "percentile": 99.0
+  },
+  {
+    "sex": "M",
+    "lift": "bench",
+    "bodyweightKg": 68.9,
+    "age": 25,
+    "kg": 86.9,
+    "percentile": 9.08
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 94.6,
+    "age": 28,
+    "kg": 340.0,
+    "percentile": 99.0
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 63.3,
+    "age": 54,
+    "kg": 255.6,
+    "percentile": 99.0
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 135.1,
+    "age": 65,
+    "kg": 149.0,
+    "percentile": 11.47
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 117.6,
+    "age": 36,
+    "kg": 301.6,
+    "percentile": 86.0
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 83.1,
+    "age": 32,
+    "kg": 314.1,
+    "percentile": 98.64
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 125.6,
+    "age": 27,
+    "kg": 371.8,
+    "percentile": 99.0
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 78.1,
+    "age": 52,
+    "kg": 112.5,
+    "percentile": 5.0
+  },
+  {
+    "sex": "M",
+    "lift": "deadlift",
+    "bodyweightKg": 55.8,
+    "age": 59,
+    "kg": 96.3,
+    "percentile": 11.56
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 111.5,
+    "age": 33,
+    "kg": 169.0,
+    "percentile": 79.26
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 95.4,
+    "age": 49,
+    "kg": 136.4,
+    "percentile": 79.56
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 72.4,
+    "age": 73,
+    "kg": 35.9,
+    "percentile": 7.12
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 77.1,
+    "age": 59,
+    "kg": 53.7,
+    "percentile": 6.34
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 55.7,
+    "age": 33,
+    "kg": 125.8,
+    "percentile": 81.0
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 112.2,
+    "age": 70,
+    "kg": 93.5,
+    "percentile": 71.35
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 93.6,
+    "age": 22,
+    "kg": 166.3,
+    "percentile": 83.45
+  },
+  {
+    "sex": "F",
+    "lift": "squat",
+    "bodyweightKg": 88.4,
+    "age": 64,
+    "kg": 97.8,
+    "percentile": 67.47
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 93.4,
+    "age": 20,
+    "kg": 86.6,
+    "percentile": 85.33
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 79.6,
+    "age": 37,
+    "kg": 83.3,
+    "percentile": 82.11
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 86.2,
+    "age": 54,
+    "kg": 78.1,
+    "percentile": 85.85
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 48.4,
+    "age": 61,
+    "kg": 59.0,
+    "percentile": 91.76
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 121.2,
+    "age": 35,
+    "kg": 103.4,
+    "percentile": 89.15
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 116.9,
+    "age": 37,
+    "kg": 80.7,
+    "percentile": 62.44
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 56.0,
+    "age": 55,
+    "kg": 73.1,
+    "percentile": 95.43
+  },
+  {
+    "sex": "F",
+    "lift": "bench",
+    "bodyweightKg": 71.5,
+    "age": 60,
+    "kg": 40.9,
+    "percentile": 15.15
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 110.2,
+    "age": 51,
+    "kg": 73.2,
+    "percentile": 5.0
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 61.6,
+    "age": 47,
+    "kg": 95.1,
+    "percentile": 10.46
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 94.4,
+    "age": 47,
+    "kg": 150.2,
+    "percentile": 68.46
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 74.0,
+    "age": 50,
+    "kg": 125.0,
+    "percentile": 40.69
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 87.5,
+    "age": 22,
+    "kg": 172.3,
+    "percentile": 78.98
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 105.8,
+    "age": 50,
+    "kg": 224.9,
+    "percentile": 99.0
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 108.6,
+    "age": 48,
+    "kg": 227.3,
+    "percentile": 99.0
+  },
+  {
+    "sex": "F",
+    "lift": "deadlift",
+    "bodyweightKg": 55.6,
+    "age": 46,
+    "kg": 190.6,
+    "percentile": 99.0
+  }
+]

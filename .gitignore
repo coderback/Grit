@@ -78,3 +78,8 @@ Grit-handoff.zip
 
 # Local agent skill tooling
 skills-lock.json
+
+# Model training: downloads and Python caches
+/ml/data/
+__pycache__/
+.pytest_cache/
