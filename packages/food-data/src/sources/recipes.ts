@@ -29,6 +29,12 @@ export interface RecipeIngredient {
    * 4.5 (fresh ~80% water, dried ~10–15%)
    */
   concentrate?: number;
+  /**
+   * What `food` is, when it stands in for one the database lacks because its
+   * published calories and macros are close ("chickpeas" for bambara beans).
+   * Only those count: its vitamins and minerals are treated as unknown
+   */
+  standIn?: string;
   /** What it is in the recipe, for people reading it: "parboiled rice" */
   label: string;
 }
@@ -71,8 +77,16 @@ export const HEAT_SENSITIVE: readonly NutrientCode[] = [
  */
 export const MAX_MISSING_SHARE = 0.05;
 
+/** What a stand-in ingredient counts for. */
+const MACROS: readonly NutrientCode[] = [
+  'kcal',
+  'protein_g',
+  'carbs_g',
+  'fat_g',
+];
+
 /** When the recipes were last revised: their records' fetchedAt. */
-export const RECIPES_RELEASE = new Date('2026-12-01T00:00:00Z');
+export const RECIPES_RELEASE = new Date('2026-12-25T00:00:00Z');
 
 /** An ingredient's values per 100 g (measured or label values only). */
 export type IngredientValues = Map<string, NutrientValues>;
@@ -118,7 +132,10 @@ export function recipeRecord(
     let sum = 0;
     let missingWeight = 0;
     for (const i of recipe.ingredients) {
-      const v = values.get(i.food)?.[code];
+      const v =
+        i.standIn && !MACROS.includes(code)
+          ? undefined
+          : values.get(i.food)?.[code];
       if (v === undefined) {
         if (i.food !== WATER) missingWeight += i.grams;
         continue;
@@ -152,7 +169,9 @@ export function recipeRecord(
       kind: 'dish',
       category: recipe.category,
       // For people reading it; the amounts are in food_components
-      ingredients: recipe.ingredients.map((i) => i.label).join(', '),
+      ingredients: recipe.ingredients
+        .map((i) => i.label + (i.standIn ? ` (counted as ${i.standIn})` : ''))
+        .join(', '),
       countries: recipe.countries,
       servings: recipe.servings,
       nutrients,
