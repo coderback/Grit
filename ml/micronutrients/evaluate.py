@@ -93,7 +93,9 @@ def score(nutrient, daily, label, estimate, low, high, answered, baselines) -> S
         problems.append(f"typical miss {miss:.0%}, over {MAX_MISS:.0%}")
     if not right >= MIN_RIGHT:
         problems.append(f"good source right {right:.0%}, under {MIN_RIGHT:.0%}")
-    if not precision >= MIN_PRECISION:
+    if np.isnan(precision):
+        problems.append("never calls anything a good source")
+    elif precision < MIN_PRECISION:
         problems.append(f"{precision:.0%} of its good sources are, under {MIN_PRECISION:.0%}")
     if not COVERS[0] <= covers <= COVERS[1]:
         problems.append(f"range holds the label {covers:.0%} of the time")
