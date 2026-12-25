@@ -1,0 +1,3311 @@
+{
+ "lists": [
+  [
+   "Enriched flour (wheat flour, niacin, reduced iron), water, contains 2% or less of: salt, yeast. Contains: wheat",
+   [
+    [
+     "enriched flour",
+     0.588235
+    ],
+    [
+     "wheat flour",
+     0.268601
+    ],
+    [
+     "niacin",
+     0.18802
+    ],
+    [
+     "reduced iron",
+     0.131614
+    ],
+    [
+     "water",
+     0.411765
+    ],
+    [
+     "salt",
+     0.01
+    ],
+    [
+     "yeast",
+     0.01
+    ]
+   ]
+  ],
+  [
+   "Wheat Flour (Wheat Flour, Calcium Carbonate, Iron, Niacin, Thiamin), Water, Oats (12%), Salt 1.2%",
+   [
+    [
+     "wheat flour",
+     0.510588
+    ],
+    [
+     "wheat flour",
+     0.184122
+    ],
+    [
+     "calcium carbonate",
+     0.128885
+    ],
+    [
+     "iron",
+     0.09022
+    ],
+    [
+     "niacin",
+     0.063154
+    ],
+    [
+     "thiamin",
+     0.044208
+    ],
+    [
+     "water",
+     0.357412
+    ],
+    [
+     "oats",
+     0.12
+    ],
+    [
+     "salt",
+     0.012
+    ]
+   ]
+  ],
+  [
+   "Tomates 62,5 %, eau, cr\u00e8me fra\u00eeche (lait), sel",
+   [
+    [
+     "tomates",
+     0.625
+    ],
+    [
+     "eau",
+     0.171233
+    ],
+    [
+     "creme fraiche",
+     0.119863
+    ],
+    [
+     "lait",
+     0.119863
+    ],
+    [
+     "sel",
+     0.083904
+    ]
+   ]
+  ],
+  [
+   "Potatoes, contains less than 2% of salt, oil.",
+   [
+    [
+     "potatoes",
+     1.0
+    ],
+    [
+     "salt",
+     0.01
+    ],
+    [
+     "oil",
+     0.01
+    ]
+   ]
+  ],
+  [
+   "Ingredients: 2% milk, 70% cocoa, sugar; vitamin D3",
+   [
+    [
+     "milk",
+     0.394789
+    ],
+    [
+     "cocoa",
+     0.276352
+    ],
+    [
+     "sugar",
+     0.193447
+    ],
+    [
+     "vitamin d3",
+     0.135413
+    ]
+   ]
+  ],
+  [
+   "Sugar, vegetable oil (may contain soybean oil, palm oil), salt. May contain nuts",
+   [
+    [
+     "sugar",
+     0.456621
+    ],
+    [
+     "vegetable oil",
+     0.319635
+    ],
+    [
+     "soybean oil",
+     0.18802
+    ],
+    [
+     "palm oil",
+     0.131614
+    ],
+    [
+     "salt",
+     0.223744
+    ]
+   ]
+  ],
+  [
+   "(water, salt), tomato [puree {tomato}], ))",
+   [
+    [
+     "water",
+     0.346021
+    ],
+    [
+     "salt",
+     0.242215
+    ],
+    [
+     "tomato",
+     0.411765
+    ],
+    [
+     "puree",
+     0.411765
+    ],
+    [
+     "tomato",
+     0.411765
+    ]
+   ]
+  ],
+  [
+   "",
+   []
+  ]
+ ],
+ "foods": [
+  {
+   "name": "TOSTADA GIGANTE GIANT CORN CHALUPA SHELLS",
+   "ingredients": "CORN, WATER, COTTONSEED, CORN AND OR PEANUT OIL A TRACE OF LIME.",
+   "nutrients": {
+    "kcal": 500.0,
+    "protein_g": 7.14,
+    "carbs_g": 64.29,
+    "sugars_g": 0.0,
+    "fat_g": 25.0,
+    "sat_fat_g": 3.57,
+    "fibre_g": 7.1,
+    "sodium_mg": 464.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     228.745,
+     58.3292,
+     348.933
+    ]
+   }
+  },
+  {
+   "name": "PEANUT BUTTER XL SWEETENED CORN & OAT CEREAL, PEANUT BUTTER",
+   "ingredients": "CORN FLOUR, SUGAR, PEANUT BUTTER (PEANUTS, DEXTROSE, HYDROGENATED COTTONSEED AND/OR RAPESEED OIL, SALT), OAT FLOUR, RICE FLOUR, PALM AND/OR COCONUT OIL, SALT, CARAMEL COLOR, REDUCED IRON, NIACINAMIDE*, BHT (TO PRESERVE FRESHNESS), THIAMINE MONONITRATE*, PYRIDOXINE HYDROCHLORIDE*, RIBOFLAVIN*, FOLIC ACID*.",
+   "nutrients": {
+    "kcal": 432.0,
+    "protein_g": 8.11,
+    "carbs_g": 78.38,
+    "sugars_g": 32.43,
+    "fat_g": 9.46,
+    "sat_fat_g": 2.7,
+    "fibre_g": 2.7,
+    "sodium_mg": 757.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     8.59575,
+     0.0,
+     54.7214
+    ],
+    "potassium_mg": [
+     162.54,
+     25.644,
+     236.47
+    ]
+   }
+  },
+  {
+   "name": "SNACK MIX",
+   "ingredients": "ORGANIC WHEAT FLOUR, ORGANIC CANOLA OIL, ORGANIC WHOLE RYE FLOUR, ORGANIC SEASONING BLEND (SEA SALT, ORGANIC BUTTERMILK POWDER (ORGANIC SKIM MILK, LACTIC ACID, CULTURE), ORGANIC SOUR CREAM POWDER (CREAM, CULTURES, LACTIC ACID), ORGANIC NONFAT DRY MILK, ORGANIC GARLIC, ORGANIC ONION, ORGANIC YEAST EXTRACT, ORGANIC VINEGAR POWDER (ORGANIC RICE MALTODEXTRIN, ORGANIC WHITE DISTILLED VINEGAR), ORGANIC TOMATO POWDER, ORGANIC BLACK PEPPER, LACTIC ACID, CITRIC ACID, ORGANIC PARSLEY, ORGANIC RICE CONCENTRATE AND ORGANIC SUNFLOWER OIL), CONTAINS LESS THAN 2% OF EACH OF THE FOLLOWING: YEAST, SALT, ORGANIC DRIED CANE SYRUP, ORGANIC MALT SYRUP BLEND (TAPIOCA SYRUP, MALT EXTRACT), SEA SALT, ORGANIC CARAMEL COLOR, NATURAL FLAVORS, BAKING SODA, SODIUM HYDROXIDE.",
+   "nutrients": {
+    "kcal": 429.0,
+    "protein_g": 7.14,
+    "carbs_g": 67.86,
+    "sugars_g": 3.57,
+    "fat_g": 12.5,
+    "sat_fat_g": 0.0,
+    "fibre_g": 3.6,
+    "sodium_mg": 750.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "CHUNK LIGHT TUNA IN WATER",
+   "ingredients": "LIGHT TUNA, WATER, VEGETABLE BROTH, SALT.",
+   "nutrients": {
+    "kcal": 109.0,
+    "protein_g": 24.42,
+    "carbs_g": 1.36,
+    "sugars_g": 0.0,
+    "fat_g": 0.68,
+    "sat_fat_g": 0.0,
+    "fibre_g": 1.4,
+    "sodium_mg": 407.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     6.36284,
+     0.0494188,
+     19.2693
+    ],
+    "potassium_mg": [
+     266.426,
+     64.3536,
+     364.272
+    ]
+   }
+  },
+  {
+   "name": "MAPLE ORGANIC SYRUP",
+   "ingredients": "ORGANIC MAPLE SYRUP INFUSED WITH BOURBON",
+   "nutrients": {
+    "kcal": 367.0,
+    "protein_g": 0.0,
+    "carbs_g": 90.0,
+    "sugars_g": 80.0,
+    "fat_g": 0.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "MOZZARELLA-STYLE PLANT-BASED SHREDS, MOZZARELLA-STYLE",
+   "ingredients": "OATMILK (WATER, OAT FIBER), COCONUT OIL, MODIFIED FOOD STARCH, POTATO STARCH, SEA SALT, NATURAL FLAVORS, POTATO PROTEIN, BETACAROTENE (FOR COLOR), CULTURES.",
+   "nutrients": {
+    "kcal": 286.0,
+    "protein_g": 0.0,
+    "carbs_g": 21.43,
+    "sugars_g": 0.0,
+    "fat_g": 21.43,
+    "sat_fat_g": 17.86,
+    "fibre_g": 0.0,
+    "sodium_mg": 1143.0
+   },
+   "estimates": {
+    "iron_mg": [
+     0.0375075,
+     0.0,
+     0.922209
+    ],
+    "potassium_mg": [
+     10.6372,
+     0.0,
+     148.295
+    ]
+   }
+  },
+  {
+   "name": "AU GRATIN POTATOES",
+   "ingredients": "DRIED POTATOES, ENRICHED FLOUR (WHEAT FLOUR, NIACIN, IRON, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), CORN STARCH, SALT, WHEY, ONION POWDER, CORN SYRUP SOLIDS, SOYBEAN OIL, SODIUM PHOSPHATE, MALTODEXTRIN, CHEDDAR CHEESE (PASTEURIZED MILK, CHEESE CULTURE, SALT, ENZYMES), SODIUM CITRATE, HYDROLYZED CORN PROTEIN, GARLIC POWDER, NATURAL FLAVOR, MONO AND DIGLYCERIDES, BUTTERMILK SOLIDS, WHITE PEPPER, SODIUM CASEINATE, CITRIC ACID, BUTTER OIL, COLOR ADDED (YELLOW 5 LAKE, YELLOW 6 LAKE), PAPRIKA EXTRACT (COLOR), SODIUM BISULFITE (PRESERVATIVE).",
+   "nutrients": {
+    "kcal": 357.0,
+    "protein_g": 7.14,
+    "carbs_g": 78.57,
+    "sugars_g": 7.14,
+    "fat_g": 2.32,
+    "sat_fat_g": 0.71,
+    "fibre_g": 3.6,
+    "sodium_mg": 2036.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     50.0892,
+     11.9101,
+     87.5721
+    ],
+    "iron_mg": [
+     2.37003,
+     1.2037,
+     3.86225
+    ],
+    "potassium_mg": [
+     660.924,
+     368.011,
+     970.037
+    ]
+   }
+  },
+  {
+   "name": "ORGANIC GUMMY WORMS",
+   "ingredients": "ORGANIC TAPIOCA SYRUP, ORGANIC CANE SUGAR, ORGANIC LEMON JUICE CONCENTRATE, GELATIN, ORGANIC POTATO STARCH, ORGANIC GUM ACACIA, ORGANIC TAPIOCA STARCH, NATURAL FLAVORS, ORGANIC FRUIT AND VEGETABLE JUICE (COLOR), ORGANIC SUNFLOWER OIL, ORGANIC CARNAUBA WAX, SODIUM CITRATE.",
+   "nutrients": {
+    "kcal": 333.0,
+    "protein_g": 3.33,
+    "carbs_g": 76.67,
+    "sugars_g": 56.67,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 17.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     3.12044,
+     0.0,
+     20.3702
+    ],
+    "iron_mg": [
+     0.0815812,
+     0.0,
+     0.479112
+    ],
+    "potassium_mg": [
+     11.0231,
+     0.0,
+     89.5357
+    ]
+   }
+  },
+  {
+   "name": "Pepperidge Farm Goldfish Mix Cheesy Pizza + Parmesan Crackers, 6.6 oz. Bag",
+   "ingredients": "MADE WITH SMILES AND ENRICHED WHEAT FLOUR (FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), VEGETABLE OILS (SOYBEAN, CANOLA AND/OR SUNFLOWER), PARMESAN CHEESE (MILK, CULTURES, SALT, ENZYMES), SALT, CONTAINS 2% OR LESS OF: TOMATO PASTE SOLIDS, YEAST, DEHYDRATED TOMATOES, CHEDDAR CHEESE (CULTURED MILK, SALT, ENZYMES), ONION POWDER, SPICES, CELERY, GARLIC POWDER, SUGAR, ENZYME MODIFIED ROMANO CHEESE (COW'S MILK, CULTURES, SALT, ENZYMES), ENZYME MODIFIED PARMESAN CHEESE (PART-SKIM MILK, CULTURES, SALT, ENZYMES), WHEY, PAPRIKA EXTRACT (COLOR), BUTTER, BAKING SODA, AUTOLYZED YEAST EXTRACT, MONOCALCIUM PHOSPHATE, CITRIC ACID.  CONTAINS: WHEAT, MILK.",
+   "nutrients": {
+    "kcal": 467.0,
+    "protein_g": 10.0,
+    "carbs_g": 66.67,
+    "sugars_g": 0.0,
+    "fat_g": 16.67,
+    "sat_fat_g": 3.33,
+    "fibre_g": 3.3,
+    "sodium_mg": 867.0
+   },
+   "estimates": {
+    "iron_mg": [
+     2.98561,
+     2.03777,
+     4.58156
+    ],
+    "potassium_mg": [
+     156.86,
+     26.1867,
+     219.199
+    ]
+   }
+  },
+  {
+   "name": "Kellogg's Rice Krispies Treats Squares Cocoa Krispies 5.6oz",
+   "ingredients": "Toasted rice cereal (rice, sugar, salt, malt flavor, niacinamide, reduced iron, vitamin B2 [riboflavin], folic acid), corn syrup, fructose, vegetable oil (soybean and palm oil with TBHQ for freshness), sugar, chocolate, corn syrup solids. Contains 2% or less of dextrose, vegetable glycerin, nonfat milk, cocoa processed with alkali, gelatin, natural and artificial flavors, salt, acetylated monoglycerides, DATEM, soy lecithin, BHT for freshness.",
+   "nutrients": {
+    "kcal": 450.0,
+    "protein_g": 5.0,
+    "carbs_g": 70.0,
+    "sugars_g": 30.0,
+    "fat_g": 15.0,
+    "sat_fat_g": 5.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 450.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     1.823,
+     0.0,
+     23.5385
+    ],
+    "potassium_mg": [
+     72.1897,
+     23.6836,
+     153.427
+    ]
+   }
+  },
+  {
+   "name": "DROGA CHOCOLATES, PEANUT BUTTER BOTS",
+   "ingredients": "CANE SUGAR, PEANUTS, CHOCOLATE LIQUOR, PALM KERNEL AND PALM OIL, ORGANIC CRISPY BROWN RICE, COCOA BUTTER, SALT, NON-FAT DRIED MILK, MILK FAT (BUTTER), WHOLE MILK, WATER, PURE VANILLA EXTRACT, SOY LECITHIN (AN EMULSIFIER), ORGANIC EVAPORATED CANE JUICE, PURE VANILLA, GUM TRAGACANTH (A NATURAL THICKENER).",
+   "nutrients": {
+    "kcal": 533.0,
+    "protein_g": 13.33,
+    "carbs_g": 53.33,
+    "sugars_g": 40.0,
+    "fat_g": 33.33,
+    "sat_fat_g": 13.33,
+    "fibre_g": 6.7,
+    "sodium_mg": 333.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     370.053,
+     130.31,
+     474.064
+    ]
+   }
+  },
+  {
+   "name": "RED TART PITTED CHERRIES WATER PACK",
+   "ingredients": "CHERRIES AND WATER.",
+   "nutrients": {
+    "kcal": 42.0,
+    "protein_g": 0.0,
+    "carbs_g": 10.0,
+    "sugars_g": 6.67,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.8,
+    "sodium_mg": 8.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     3.49408,
+     0.0,
+     15.4541
+    ],
+    "iron_mg": [
+     0.0374419,
+     0.0,
+     0.467111
+    ],
+    "potassium_mg": [
+     74.8739,
+     19.5063,
+     129.139
+    ]
+   }
+  },
+  {
+   "name": "VALU TIME, SANDWICH CREME DUPLEX COOKIES",
+   "ingredients": "ENRICHED FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), SUGAR, PALM OIL AND/OR INTERESTERIFIED SOYBEAN OIL, DEXTROSE, HIGH FRUCTOSE CORN SYRUP, CONTAINS 2% OR LESS OF THE FOLLOWING: COCOA (PROCESSED WITH ALKALI), CORN STARCH, SALT, MALTED BARLEY FLOUR, SOY LECITHIN, BAKING SODA, NATURAL AND ARTIFICIAL FLAVORS, MONOCALCIUM PHOSPHATE, AMMONIUM BICARBONATE.",
+   "nutrients": {
+    "kcal": 429.0,
+    "protein_g": 2.86,
+    "carbs_g": 65.71,
+    "sugars_g": 34.29,
+    "fat_g": 14.29,
+    "sat_fat_g": 8.57,
+    "fibre_g": 2.9,
+    "sodium_mg": 243.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     17.8596,
+     0.0117011,
+     62.0229
+    ],
+    "iron_mg": [
+     2.5747,
+     1.42142,
+     2.98895
+    ],
+    "potassium_mg": [
+     57.8046,
+     0.0,
+     130.884
+    ]
+   }
+  },
+  {
+   "name": "CAJUN STYLE SPICY PEANUTS, CAJUN STYLE CORN STICKS, SPICY SESAME STICKS & CAJUN STYLE CORN NUGGETS TRAIL MIX, CAJUN STYLE",
+   "ingredients": "SPICY PEANUTS (PEANUTS, SPICES [SALT, PAPRIKA, SUGAR, DEHYDRATED ONION, DEHYDRATED GARLIC, NATURAL FLAVOR, SILICON DIOXIDE (ANTI-CAKING)], CANOLA OIL, PEANUT OIL, COTTONSEED OIL, SEA SALT), CAJUN STYLE CORN STICKS (YELLOW CORN FLOUR, SOYBEAN OIL, CAJUN STYLE SEASONING [MALTODEXTRIN, SALT, SPICES (ONION POWDER, TOMATO POWDER, GARLIC, NATURAL FLAVORING, GREEN PEPPER POWDER), MODIFIED CORNSTARCH]), SPICY SESAME STICKS (UNBLEACHED WHEAT FLOUR [MALTED BARLEY FLOUR (ENZYME}], SOYBEAN OIL, SESAME SEEDS, BULGAR WHEAT, CAJUN STYLE SEASONING (SALT, SPICES, DEHYDRATED ONION, TORULA YEAST, GREEN PEPPER POWDER, DEHYDRATED GARLIC, COCOA POWDER (PROCESSED WITH ALKALI), OLEORESIN OF PAPRIKA, BEET POWDER, TURMERIC [FOR COLOR]]), CAJUN STYLE CORN NUGGETS (CORN NUTS, SALT, CHILI PEPPER, RED PEPPER, SPICE EXTRACT, TORULA YEAST, NATURAL FLAVOR, SILICON DIOXIDE [ANTI-CAKING], CANOLA OIL).",
+   "nutrients": {
+    "kcal": 552.0,
+    "protein_g": 17.24,
+    "carbs_g": 37.93,
+    "sugars_g": 3.45,
+    "fat_g": 37.93,
+    "sat_fat_g": 6.9,
+    "fibre_g": 6.9,
+    "sodium_mg": 966.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     352.312,
+     298.461,
+     482.645
+    ]
+   }
+  },
+  {
+   "name": "LEMON TEA DRINK",
+   "ingredients": "WATER, SUGAR, TEA, NATURAL FLAVORS, CITRIC ACID, LEMON JUICE CONCENTRATE, ASCORBIC ACID, SODIUM CITRATE, ASCORBYL PALMITATE.",
+   "nutrients": {
+    "kcal": 56.0,
+    "protein_g": 0.0,
+    "carbs_g": 13.6,
+    "sugars_g": 13.6,
+    "fat_g": 0.0,
+    "sodium_mg": 8.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     4.99384,
+     0.0,
+     14.4269
+    ],
+    "iron_mg": [
+     0.0475832,
+     0.0,
+     0.474252
+    ],
+    "potassium_mg": [
+     15.8125,
+     0.927726,
+     62.7712
+    ]
+   }
+  },
+  {
+   "name": "SUN DRIED TOMATO RISOTTO-STYLE RICED CAULIFLOWER WITH SUN DRIED TOMATOES AND GARLIC, SUN DRIED TOMATO",
+   "ingredients": "INGREDIENTS RICED CAULIFLOWER, COCONUT MILK, SEASONING BLEND (DEHYDRATED VEGETABLES (TOMATO, GARLIC, ONION, RED BELL PEPPER), SPICES, PAPRIKA), SUN DRIED TOMATOES, ONION POWDER, PORTABELLO MUSHROOMS, GUAR GUM (FROM GUAR BEANS)",
+   "nutrients": {
+    "kcal": 75.0,
+    "protein_g": 2.0,
+    "carbs_g": 7.0,
+    "sugars_g": 2.5,
+    "fat_g": 4.5,
+    "sat_fat_g": 4.0,
+    "fibre_g": 3.0,
+    "sodium_mg": 32.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     29.0943,
+     0.259868,
+     56.1715
+    ]
+   }
+  },
+  {
+   "name": "ROASTED RED PEPPER HUMMUS, RED PEPPER ROASTED",
+   "ingredients": "CHICKPEAS (CHICKPEAS AND WATER), SESAME TAHINI, CANOLA OIL, ROASTED RED PEPPER (DICED RED PEPPER, CITRIC ACID, SALT, WATER), SEA SALT, OLIVE OIL, LEMON POWDER, CITRIC ACID, GARLIC.",
+   "nutrients": {
+    "kcal": 250.0,
+    "protein_g": 7.14,
+    "carbs_g": 14.29,
+    "sugars_g": 3.57,
+    "fat_g": 17.86,
+    "sat_fat_g": 1.79,
+    "fibre_g": 3.6,
+    "sodium_mg": 571.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "PEPPERMINT CANDY PIECES IN DARK BELGIAN CHOCOLATE",
+   "ingredients": "DARK CHOCOLATE [COCOA MASS, SUGAR, COCOA BUTTER, SOY LECITHIN (EMULSIFIER), AND NATURAL VANILLA EXTRACT], RED AND WHITE MINT INCLUSIONS [SUGAR, CORN SYRUP, PARTIALLY HYDROGENATED SOYBEAN AND COTTONSEED OIL, PEPPERMINT OIL, TITANIUM DIOXIDE, ARTIFICIAL COLOR (RED 40), SOY LECITHIN (EMULSIFIER)].",
+   "nutrients": {
+    "kcal": 535.0,
+    "protein_g": 4.65,
+    "carbs_g": 53.49,
+    "sugars_g": 44.19,
+    "fat_g": 30.23,
+    "sat_fat_g": 18.6,
+    "fibre_g": 7.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     24.6262,
+     0.0,
+     61.7045
+    ]
+   }
+  },
+  {
+   "name": "PECAN CARAMEL CLUSTERS, PECAN CARAMEL",
+   "ingredients": "PECANS, MILK CHOCOLATE (SUGAR, COCOA BUTTER, MILK, CHOCOLATE LIQUOR, SOY LECITHIN - AN EMULSIFIER, ARTIFICIAL FLAVORING, AND SALT), CORN SYRUP, SWEETENED CONDENSED MILK (MILK, SKIM MILK, SUGAR), SUGAR, HYDROGENATED VEGETABLE OIL (PALM KERNEL AND SOYBEAN), CONTAINS LESS THAN 2% OF THE FOLLOWING: WHEY (MILK), EVAPORATED MILK (MILK, DIPOTASSIUM PHOSPHATE, CARRAGEENAN, VITAMIN D), COCOA PROCESSED WITH ALKALI, SALT, NATURAL AND ARTIFICIAL FLAVORS, SOY LECITHIN (EMULSIFIER).",
+   "nutrients": {
+    "kcal": 500.0,
+    "protein_g": 6.25,
+    "carbs_g": 56.25,
+    "sugars_g": 40.62,
+    "fat_g": 28.12,
+    "sat_fat_g": 9.38,
+    "fibre_g": 3.1,
+    "sodium_mg": 156.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     123.483,
+     64.7614,
+     139.034
+    ]
+   }
+  },
+  {
+   "name": "GROUND TURKEY",
+   "ingredients": "TURKEY, ROSEMARY EXTRACT.",
+   "nutrients": {
+    "kcal": 196.0,
+    "protein_g": 16.96,
+    "carbs_g": 0.0,
+    "sugars_g": 0.0,
+    "fat_g": 15.18,
+    "sat_fat_g": 3.57,
+    "fibre_g": 0.0,
+    "sodium_mg": 85.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "RAMEN SOUP, FRIED GARLIC CHICKEN",
+   "ingredients": "ORGANIC UNBLEACHED WHEAT FLOUR, CHICKEN BROTH*, CHICKEN FAT*, ORGANIC SUNFLOWER OIL, ORGANIC STARCH, SEA SALT, YEAST EXTRACT, GARLIC*, CHICKEN*, ORGANIC SUGAR, ORGANIC WHEAT GLUTEN, ORGANIC LECITHIN (SOY OR SUNFLOWER), SOY SAUCE* (SOYBEANS, WHEAT), ORGANIC SESAME OIL, ONION*, NATURAL FLAVOR, CABBAGE*, MUSHROOM*, SPICE.",
+   "nutrients": {
+    "kcal": 381.0,
+    "protein_g": 15.87,
+    "carbs_g": 58.73,
+    "sugars_g": 3.17,
+    "fat_g": 9.52,
+    "sat_fat_g": 1.59,
+    "fibre_g": 3.2,
+    "sodium_mg": 1556.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     30.7631,
+     0.984989,
+     53.9505
+    ],
+    "potassium_mg": [
+     252.39,
+     95.9395,
+     391.912
+    ]
+   }
+  },
+  {
+   "name": "ORGANIC CHIA POWDER",
+   "ingredients": "CERTIFIED ORGANIC CHIA SEED (SALVIA HISPANICA)",
+   "nutrients": {
+    "kcal": 500.0,
+    "protein_g": 25.0,
+    "carbs_g": 41.67,
+    "sugars_g": 0.0,
+    "fat_g": 25.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 33.3,
+    "sodium_mg": 0.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "V8, INFUSED WATER, BLACK CHERRY POMEGRANATE, BLACK CHERRY POMEGRANATE",
+   "ingredients": "FILTERED WATER, CONCENTRATED VEGETABLE JUICE BLEND (SWEET POTATO JUICE, CUCUMBER JUICE), CONCENTRATED FRUIT JUICE BLEND (LEMON JUICE, POMEGRANATE JUICE), NATURAL FLAVORING, PURPLE CARROT JUICE CONCENTRATE (FOR COLOR), BETA CAROTENE (FOR COLOR).",
+   "nutrients": {
+    "kcal": 6.0,
+    "protein_g": 0.0,
+    "carbs_g": 1.46,
+    "sugars_g": 1.25,
+    "fat_g": 0.0,
+    "sodium_mg": 10.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     4.64753,
+     3.96411e-18,
+     11.3568
+    ],
+    "iron_mg": [
+     0.0972034,
+     0.00310133,
+     0.649356
+    ],
+    "potassium_mg": [
+     21.5967,
+     8.619,
+     76.5268
+    ]
+   }
+  },
+  {
+   "name": "CINDY'S KITCHEN, CARAMELIZED ONION DIP WITH SHITAKE MUSHROOM",
+   "ingredients": "FILTERED WATER, ORGANIC SUNFLOWER OIL, WHITE VINEGAR, SOYMILK POWDER, SUGAR, CARAMELIZED ONIONS, LACTIC ACID, LEMON JUICE CONCENTRATE, GUAR GUM, MINCED ONIONS, TOASTED ONIONS, ONION POWDER, SHITAKE MUSHROOMS, GREEN CHIVES, COCONUT POWDER, SEA SALT, MUSTARD FLOUR, GREEN TEA EXTRACT.",
+   "nutrients": {
+    "kcal": 200.0,
+    "protein_g": 3.33,
+    "carbs_g": 10.0,
+    "sugars_g": 3.33,
+    "fat_g": 20.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 383.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     12.1937,
+     0.0,
+     57.6368
+    ],
+    "iron_mg": [
+     0.330585,
+     0.0,
+     1.15589
+    ],
+    "potassium_mg": [
+     55.5645,
+     0.972557,
+     216.929
+    ]
+   }
+  },
+  {
+   "name": "CUT GREEN BEANS",
+   "ingredients": "ORGANIC GREEN BEANS, WATER, SEA SALT.",
+   "nutrients": {
+    "kcal": 28.0,
+    "protein_g": 1.6,
+    "carbs_g": 3.2,
+    "sugars_g": 0.8,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 3.2,
+    "sodium_mg": 280.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     23.0819,
+     14.1534,
+     42.6212
+    ],
+    "iron_mg": [
+     0.507351,
+     0.136666,
+     1.36481
+    ],
+    "potassium_mg": [
+     147.22,
+     84.2631,
+     268.289
+    ]
+   }
+  },
+  {
+   "name": "OVEN ROASTED TURKEY BREAST, OVEN ROASTED",
+   "ingredients": "TURKEY BREAST, TURKEY BROTH AND 2% OR LESS OF: SALT, SUGAR, VINEGAR, SODIUM PHOSPHATE. COATED WITH: NATURAL FLAVORS.",
+   "nutrients": {
+    "kcal": 97.0,
+    "protein_g": 19.35,
+    "carbs_g": 1.61,
+    "sugars_g": 1.61,
+    "fat_g": 0.81,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 1000.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     1.05035,
+     0.027956,
+     25.4916
+    ],
+    "iron_mg": [
+     0.658618,
+     0.0727185,
+     1.30366
+    ]
+   }
+  },
+  {
+   "name": "MIXED BERRY PIE, MIXED BERRY",
+   "ingredients": "FRUIT (RED RASPBERRIES, BLACKBERRIES, STRAWBERRIES, BLUEBERRIES), ENRICHED FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), VEGETABLE OIL (PALM, SOYBEAN), WATER, SUGAR, CORN SYRUP, CONTAINS 2% OR LESS: FOOD STARCH-MODIFIED, GRAPE JUICE CONCENTRATE, SALT, POTASSIUM SORBATE (PRESERVATIVE), MALTODEXTRIN, CITRIC ACID, CAROB BEAN GUM, XANTHAN GUM.",
+   "nutrients": {
+    "kcal": 300.0,
+    "protein_g": 2.31,
+    "carbs_g": 40.77,
+    "sugars_g": 16.15,
+    "fat_g": 14.62,
+    "sat_fat_g": 6.15,
+    "fibre_g": 1.5,
+    "sodium_mg": 354.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     6.16615,
+     0.0,
+     27.5156
+    ],
+    "iron_mg": [
+     1.28824,
+     1.05537,
+     1.87669
+    ],
+    "potassium_mg": [
+     68.6348,
+     19.6285,
+     104.711
+    ]
+   }
+  },
+  {
+   "name": "GINGER THINS",
+   "ingredients": "WHEAT FLOUR, CANDY POWDER, BUTTER (12%) (MILK), GINGER PIECES (SUGAR, GINGER) (5%), CINNAMON, SEA SALT, RAISING AGENT: SODIUM CARBONATE; NATURAL GINGER FLAVOURING.",
+   "nutrients": {
+    "kcal": 406.0,
+    "protein_g": 6.25,
+    "carbs_g": 71.88,
+    "sugars_g": 37.5,
+    "fat_g": 12.5,
+    "sat_fat_g": 6.25,
+    "fibre_g": 3.1,
+    "sodium_mg": 200.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "BEEF HOME STYLE PELMENI, BEEF",
+   "ingredients": "FILLINGS: BEEF, ONION, BREAD CRUMBS (WHEAT FLOUR, SUGAR, YEAST & SOY BEAN OIL) (YEAST). SALT. PEPPER; WRAP DOUGH: WHEAT FLOUR (WHEAT FLOUR, MALTED BARLEY FLOUR, NIACIN, IRON, THIAMIN MONONITRATE, RIBOFLAVIN, ENZYME, FOLIC ACID), WATER, OIL (VEGETABLE OR COTTONSEED), SALT.",
+   "nutrients": {
+    "kcal": 184.0,
+    "protein_g": 9.65,
+    "carbs_g": 28.07,
+    "sugars_g": 0.88,
+    "fat_g": 3.95,
+    "sat_fat_g": 1.32,
+    "fibre_g": 0.9,
+    "sodium_mg": 368.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "CHERRY PIE, CHERRY",
+   "ingredients": "CHERRIES, UNBLEACHED WHEAT FLOUR, PALM OIL, SUGAR, WATER, MODIFIED CORN STARCH, DEXTROSE, SALT, EGG, MILK.",
+   "nutrients": {
+    "kcal": 288.0,
+    "protein_g": 3.2,
+    "carbs_g": 35.2,
+    "sugars_g": 12.0,
+    "fat_g": 15.2,
+    "sat_fat_g": 7.2,
+    "fibre_g": 1.6,
+    "sodium_mg": 240.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     7.74697,
+     7.74697,
+     35.3383
+    ],
+    "potassium_mg": [
+     74.0106,
+     0.0916679,
+     158.167
+    ]
+   }
+  },
+  {
+   "name": "KOREAN BBQ SAUCE & MARINADE, KOREAN BBQ",
+   "ingredients": "WATER, SOY SAUCE (WATER, SOYBEANS, SALT, WHEAT), SUGAR, BROWN SUGAR (SUGAR, INVERT SUGAR, MOLASSES), MODIFIED FOOD STARCH, GARLIC, GRAIN FLAVORED DISTILLED VINEGAR (DISTILLED VINEGAR, GRAIN EXTRACTS FROM WHEAT, SAKE CAKE, RICE AND CORN, SALT), ONIONS, CONTAINS LESS THAN 2% OF: SESAME OIL, GINGER PUREE, SESAME SEEDS, YEAST EXTRACT, SPICE, CULTURED DEXTROSE, SEASONING (SALT, HYDROLYZED PROTEIN [WHEAT, CORN, SOY], DEHYDRATED GARLIC, DEHYDRATED ONION, MALTODEXTRIN, SPICE, YEAST EXTRACT, FLAVOR [SALT, HYDROLYZED CORN PROTEIN, YEAST EXTRACT, FLAVOR [SALT, HYDROLYZED CORN PROTEIN, YEAST EXTRACT, COD LIVER OIL], DISODIUM INOSINATE, DISODIUM GUANYLATE), DEHYDRATED GARLIC.",
+   "nutrients": {
+    "kcal": 125.0,
+    "protein_g": 0.0,
+    "carbs_g": 25.0,
+    "sugars_g": 25.0,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 1167.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     4.05804,
+     0.0,
+     39.7721
+    ],
+    "iron_mg": [
+     0.148887,
+     0.0,
+     0.93116
+    ],
+    "potassium_mg": [
+     50.8438,
+     0.0,
+     145.995
+    ]
+   }
+  },
+  {
+   "name": "BLUEBERRY CINNAMON NUT GRANOLA, BLUEBERRY; CINNAMON",
+   "ingredients": "SUNFLOWER SEEDS, PUMPKIN SEEDS, COCONUT, ALMONDS, PECANS, ERYTHRITOL, BUTTER (PASTEURIZED CREAM, NATURAL FLAVOR), DRIED BLUEBERRIES, CINNAMON, SALT, MONK FRUIT EXTRACT",
+   "nutrients": {
+    "kcal": 533.0,
+    "protein_g": 13.33,
+    "carbs_g": 30.0,
+    "sugars_g": 6.67,
+    "fat_g": 50.0,
+    "sat_fat_g": 16.67,
+    "fibre_g": 10.0,
+    "sodium_mg": 83.0
+   },
+   "estimates": {
+    "iron_mg": [
+     4.4334,
+     2.46161,
+     5.64538
+    ]
+   }
+  },
+  {
+   "name": "100% WHOLE GRAIN REGULAR ROLLED OATS, 100% WHOLE GRAIN",
+   "ingredients": "WHOLE GRAIN OATS",
+   "nutrients": {
+    "kcal": 400.0,
+    "protein_g": 17.5,
+    "carbs_g": 67.5,
+    "sugars_g": 0.0,
+    "fat_g": 7.5,
+    "sat_fat_g": 0.0,
+    "fibre_g": 10.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     441.38,
+     201.569,
+     604.843
+    ]
+   }
+  },
+  {
+   "name": "STRAWBERRY CITRUS PUNCH FLAVOR DRINK MIX, STRAWBERRY CITRUS PUNCH",
+   "ingredients": "CANE SUGAR, MALIC ACID, CITRIC ACID, NATURAL FLAVOR, SODIUM CITRATE, STEVIA LEAF EXTRACT, MAGNESIUM OXIDE, SALT, CONTAINS LESS THAN 2% OF: POTASSIUM CITRATE, GUAR GUM, XANTHAN GUM, SILICON DIOXIDE.",
+   "nutrients": {
+    "kcal": 250.0,
+    "protein_g": 0.0,
+    "carbs_g": 50.0,
+    "sugars_g": 50.0,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 2000.0
+   },
+   "estimates": {
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.886359
+    ]
+   }
+  },
+  {
+   "name": "CHUNKY CHICKEN NOODLE SOUP",
+   "ingredients": "WATER, CHICKEN STOCK, CARROTS, WHITE CHICKEN MEAT, ENRICHED EGG NOODLES ( WHEAT FLOUR, EGG WHITES, EGGS, NIACIN, FERROUS SULFATE, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), CELERY, CONTAINS LESS THAN 2% OF: MODIFIED FOOD STARCH, CHICKEN FAT, POTASSIUM CHLORIDE, YEAST EXTRACT, SALT, FLAVORING, SUGAR, VEGETABLE OIL, POTATO STARCH, CARRAGEENAN, DEHYDRATED CHICKEN BROTH, SPICE, LOWER SODIUM NATURAL SEA SALT, DEHYDRATED ONIONS, BETA CAROTENE FOR COLOR, DISODIUM INOSINATE AND DISODIUM GUANYLATE, LACTIC ACID, CELERY EXTRACT, ONION EXTRACT, GARLIC EXTRACT.",
+   "nutrients": {
+    "kcal": 46.0,
+    "protein_g": 2.92,
+    "carbs_g": 5.83,
+    "sugars_g": 1.25,
+    "fat_g": 1.04,
+    "sat_fat_g": 0.42,
+    "fibre_g": 0.8,
+    "sodium_mg": 171.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     5.87355,
+     1.32436,
+     9.97894
+    ],
+    "iron_mg": [
+     0.333209,
+     0.155379,
+     0.41599
+    ],
+    "potassium_mg": [
+     153.699,
+     126.53,
+     251.947
+    ]
+   }
+  },
+  {
+   "name": "SOUR FRUIT SLICES",
+   "ingredients": "SUGAR, CORN SYRUP, CORNSTARCH, MODIFIED CORNSTARCH, LACTIC ACID, CALCIUM LACTATE, FUMARIC ACID, ARTIFICIAL & NATURAL FLAVORS, SILICON DIOXIDE (ANTICAKING AGENT), CITRIC ACID, ARTIFICIAL COLORS INCLUDING: YELLOW 5, RED 40, YELLOW 6, BLUE 1, RED 3.",
+   "nutrients": {
+    "kcal": 350.0,
+    "protein_g": 0.0,
+    "carbs_g": 85.0,
+    "sugars_g": 70.0,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     16.3709,
+     0.998187,
+     54.8412
+    ],
+    "iron_mg": [
+     0.0135378,
+     0.0,
+     0.0135378
+    ],
+    "potassium_mg": [
+     10.4039,
+     0.0,
+     69.4496
+    ]
+   }
+  },
+  {
+   "name": "SERRANO PEPPERS, HOT",
+   "ingredients": "INGREDIENTS: SERRANO PEPPERS, WATER, VINEGAR, CARROTS, SALT, SUGAR AND SPICES.",
+   "nutrients": {
+    "kcal": 33.0,
+    "protein_g": 0.0,
+    "carbs_g": 6.67,
+    "sugars_g": 3.33,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 3.3,
+    "sodium_mg": 1233.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     1.22296,
+     0.0,
+     53.8518
+    ],
+    "potassium_mg": [
+     91.737,
+     0.0,
+     193.712
+    ]
+   }
+  },
+  {
+   "name": "YO YUMMY NATURAL TOGURT, STRAWBERRY",
+   "ingredients": "CULTURED PASTEURIZED GRADE A LOWFAT MILK, SUGAR, CASEIN, WHEY PROTEIN, STRAWBERRY PUREE CONCENTRATE, NATIVE CORN STARCH, KOSHER GELATIN, FRUIT AND VEGETABLE JUICE CONCENTRATE (FOR COLOR), NATURAL FLAVOR, LOCUST BEAN GUM, VITAMIN A ACETATE, VITAMIN D3, TRICALCIUM PHOSPHATE.",
+   "nutrients": {
+    "kcal": 90.0,
+    "protein_g": 5.0,
+    "carbs_g": 15.0,
+    "sugars_g": 14.0,
+    "fat_g": 1.5,
+    "sat_fat_g": 1.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 55.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     144.321,
+     95.1094,
+     255.306
+    ],
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.102392
+    ],
+    "potassium_mg": [
+     180.721,
+     99.9648,
+     203.897
+    ]
+   }
+  },
+  {
+   "name": "BUFFALO STYLE STUFFED SHRIMP WITH CRABMEAT",
+   "ingredients": "CRABMEAT, SHRIMP (SALT, SODIUM TRIPOLYPHOSPHATE), SOYBEAN OIL, BREADCRUMBS (WHEAT FLOUR, YEAST, EVAPORATED CANE JUICE, SEA SALT), HOT SAUCE (CAYENNE RED PEPPERS, VINEGAR, WATER, SALT, GARLIC POWDER), TEXTURED WHEAT PROTEIN, CULTURED CANE SUGAR. CONTAINS 2% OR LESS OF THE FOLLOWING: EGG YOLKS, SALT, EGG WHITE SOLIDS, OLEORESIN PAPRIKA, WATER, PARSLEY, DISTILLED VINEGAR, MUSTARD SEED, SALT, TURMERIC, MALTODEXTRIN, MODIFIED FOOD STARCH, NATURAL FLAVOR, METHYL CELLULOSE, XANTHAN GUM, LACTIC ACID. GARNISHED WITH: SALT, SUGAR, SPICES, PAPRIKA, CORN FLOUR, NATURAL SPICE EXTRACTIVES.",
+   "nutrients": {
+    "kcal": 193.0,
+    "protein_g": 14.04,
+    "carbs_g": 8.77,
+    "sugars_g": 3.51,
+    "fat_g": 10.53,
+    "sat_fat_g": 1.75,
+    "fibre_g": 0.0,
+    "sodium_mg": 702.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     28.0817,
+     12.8355,
+     72.4097
+    ],
+    "iron_mg": [
+     0.540686,
+     0.0318341,
+     1.38777
+    ],
+    "potassium_mg": [
+     105.592,
+     41.0151,
+     221.165
+    ]
+   }
+  },
+  {
+   "name": "SEVERINO HOMEMADE PASTA, POTATO & CHEESE WITH JALAPENO PIEROGI",
+   "ingredients": "ENRICHED WHEAT FLOUR (WHEAT FLOUR, MALTED BARLEY FLOUR, NIACIN, IRON, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), FRESH POTATOES, WATER, CHEDDAR CHEESE (PASTEURIZED MILK, CHEESE CULTURES, SALT, ENZYMES), GREEN JALAPENO PEPPERS (GREEN JALAPENO PEPPERS, WATER, VINEGAR, SALT), SOYBEAN OIL, SALT, LIQUID WHOLE EGGS, EGG WHITES, CHEDDAR CHEESE BLEND (CHEDDAR CHEESE (MILK, SALT, CHEESE CULTURES, AND ENZYMES) WHEY, BUTTERMILK, SALT, DISODIUM PHOSPHATE, ANNATTO EXTRACT), WHEY, POTATO STARCH, VEGETABLE SEASONING (SALT, SUGAR, DEHYDRATED VEGETABLES (PARSLEY, CELERY, GARLIC, ONION), SPICES, HERBS), RICE FLOUR.",
+   "nutrients": {
+    "kcal": 222.0,
+    "protein_g": 7.07,
+    "carbs_g": 41.41,
+    "sugars_g": 1.01,
+    "fat_g": 3.54,
+    "sat_fat_g": 1.52,
+    "fibre_g": 2.0,
+    "sodium_mg": 606.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     50.9452,
+     37.3724,
+     93.0067
+    ],
+    "iron_mg": [
+     2.17031,
+     1.33547,
+     2.60728
+    ],
+    "potassium_mg": [
+     153.346,
+     84.7328,
+     215.999
+    ]
+   }
+  },
+  {
+   "name": "CRANBERRY FLAVORED ENERGY JUICE DRINK BLENDED WITH GRAPE JUICE FROM CONCENTRATE, CRANBERRY",
+   "ingredients": "FILTERED WATER, GRAPE JUICE (WATER, GRAPE JUICE CONCENTRATE), CRANBERRY JUICE (WATER, CRANBERRY JUICE CONCENTRATE), NATURAL FLAVORS, GREEN TEA EXTRACT*, PECTIN, CITRIC ACID, FUMARIC ACID, ASCORBIC ACID (VIT. C), SODIUM CITRATE, SUCRALOSE, NIACINAMIDE (VIT. B3), BLUE 1 & RED 40, CALCIUM PANTOTHENATE (VIT. B5), PYRIDOXINE HYDROCHLORIDE (VIT. B6), RIBOFLAVIN (VIT. B2), CYANOCOBALAMIN (VIT. B12).",
+   "nutrients": {
+    "kcal": 14.0,
+    "protein_g": 0.0,
+    "carbs_g": 3.73,
+    "sugars_g": 3.73,
+    "fat_g": 0.0,
+    "sodium_mg": 20.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     2.06869,
+     0.0,
+     24.3193
+    ],
+    "iron_mg": [
+     0.121385,
+     0.0,
+     0.613431
+    ],
+    "potassium_mg": [
+     25.8813,
+     4.12,
+     57.8163
+    ]
+   }
+  },
+  {
+   "name": "OLD HOME ANGEL FOOD BAR",
+   "ingredients": "SUGAR, WATER, ENRICHED BLEACHED FLOUR (BLEACHED WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID) WHEAT STARCH, EGG WHITES, CONTAINS LESS THAN 2% OF EACH OF THE FOLLOWING: BAKING SODA, SODIUM ALUMINUM PHOSPHATE, SALT, SODIUM ACID PYROPHOSPHATE, CITRIC ACID, MONOCALCIUM PHOSPHATE, ARTIFICIAL FLAVOR.",
+   "nutrients": {
+    "kcal": 292.0,
+    "protein_g": 5.0,
+    "carbs_g": 68.33,
+    "sugars_g": 50.0,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 608.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     31.925,
+     3.35039,
+     76.3808
+    ],
+    "iron_mg": [
+     1.57946,
+     0.415083,
+     2.09681
+    ],
+    "potassium_mg": [
+     45.2566,
+     0.0,
+     123.614
+    ]
+   }
+  },
+  {
+   "name": "OUTRAGEOUS BAKING, PUMPKIN BREAD",
+   "ingredients": "BROWN RICE FLOUR, POTATO STARCH, TAPIOCA FLOUR, SORGHUM FLOUR, CANE SUGAR, EGGS, NON GMO RICE BRAN OIL, PUMPKIN, BROWN SUGAR, BAKING SODA, SEA SALT, CINNAMON, NUTMEG, CLOVE, GINGER, XANTHAN GUM.",
+   "nutrients": {
+    "kcal": 298.0,
+    "protein_g": 3.51,
+    "carbs_g": 42.11,
+    "sugars_g": 24.56,
+    "fat_g": 12.28,
+    "sat_fat_g": 0.88,
+    "fibre_g": 1.8,
+    "sodium_mg": 298.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     24.8658,
+     0.0,
+     75.9714
+    ],
+    "potassium_mg": [
+     122.944,
+     30.3224,
+     218.423
+    ]
+   }
+  },
+  {
+   "name": "DICED TOMATOES",
+   "ingredients": "TOMATOES, TOMATO JUICE, CITRIC ACID, CALCIUM CHLORIDE.",
+   "nutrients": {
+    "kcal": 21.0,
+    "protein_g": 0.83,
+    "carbs_g": 4.13,
+    "sugars_g": 2.48,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.8,
+    "sodium_mg": 12.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     21.8339,
+     3.86288,
+     41.2216
+    ],
+    "iron_mg": [
+     0.34741,
+     0.00150426,
+     0.869911
+    ],
+    "potassium_mg": [
+     195.547,
+     87.5556,
+     251.076
+    ]
+   }
+  },
+  {
+   "name": "HOT AND SOUR EGG FLOWER SOUP MIX, HOT AND SOUR",
+   "ingredients": "INGREDIENTS: CORN STARCH, SUGAR, SALT, NATURAL FLAVOR (YEAST EXTRACT, SALT, MALTODEXTRIN, CHICKEN BROTH POWDER, CHICKEN FAT), DEHYDRATED SOY SAUCE (SOY SAUCE [WHEAT, SOYBEANS, SALT], MALTODEXTRIN, SALT), DRIED CORN, SHIITAKE MUSHROOM EXTRACT POWDER (DEXTRIN, SHIITAKE MUSHROOM, SALT, YEAST EXTRACT), SPICES, CITRIC ACID, ONION POWDER, DRIED RED BELL PEPPER, DRIED GREEN ONION, SESAME OIL POWDER (DEXTRIN, SESAME OIL), PAPRIKA, DISODIUM INOSINATE, DISODIUM GUANYLATE, RED CABBAGE POWDER (RED CABBAGE JUICE [COLOR], CITRIC ACID, GLUCOSE).",
+   "nutrients": {
+    "kcal": 308.0,
+    "protein_g": 7.69,
+    "carbs_g": 61.54,
+    "sugars_g": 23.08,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 7692.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "CITRUS SALAD IN LIGHT SYRUP",
+   "ingredients": "FRUIT (RED AND WHITE GRAPEFRUIT, ORANGES), WATER, SUGAR, PRESERVATIVES (ASCORBIC ACID, POTASSIUM SORBATE, SODIUM BENZOATE), CITRIC ACID.",
+   "nutrients": {
+    "kcal": 56.0,
+    "protein_g": 0.79,
+    "carbs_g": 12.7,
+    "sugars_g": 11.11,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 1.6,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     8.32321,
+     0.0,
+     15.8388
+    ],
+    "iron_mg": [
+     0.318535,
+     0.0,
+     0.559158
+    ],
+    "potassium_mg": [
+     72.697,
+     39.9655,
+     118.451
+    ]
+   }
+  },
+  {
+   "name": "SALTED DEEP FRIED PEANUTS, SALTED",
+   "ingredients": "PEANUTS,SALT, SOYBEAN OIL",
+   "nutrients": {
+    "kcal": 589.0,
+    "protein_g": 28.57,
+    "carbs_g": 17.86,
+    "sugars_g": 0.0,
+    "fat_g": 50.0,
+    "sat_fat_g": 7.14,
+    "fibre_g": 7.1,
+    "sodium_mg": 771.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     539.312,
+     277.584,
+     740.213
+    ]
+   }
+  },
+  {
+   "name": "SANDWICH COOKIES, VANILLA CREME FILLED",
+   "ingredients": "ENRICHED FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), SUGAR, VEGETABLE OIL (CONTAINS ONE OR MORE OF THE FOLLOWING: CANOLA OIL, CORN OIL, PALM OIL, SOYBEAN OIL), COCOA (PROCESSED WITH ALKALI), HIGH FRUCTOSE CORN SYRUP, SALT, SODIUM BICARBONATE (LEAVENING), ARTIFICIAL FLAVOR, SOY LECITHIN (EMULSIFIER), CHOCOLATE.",
+   "nutrients": {
+    "kcal": 471.0,
+    "protein_g": 5.88,
+    "carbs_g": 70.59,
+    "sugars_g": 38.24,
+    "fat_g": 20.59,
+    "sat_fat_g": 5.88,
+    "fibre_g": 2.9,
+    "sodium_mg": 471.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     2.06869,
+     0.0,
+     32.6371
+    ],
+    "iron_mg": [
+     4.12226,
+     3.09898,
+     5.36638
+    ],
+    "potassium_mg": [
+     157.484,
+     19.074,
+     222.765
+    ]
+   }
+  },
+  {
+   "name": "CREAMY VODKA SAUCE, CREAMY VODKA",
+   "ingredients": "ITALIAN TOMATO, CREAM (CREAM, MILK, DEXTROSE, CELLULOSE GUM, GUAR GUM, LOCUST BEAN GUM, MONO AND DIGLYCERIDES, CARRAGEENAN), WATER, PARMESAN CHEESE (MILK, BACTERIAL CULTURE, SALT, LIPASE, MICROBIAL ENZYME), VODKA, ONION, EXTRA VIRGIN OLIVE OIL, GREEN ONION, SALT, ROMANO CHEESE (MILK, BACTERIAL CULTURE, SALT, MICROBIAL ENZYME, LIPASE), MODIFIED CORN STARCH, GARLIC, HERBS, YEAST EXTRACT, SUGAR, SPICES, SALTED BUTTER (CREAM, SALT).",
+   "nutrients": {
+    "kcal": 96.0,
+    "protein_g": 2.4,
+    "carbs_g": 4.8,
+    "sugars_g": 3.2,
+    "fat_g": 6.4,
+    "sat_fat_g": 3.6,
+    "fibre_g": 1.6,
+    "sodium_mg": 392.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     65.5358,
+     24.1818,
+     96.1422
+    ],
+    "iron_mg": [
+     0.466509,
+     0.0551274,
+     1.10026
+    ],
+    "potassium_mg": [
+     191.373,
+     75.0196,
+     228.555
+    ]
+   }
+  },
+  {
+   "name": "STRAWBERRY BLENDED AUTHENTIC GREEK LOWFAT YOGURT, STRAWBERRY",
+   "ingredients": "INGREDIENTS: STRAINED YOGURT (GRADE A PASTEURIZED NONFAT MILK AND CREAM, LIVE ACTIVE YOGURT CULTURES [L BULGARICUS, S. THERMOPHILUS, L. ACIDOPHILUS, BIFIDUS, L. CASEI]), STRAWBERRY FRUIT PREPARATION (STRAWBERRIES, CANE SUGAR, WATER, CORNSTARCH, STRAWBERRY JUICE CONCENTRATE, LEMON JUICE CONCENTRATE, NATURAL FLAVOR, XANTHAN GUM).",
+   "nutrients": {
+    "kcal": 100.0,
+    "protein_g": 6.67,
+    "carbs_g": 14.67,
+    "sugars_g": 12.0,
+    "fat_g": 1.67,
+    "sat_fat_g": 1.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 30.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     106.088,
+     56.4506,
+     125.347
+    ],
+    "iron_mg": [
+     0.0054434,
+     0.0,
+     0.275895
+    ],
+    "potassium_mg": [
+     129.952,
+     66.5258,
+     156.645
+    ]
+   }
+  },
+  {
+   "name": "QUINOA ARTICHOKES & ROASTED PEPPERS",
+   "ingredients": "COOKED QUINOA (WATER, WHITE QUINOA, RED QUINOA, GLUCONO DELTA LACTONE (GDL) AND SALT), ARTICHOKES, ONIONS, RED PEPPERS, SUNFLOWER OIL, LEMON JUICE, GARLIC, SALT, PARSLEY, CITRIC ACID, BLACK PEPPER POWDER AND ASCORBIC ACID.",
+   "nutrients": {
+    "kcal": 110.0,
+    "protein_g": 2.86,
+    "carbs_g": 13.81,
+    "sugars_g": 1.43,
+    "fat_g": 4.29,
+    "sat_fat_g": 0.48,
+    "fibre_g": 3.3,
+    "sodium_mg": 371.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     20.089,
+     0.495882,
+     45.8533
+    ],
+    "potassium_mg": [
+     169.7,
+     65.22,
+     251.446
+    ]
+   }
+  },
+  {
+   "name": "APPLE SAUCE, CHUNKY",
+   "ingredients": "APPLES, HIGH FRUCTOSE CORN SYRUP, WATER, VITAMIN C (ASCORBIC ACID).",
+   "nutrients": {
+    "kcal": 70.0,
+    "protein_g": 0.0,
+    "carbs_g": 17.97,
+    "sugars_g": 15.62,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 1.6,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.0,
+     0.0,
+     1.97352
+    ],
+    "iron_mg": [
+     0.00712909,
+     0.0,
+     0.285055
+    ],
+    "potassium_mg": [
+     50.324,
+     19.1578,
+     87.1108
+    ]
+   }
+  },
+  {
+   "name": "HOT! WILD! BARBECUE SAUCE, HOT! WILD!",
+   "ingredients": "WATER, TOMATO PASTE (WATER AND TOMATO PASTE), BROWN SUGAR, DISTILLED VINEGAR, SALT, WORCESTERSHIRE SAUCE (VINEGAR, MOLASSES, CORN SYRUP, WATER, SALT, CARAMEL COLOR, GARLIC POWDER, SUGAR, SPICES, TAMARIND, NATURAL FLAVOR, SULFITING AGENT), CORN SYRUP, SUGAR, LEMON JUICE (LEMON JUICE CONCENTRATE, FILTERED WATER, LEMON ESSENCE, LEMON OIL, SODIUM METABISULFITE [PRESERVATIVE]), SPICE, GARLIC POWDER, CATSUP SEASONING (SUGAR, MODIFIED FOOD STARCH, SALT, PAPRIKA, MALTODEXTRIN, BEET POWDER, ONION POWDER, CITRIC ACID, SODIUM DIACETATE, OLEORESIN, PAPRIKA, DEHYDRATED GARLIC AND NATURAL FLAVORS), ROASTED PEPPERS, LIQUID SMOKE (WATER, NATURAL HICKORY SMOKE FLAVOR, CITRIC ACID, CARAMEL COLOR, VINEGAR, DEXTROSE, SODIUM BENZOATE [PRESERVATIVE], GUARGUM), XANTHAN GUM",
+   "nutrients": {
+    "kcal": 103.0,
+    "protein_g": 0.0,
+    "carbs_g": 26.47,
+    "sugars_g": 23.53,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 1206.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.696606,
+     0.0,
+     33.3436
+    ]
+   }
+  },
+  {
+   "name": "HONEY GOAT CHEESE, HONEY",
+   "ingredients": "INGREDIENTS: CULTURED PASTEURIZED GOAT'S MILK, HONEY POWDER (CANE SUGAR, HONEY), HONEY, SALT, ENZYMES, NATAMYCIN (A NATURAL MOLD INHIBITOR).",
+   "nutrients": {
+    "kcal": 286.0,
+    "protein_g": 14.29,
+    "carbs_g": 14.29,
+    "sugars_g": 10.71,
+    "fat_g": 17.86,
+    "sat_fat_g": 12.5,
+    "fibre_g": 0.0,
+    "sodium_mg": 268.0
+   },
+   "estimates": {
+    "iron_mg": [
+     0.0339144,
+     0.0,
+     0.514052
+    ]
+   }
+  },
+  {
+   "name": "PB & JELLY FLAVORED PROTEIN BARS, PB & JELLY",
+   "ingredients": "PEANUT BUTTER, PEANUTS, ISOMALTO-OLIGO SACCHARIDE SYRUP, WHEY PROTEIN CONCENTRATE, ORGANIC AGAVE SYRUP, STRAWBERRY FRUIT BITS (APPLES, STRAWBERRY JUICE CONCENTRATE, ORGANIC BAOBAB, ORGANIC SUNFLOWER OIL, PECTIN, NATURAL FLAVOR, RED BEET EXTRACT (FOR COLOR), SOLUBLE TAPIOCA FIBER, PEANUT FLOUR, DATES, ORGANIC HEMP HEARTS, NATURAL FLAVOR, SEA SALT.",
+   "nutrients": {
+    "kcal": 422.0,
+    "protein_g": 22.22,
+    "carbs_g": 42.22,
+    "sugars_g": 17.78,
+    "fat_g": 22.22,
+    "sat_fat_g": 4.44,
+    "fibre_g": 11.1,
+    "sodium_mg": 267.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     429.447,
+     298.76,
+     670.879
+    ]
+   }
+  },
+  {
+   "name": "VANILLA GRADE A MILK, VANILLA",
+   "ingredients": "WHOLE MILK, SUGAR, DEXTROSE, NATURAL & ARTIFICIAL FLAVOR, CARRAGEENAN, CARAMEL COLOR, VITAMIN D3.",
+   "nutrients": {
+    "kcal": 83.0,
+    "protein_g": 2.92,
+    "carbs_g": 10.83,
+    "sugars_g": 10.83,
+    "fat_g": 3.33,
+    "sat_fat_g": 1.88,
+    "fibre_g": 0.0,
+    "sodium_mg": 42.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     108.372,
+     91.4908,
+     138.335
+    ],
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.0877748
+    ],
+    "potassium_mg": [
+     157.719,
+     101.583,
+     177.929
+    ]
+   }
+  },
+  {
+   "name": "WHITE CRANBERRY STRAWBERRY JUICE COCKTAIL, WHITE CRANBERRY STRAWBERRY",
+   "ingredients": "WATER, WHITE GRAPE JUICE FROM CONCENTRATE (WATER, WHITE GRAPE JUICE CONCENTRATE), SUGAR, WHITE CRANBERRY JUICE FROM CONCENTRATE (WATER, WHITE CRANBERRY JUICE CONCENTRATE), STRAWBERRY JUICE FROM CONCENTRATE (WATER, STRAWBERRY JUICE CONCENTRATE) CITRIC ACID, NATURAL FLAVOR, ASCORBIC ACID (VITAMIN C), SODIUM CITRATE, VEGETABLE JUICE (FOR COLOR).",
+   "nutrients": {
+    "kcal": 42.0,
+    "protein_g": 0.0,
+    "carbs_g": 10.83,
+    "sugars_g": 10.83,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 15.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.12492,
+     0.0,
+     8.763
+    ],
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.0940771
+    ],
+    "potassium_mg": [
+     30.1049,
+     7.03819,
+     68.8656
+    ]
+   }
+  },
+  {
+   "name": "Kellogg's Raisin Bran Cereal 13.7oz",
+   "ingredients": "Ingredients:  Whole grain wheat, raisins, wheat bran, sugar, brown sugar syrup.Contains 2% or less of malt flavor, salt.",
+   "nutrients": {
+    "kcal": 325.0,
+    "protein_g": 7.9,
+    "carbs_g": 79.7,
+    "sugars_g": 28.6,
+    "fat_g": 1.9,
+    "sat_fat_g": 0.4,
+    "fibre_g": 12.3,
+    "sodium_mg": 340.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     34.1503,
+     0.252037,
+     53.7306
+    ],
+    "iron_mg": [
+     2.84552,
+     1.6122,
+     4.61791
+    ],
+    "potassium_mg": [
+     522.676,
+     431.37,
+     625.889
+    ]
+   }
+  },
+  {
+   "name": "COUNTRY WHITE BREAD WITH BUTTERMILK FLAVOR, COUNTRY WHITE WITH BUTTERMILK",
+   "ingredients": "UNBLEACHED, ENRICHED FLOUR (WHEAT FLOUR, MALTED BARLEY FLOUR, NIACIN, IRON, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), WATER, SUGAR, CONTAINS 2% OR LESS OF THE FOLLOWING: YEAST, PALM OIL, SOYBEAN OIL, SALT, WHEAT GLUTEN, CALCIUM PROPIONATE AND POTASSIUM SORBATE (PRESERVATIVES), MONOGLYCERIDES, MONOCALCIUM PHOSPHATE, CALCIUM SULFATE, AMMONIUM SULFATE, ASCORBIC ACID, CALCIUM PEROXIDE, SODIUM STEAROYL LACTYLATE, ENZYMES, L-CYSTEINE.",
+   "nutrients": {
+    "kcal": 250.0,
+    "protein_g": 7.5,
+    "carbs_g": 45.0,
+    "sugars_g": 2.5,
+    "fat_g": 3.75,
+    "sat_fat_g": 2.5,
+    "fibre_g": 1.2,
+    "sodium_mg": 475.0
+   },
+   "estimates": {
+    "iron_mg": [
+     2.42158,
+     1.39747,
+     3.18311
+    ],
+    "potassium_mg": [
+     93.0662,
+     59.6905,
+     148.311
+    ]
+   }
+  },
+  {
+   "name": "CHOCOLATE MARSHMALLOW CREME CHOCOLATE SANDWICH COOKIES, CHOCOLATE MARSHMALLOW CREME CHOCOLATE",
+   "ingredients": "SUGAR, UNBLEACHED ENRICHED FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE {VITAMIN B1}, RIBOFLAVIN (VITAMIN B2), FOLIC ACID), PALM AND/OR CANOLA OIL, COCOA (PROCESSED WITH ALKALI), MARSHMALLOW PIECES (INVERT SUGAR, SUGAR, WATER, ARTIFICIAL FLAVOR, SODIUM ALGINATE, TITANIUM DIOXIDE (FOR COLOR}, CALCIUM CHLORIDE), HIGH FRUCTOSE CORN SYRUP, LEAVENING (BAKING SODA AND/OR CALCIUM PHOSPHATE), SALT, SOY LECITHIN, CHOCOLATE, NATURAL FLAVOR, ARTIFICIAL FLAVOR.",
+   "nutrients": {
+    "kcal": 483.0,
+    "protein_g": 3.45,
+    "carbs_g": 72.41,
+    "sugars_g": 44.83,
+    "fat_g": 20.69,
+    "sat_fat_g": 6.9,
+    "fibre_g": 3.4,
+    "sodium_mg": 310.0
+   },
+   "estimates": {
+    "iron_mg": [
+     3.52376,
+     1.84176,
+     5.56
+    ],
+    "potassium_mg": [
+     149.251,
+     14.3595,
+     202.591
+    ]
+   }
+  },
+  {
+   "name": "WHOLE PEELED TOMATOES",
+   "ingredients": "TOMATOES, TOMATO JUICE, SEA SALT, CALCIUM CHLORIDE, CITRIC ACID.",
+   "nutrients": {
+    "kcal": 21.0,
+    "protein_g": 0.83,
+    "carbs_g": 4.13,
+    "sugars_g": 2.48,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.8,
+    "sodium_mg": 149.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     22.8339,
+     4.77999,
+     49.8076
+    ],
+    "iron_mg": [
+     0.411642,
+     0.00318261,
+     0.949748
+    ],
+    "potassium_mg": [
+     203.555,
+     89.0493,
+     248.473
+    ]
+   }
+  },
+  {
+   "name": "MOZZARELLA REDUCED FAT LOW-MOISTURE PART-SKIM STRING CHEESE, MOZZARELLA",
+   "ingredients": "PASTEURIZED MILK, SALT, CHEESE CULTURES, ENZYMES, VITAMIN A PALMITATE.",
+   "nutrients": {
+    "kcal": 250.0,
+    "protein_g": 28.57,
+    "carbs_g": 3.57,
+    "sugars_g": 0.0,
+    "fat_g": 14.29,
+    "sat_fat_g": 8.93,
+    "fibre_g": 0.0,
+    "sodium_mg": 607.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     735.373,
+     434.29,
+     780.702
+    ],
+    "iron_mg": [
+     0.0113662,
+     0.0,
+     0.255611
+    ],
+    "potassium_mg": [
+     72.6447,
+     0.923008,
+     155.628
+    ]
+   }
+  },
+  {
+   "name": "COCOA CIAMBELLA",
+   "ingredients": "WHEAT FLOUR, SUGAR, EGG, VEGETABLE FAT (PALM, PALM KERNEL), HUMECTANTS (GLYCEROL, SORBITOL), EMULSIFIERS (MONO- AND GLYCERIDES OF FATTY ACIDS, POLYGLYCEROL ESTERS OF FATTY ACIDS, SODIUM STEAROYL LACTYLATE, SOY LECITHIN), GLUCOSE SYRUP, NATURAL WHEAT STARCH, SKIMMED MILK POWDER, WHEY POWDER, COCOA POWDER, LEAVENING AGENTS (SODIUM BICARBONATE, DISODIUM DIPHOSPHATE), MODIFIED CORN STARCH, COCOA LIQUOR, SALT, ARTIFICIAL FLAVOURS (VANILLIN, CHOCOLATE, MILK), POTASSIUM SORBATE (PRESERVATIVE), XANTHAN GUM, CITRIC ACID",
+   "nutrients": {
+    "kcal": 460.0,
+    "protein_g": 6.0,
+    "carbs_g": 60.0,
+    "sugars_g": 30.0,
+    "fat_g": 22.0,
+    "sat_fat_g": 10.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 120.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     139.052,
+     10.7035,
+     231.364
+    ]
+   }
+  },
+  {
+   "name": "SWIFT MAC MACARONI & CHEESE CUPS, SWIFT MAC",
+   "ingredients": "ENRICHED MACARONI PRODUCT (WHEAT FLOUR, DURUM FLOUR, NIACIN, FERROUS SULFATE, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), CHEESE SAUCE MIX (WHEY, CORN SYRUP SOLIDS, PALM OIL, NONFAT MILK, BUTTER [CREAM, SALT], SALT, MILK PROTEIN CONCENTRATE, CHEDDAR CHEESE [PASTEURIZED MILK, CHEESE CULTURES, SALT, ENZYMES], SODIUM PHOSPHATE, NATURAL FLAVORS, SODIUM CASEINATE, LACTIC ACID, MEDIUM CHAIN TRIGLYCERIDES, ANNATTO EXTRACT [COLOR], DISODIUM PHOSPHATE, MONOGLYCERIDES, YELLOW 6, SILICON DIOXIDE), FOOD STARCH MODIFIED, ACETYLATED MONOGLYCERIDES, POTASSIUM CHLORIDE, SALT, MALTODEXTRIN, SILICON DIOXIDE.",
+   "nutrients": {
+    "kcal": 379.0,
+    "protein_g": 12.07,
+    "carbs_g": 68.97,
+    "sugars_g": 12.07,
+    "fat_g": 6.9,
+    "sat_fat_g": 2.59,
+    "fibre_g": 1.7,
+    "sodium_mg": 776.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     127.853,
+     33.3888,
+     132.454
+    ],
+    "iron_mg": [
+     2.20654,
+     1.59543,
+     3.23749
+    ]
+   }
+  },
+  {
+   "name": "MANGO DAIRY-FREE COCONUT YOGURT ALTERNATIVE, MANGO",
+   "ingredients": "COCONUT BLEND (WATER, COCONUT CREAM), CANE SUGAR, MANGOES, MODIFIED TAPIOCA STARCH, CORN STARCH, NATURAL FLAVORS, FRUITS AND VEGETABLE JUICE (FOR COLOR), LOCUST BEAN GUM, LEMON JUICE CONCENTRATE, SALT, LIVE AND ACTIVE CULTURES.",
+   "nutrients": {
+    "kcal": 100.0,
+    "protein_g": 0.67,
+    "carbs_g": 14.0,
+    "sugars_g": 8.67,
+    "fat_g": 4.67,
+    "sat_fat_g": 4.0,
+    "fibre_g": 0.7,
+    "sodium_mg": 30.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     5.80271,
+     0.935518,
+     20.1136
+    ],
+    "iron_mg": [
+     0.192053,
+     0.0,
+     0.395076
+    ],
+    "potassium_mg": [
+     31.3911,
+     4.15587,
+     71.0246
+    ]
+   }
+  },
+  {
+   "name": "FILBERTS HAZELNUTS",
+   "ingredients": "FILBERTS (HAZELNUTS).",
+   "nutrients": {
+    "kcal": 643.0,
+    "protein_g": 14.29,
+    "carbs_g": 17.86,
+    "sugars_g": 3.57,
+    "fat_g": 60.71,
+    "sat_fat_g": 3.57,
+    "fibre_g": 10.7,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     597.069,
+     301.221,
+     705.551
+    ]
+   }
+  },
+  {
+   "name": "SPICY COCONUT CURRY DRIED CRANBERRIES, NUTS & COCONUT SNACK MIX, SPICY COCONUT CURRY",
+   "ingredients": "INGREDIENTS: DRIED CRANBERRIES (CRANBERRIES, SUGAR), ROASTED PEANUTS, ROASTED CASHEWS, DRIED COCONUT, VEGETABLE OIL (PEANUT AND/OR SUNFLOWER), MALTODEXTRIN, SPICES, SALT, SUGAR, TURMERIC, GARLIC POWDER, ONION POWDER.",
+   "nutrients": {
+    "kcal": 467.0,
+    "protein_g": 10.0,
+    "carbs_g": 50.0,
+    "sugars_g": 33.33,
+    "fat_g": 30.0,
+    "sat_fat_g": 8.33,
+    "fibre_g": 6.7,
+    "sodium_mg": 400.0
+   },
+   "estimates": {
+    "iron_mg": [
+     2.37465,
+     1.26255,
+     3.39199
+    ],
+    "potassium_mg": [
+     427.444,
+     231.154,
+     647.303
+    ]
+   }
+  },
+  {
+   "name": "COOKED SHRIMP",
+   "ingredients": "SHRIMP, SALT AND SODIUM TRIPOLYPHOSPHATE (TO RETAIN MOISTURE FOR FLAVOR)",
+   "nutrients": {
+    "kcal": 80.0,
+    "protein_g": 18.58,
+    "carbs_g": 0.0,
+    "sugars_g": 0.0,
+    "fat_g": 0.88,
+    "sat_fat_g": 0.44,
+    "fibre_g": 0.0,
+    "sodium_mg": 478.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     50.39,
+     22.0304,
+     91.7586
+    ]
+   }
+  },
+  {
+   "name": "PORK BREAKFAST LINK SAUSAGE, SUNRISE MAPLE",
+   "ingredients": "PORK, MAPLE SYRUP, WATER, SEA SALT, SPICES, RAW SUGAR.",
+   "nutrients": {
+    "kcal": 250.0,
+    "protein_g": 15.38,
+    "carbs_g": 5.77,
+    "sugars_g": 5.77,
+    "fat_g": 17.31,
+    "sat_fat_g": 6.73,
+    "fibre_g": 0.0,
+    "sodium_mg": 654.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     15.8639,
+     0.0468169,
+     50.1456
+    ],
+    "iron_mg": [
+     1.07888,
+     0.259327,
+     1.8481
+    ],
+    "potassium_mg": [
+     250.542,
+     65.9625,
+     346.572
+    ]
+   }
+  },
+  {
+   "name": "HEINZ, TOMATO KETCHUP, HOT & SPICY",
+   "ingredients": "HEINZ TOMATO KETCHUP (TOMATO CONCENTRATE FROM RED RIPE TOMATOES, DISTILLED VINEGAR, HIGH FRUCTOSE CORN SYRUP, CORN SYRUP, SALT, SPICE, ONION POWDER, NATURAL FLAVORING), TABASCO BRAND PEPPER SAUCE (DISTILLED VINEGAR, RED PEPPER, SALT), NATURAL FLAVORING.",
+   "nutrients": {
+    "kcal": 118.0,
+    "protein_g": 0.0,
+    "carbs_g": 23.53,
+    "sugars_g": 17.65,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 1176.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.517499,
+     0.0,
+     27.1878
+    ],
+    "iron_mg": [
+     0.0478486,
+     0.0,
+     0.569908
+    ]
+   }
+  },
+  {
+   "name": "BLACKBERRY + ALOE GLOW FUNCTIONAL ENERGY WATER BEVERAGE, BLACKBERRY + ALOE",
+   "ingredients": "FILTERED WATER, ALOE VERA JUICE, LEMON JUICE CONCENTRATE, NATURAL FLAVOR, BLACKBERRY JUICE CONCENTRATE, IONIC TRACE MINERALS, MONK FRUIT EXTRACT, NATURAL CAFFEINE FROM GREEN TEA",
+   "nutrients": {
+    "kcal": 2.0,
+    "protein_g": 0.0,
+    "carbs_g": 0.6,
+    "sugars_g": 0.2,
+    "fat_g": 0.0,
+    "sodium_mg": 4.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     2.94491,
+     0.0,
+     8.65612
+    ],
+    "iron_mg": [
+     0.0930438,
+     0.0,
+     0.562591
+    ],
+    "potassium_mg": [
+     13.1009,
+     0.592947,
+     62.206
+    ]
+   }
+  },
+  {
+   "name": "BANANA CHIPS",
+   "ingredients": "BANANA CHIPS (BANANAS, COCONUT OIL, SUGAR AND/OR HONEY, ARTIFICIAL AND NATURAL FLAVOR).",
+   "nutrients": {
+    "kcal": 550.0,
+    "protein_g": 2.5,
+    "carbs_g": 60.0,
+    "sugars_g": 35.0,
+    "fat_g": 32.5,
+    "sat_fat_g": 30.0,
+    "fibre_g": 5.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     13.117,
+     0.0728408,
+     58.8062
+    ]
+   }
+  },
+  {
+   "name": "PUFF-A-ROOS, CHEES",
+   "ingredients": "YELLOW CORN MEAL, SOYBEAN OIL, WHEY, CORN STARCH, CHEDDAR AND BLUE CHEESE (PASTUERIZED MILK, SALT, ANNATTO EXTRACT, CHEESE CULTURE, ENZYMES), MALTODEXTRIN, SALT, BUTTER, NATURAL AND ARTIFICIAL FLAVORS, BUTTERMILK, MONO-SODIUM GLUTAMATE, SODIUM PHOSPHATES, YELLOW 5, YELLOW 6. CONTAINS LESS THAN 2% SILICONE DIOXIDE AS AN ANTI-CAKING AGENT.",
+   "nutrients": {
+    "kcal": 536.0,
+    "protein_g": 3.57,
+    "carbs_g": 50.0,
+    "sugars_g": 7.14,
+    "fat_g": 35.71,
+    "sat_fat_g": 5.36,
+    "fibre_g": 0.0,
+    "sodium_mg": 893.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "LAKE CHAMPLAIN CHOCOLATES, ORGANIC DARK CHOCOLATE, PEANUT BUTTER, PEANUT BUTTER",
+   "ingredients": "*+DARK AND *WHITE CHOCOLATE (*+SUGAR, *+COCOA BUTTER, *+CHOCOLATE LIQUOR, *MILK POWDER, SOYBEAN LECITHIN (NON-GMO), AND *+VANILLA), *SALTED PEANUT BUTTER, AND *PEANUT FLOUR.",
+   "nutrients": {
+    "kcal": 543.0,
+    "protein_g": 8.57,
+    "carbs_g": 54.29,
+    "sugars_g": 45.71,
+    "fat_g": 37.14,
+    "sat_fat_g": 20.0,
+    "fibre_g": 5.7,
+    "sodium_mg": 71.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     432.524,
+     149.312,
+     521.389
+    ]
+   }
+  },
+  {
+   "name": "CHOCOLATE CHERRY PROTEIN BARS, CHOCOLATE CHERRY",
+   "ingredients": "DATES, ALMONDS, EGG WHITES, CHERRIES, CHOCOLATE, COCOA, NATURAL FLAVORS.",
+   "nutrients": {
+    "kcal": 404.0,
+    "protein_g": 23.08,
+    "carbs_g": 44.23,
+    "sugars_g": 32.69,
+    "fat_g": 15.38,
+    "sat_fat_g": 2.88,
+    "fibre_g": 7.7,
+    "sodium_mg": 231.0
+   },
+   "estimates": {
+    "iron_mg": [
+     3.98295,
+     1.79616,
+     5.39156
+    ],
+    "potassium_mg": [
+     729.409,
+     512.441,
+     897.945
+    ]
+   }
+  },
+  {
+   "name": "FINELY SHREDDED ORGANIC CHEDDAR CHEESE, WHITE MEDIUM CHEDDAR",
+   "ingredients": "ORGANIC CHEDDAR CHEESE (ORGANIC CULTURED PASTEURIZED MILK, SALT, MICROBIAL ENZYMES), ANTICAKE (POWDERED CELLULOSE).",
+   "nutrients": {
+    "kcal": 393.0,
+    "protein_g": 25.0,
+    "carbs_g": 3.57,
+    "sugars_g": 0.0,
+    "fat_g": 32.14,
+    "sat_fat_g": 17.86,
+    "fibre_g": 0.0,
+    "sodium_mg": 643.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     721.74,
+     526.787,
+     757.121
+    ],
+    "iron_mg": [
+     0.0119223,
+     0.0,
+     0.742254
+    ],
+    "potassium_mg": [
+     25.3627,
+     0.235118,
+     100.367
+    ]
+   }
+  },
+  {
+   "name": "GOURMET UNCURED BEEF HOT DOGS IN AN ALL BUTTER PUFF PASTRY",
+   "ingredients": "PUFF PASTRY (ENRICHED WHEAT FLOUR [WHEAT FLOUR, MALTED BARLEY FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID] WATER, BUTTER [PASTEURIZED CREAM], SALT), UNCURED BEEF HOT DOG NO NITRITES OR NITRATES ADDED EXCEPT FOR THE NATURALLY OCCURRING NITRATES IN CELERY POWDER AND SEA SALT (BEEF, WATER, CONTAINS LESS THAN 2% OF THE FOLLOWING: SEA SALT, HONEY, NATURAL SPICES, CELERY POWDER, SUGAR, NATURAL FLAVORINGS, PAPRIKA).",
+   "nutrients": {
+    "kcal": 304.0,
+    "protein_g": 9.78,
+    "carbs_g": 20.65,
+    "sugars_g": 1.09,
+    "fat_g": 23.91,
+    "sat_fat_g": 10.87,
+    "fibre_g": 1.1,
+    "sodium_mg": 511.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     8.11015,
+     0.0,
+     34.9367
+    ],
+    "iron_mg": [
+     1.97154,
+     1.6161,
+     3.27719
+    ]
+   }
+  },
+  {
+   "name": "GIANT EAGLE, MARKET DISTRICT, PRETZELS, DARK CHOCOLATE, DARK CHOCOLATE",
+   "ingredients": "SEMISWEET CHOCOLATE (SUGAR, CHOCOLATE LIQUOR PROCESSED WITH ALKALI, COCOA BUTTER, ANHYDROUS MILKFAT, SOYA LECITHIN [EMULSIFIER], NATURAL AND ARTIFICIAL FLAVORS), PRETZELS (WHEAT FLOUR, SALT, VEGETABLE OIL [PALM AND/OR CORN OIL], MALTODEXTRIN, BUTTERMILK SOLIDS, LACTIC ACID, CITRIC ACID, YEAST, MODIFIED CORN STARCH, BUTTER FLAVOR, VINEGAR, LEAVENING [BAKING SODA]).",
+   "nutrients": {
+    "kcal": 441.0,
+    "protein_g": 5.88,
+    "carbs_g": 67.65,
+    "sugars_g": 35.29,
+    "fat_g": 20.59,
+    "sat_fat_g": 13.24,
+    "fibre_g": 5.9,
+    "sodium_mg": 529.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     23.5668,
+     0.0,
+     65.8939
+    ]
+   }
+  },
+  {
+   "name": "GRANOLA",
+   "ingredients": "OATS, CRYSTALLIZED CANE JUICE, TAPIOCA SYRUP, DRIED BANANA, PUFFED RICE, RICE FLOUR, WALNUTS, CORN FLAKES NON GMO CANOLA OIL, (MILLED CORN, SUGAR, SALT, MALT SYRUP), MOLASSES, NATURAL BANANA FLAVOR.",
+   "nutrients": {
+    "kcal": 400.0,
+    "protein_g": 10.0,
+    "carbs_g": 70.0,
+    "sugars_g": 24.0,
+    "fat_g": 9.0,
+    "sat_fat_g": 1.0,
+    "fibre_g": 6.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "iron_mg": [
+     2.37186,
+     1.0346,
+     3.66094
+    ],
+    "potassium_mg": [
+     288.201,
+     108.249,
+     435.186
+    ]
+   }
+  },
+  {
+   "name": "SUGAR FREE LEMON PIE",
+   "ingredients": "WATER, UNBLEACHED WHEAT FLOUR, MALTITOL SYRUP*, VEGETABLE SHORTENING (PALM OIL, SOYBEAN OIL, HYDROGENATED SOYBEAN OIL), FOOD STARCH-MODIFIED, TAPIOCA STARCH-MODIFIED, MALTODEXTRIN+, CONTAINS 2% OR LESS OF EACH OF THE FOLLOWING: CITRIC ACID, EGG YOLKS, GUM ARABIC, NATURAL LEMON FLAVOR, POTASSIUM SORBATE (PRESERVATIVE), SALT, SODIUM ACETATE (PRESERVATIVE), SODIUM BENZOATE (PRESERVATIVE), SODIUM CARBOXYMETHYLCELLULOSE, SODIUM STEAROYL LACTYLATE, SOY LECITHIN, SUCRALOSE, TAPIOCA DEXTRIN, TITANIUM DIOXIDE (FOR COLOR), YELLOW 5, YELLOW 6",
+   "nutrients": {
+    "kcal": 276.0,
+    "protein_g": 2.65,
+    "carbs_g": 42.48,
+    "sugars_g": 0.0,
+    "fat_g": 13.27,
+    "sat_fat_g": 6.19,
+    "fibre_g": 0.9,
+    "sodium_mg": 311.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     3.09388,
+     0.0,
+     34.189
+    ],
+    "iron_mg": [
+     0.472851,
+     0.0,
+     1.22593
+    ],
+    "potassium_mg": [
+     41.8444,
+     0.148097,
+     100.629
+    ]
+   }
+  },
+  {
+   "name": "JUICE",
+   "ingredients": "WATER, SUGAR, DEXTROSE CITRIC ACID, SALT, NATURAL FLAVOR. SODIUM CITRATE, MONOPOTASSIUM PHOSPHATE. GUM ACACIA, ESTER GUM, YELLOW 6.",
+   "nutrients": {
+    "kcal": 21.0,
+    "protein_g": 0.0,
+    "carbs_g": 5.42,
+    "sugars_g": 5.42,
+    "fat_g": 0.0,
+    "sodium_mg": 46.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     6.33501,
+     0.0,
+     66.2531
+    ],
+    "iron_mg": [
+     0.0106192,
+     0.0,
+     0.698762
+    ],
+    "potassium_mg": [
+     22.9551,
+     6.58117,
+     41.6534
+    ]
+   }
+  },
+  {
+   "name": "GRAIN FREE SUPER CAULIFLOWER VEGGIE BURGERS, SUPER CAULIFLOWER",
+   "ingredients": "COOKED GREEN LENTILS (WATER, LENTILS), COOKED GARBANZO BEANS (WATER, GARBANZO BEANS), CAULIFLOWER, CARROT, FABA BEAN PROTEIN CONCENTRATE, EXPELLER PRESSED CANOLA OIL, GREEN PEAS, RED PEPPERS, POTATO STARCH, GROUND FLAXSEED, DRIED MINCED ONION, PARSLEY, GARBANZO BEAN FLOUR, SEA SALT, GRANULATED GARLIC, SMOKED PAPRIKA, WHITE PEPPER.",
+   "nutrients": {
+    "kcal": 231.0,
+    "protein_g": 10.26,
+    "carbs_g": 25.64,
+    "sugars_g": 2.56,
+    "fat_g": 8.97,
+    "sat_fat_g": 0.64,
+    "fibre_g": 6.4,
+    "sodium_mg": 346.0
+   },
+   "estimates": {
+    "iron_mg": [
+     2.72234,
+     1.36943,
+     3.23183
+    ],
+    "potassium_mg": [
+     318.126,
+     140.176,
+     451.177
+    ]
+   }
+  },
+  {
+   "name": "CHERRY, LEMON AND BLUE RASPBERRY FLAVORED UNCLE SAMTASTIC SHERBET, CHERRY, LEMON AND BLUE RASPBERRY",
+   "ingredients": "SKIM MILK, BUTTERMILK, LIQUID SUGAR, WATER, CORN SYRUP, CREAM, TART CHERRY BASE (CORN SYRUP, SUGAR, CHERRY CONCENTRATE, WATER, CITRIC ACID, ELDERBERRY JUICE CONCENTRATE, NATURAL FLAVORS, CORN STARCH), CITRIC ACID, LEMON PUREE (WATER, LEMON PULP, CONCENTRATED LEMON JUICE, SUGAR, NATURAL FLAVORS), MONO- AND DIGLYCERIDES, GUAR GUM, CELLULOSE GUM, CARRAGEENAN, DEXTROSE, NATURAL FLAVORS, ELDERBERRY JUICE (COLOR), SPIRULINA EXTRACT (COLOR).",
+   "nutrients": {
+    "kcal": 147.0,
+    "protein_g": 1.72,
+    "carbs_g": 31.03,
+    "sugars_g": 28.45,
+    "fat_g": 1.72,
+    "sat_fat_g": 0.86,
+    "fibre_g": 0.0,
+    "sodium_mg": 22.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     51.2656,
+     35.9936,
+     77.2701
+    ],
+    "iron_mg": [
+     0.0337183,
+     0.0,
+     0.219284
+    ],
+    "potassium_mg": [
+     83.2367,
+     16.7271,
+     144.709
+    ]
+   }
+  },
+  {
+   "name": "GIANT, FRUIT AND NUT TRAIL MIX, DARK CHOCOLATE, DARK CHOCOLATE",
+   "ingredients": "DRIED CRANBERRIES (CRANBERRIES, SUGAR, CITRIC ACID, SUNFLOWER OIL, ELDERBERRY JUICE CONCENTRATE [COLOR]), ORGANIC DARK CHOCOLATE DROPS (ORGANIC DRIED CANE SYRUP, ORGANIC CHOCOLATE LIQUOR*, ORGANIC COCOA BUTTER*, ORGANIC DEXTROSE, ORGANIC VANILLA FLAVOR), BANANA CHIPS (BANANAS, COCONUT OIL, SUGAR, NATURAL FLAVOR), PEPITAS (PUMPKIN KERNELS, PEANUT OIL, SALT), CASHEWS (CASHEWS, PEANUT OIL, SALT), DRIED STRAWBERRIES (STRAWBERRIES, SUGAR, CITRIC ACID, SUNFLOWER OIL, POTASSIUM SORBATE [PRESERVATIVE]).",
+   "nutrients": {
+    "kcal": 500.0,
+    "protein_g": 7.14,
+    "carbs_g": 53.57,
+    "sugars_g": 35.71,
+    "fat_g": 28.57,
+    "sat_fat_g": 12.5,
+    "fibre_g": 3.6,
+    "sodium_mg": 125.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     28.2,
+     0.0,
+     72.1969
+    ],
+    "potassium_mg": [
+     428.843,
+     152.306,
+     479.495
+    ]
+   }
+  },
+  {
+   "name": "Keebler Caddies Cookies Fudge Stripes Minis 3oz",
+   "ingredients": "ENRICHED FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMIN MONONITRATE [VITAMIN B1], RIBOFLAVIN [VITAMIN B2], FOLIC ACID) , SUGAR, VEGETABLE OIL (SOYBEAN, PALM, AND PALM KERNEL OIL, HYDROGENATED AND/OR PARTIALLY HYDROGENATED PALM KERNEL, PALM AND/OR COCONUT OIL), HIGH FRUCTOSE CORN SYRUP, COCOA PROCESSED WITH ALKALI, WHEY,CONTAINS TWO PERCENT OR LESS OF LEAVENING (BAKING SODA, SODIUM ACID PYROPHOSPHATE, MONOCALCIUM PHOSPHATE), SALT, MOLASSES, SOY LECITHIN, POLYSORBATE 60, SORBITAN MONOSTEARATE, NATURAL AND ARTIFICIAL FLAVOR.",
+   "nutrients": {
+    "kcal": 497.0,
+    "protein_g": 4.2,
+    "carbs_g": 68.8,
+    "sugars_g": 31.8,
+    "fat_g": 23.1,
+    "sat_fat_g": 13.8,
+    "fibre_g": 1.8,
+    "sodium_mg": 367.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     9.80968,
+     0.0,
+     27.8641
+    ],
+    "iron_mg": [
+     2.8081,
+     2.16936,
+     4.43266
+    ],
+    "potassium_mg": [
+     203.7,
+     45.1137,
+     252.517
+    ]
+   }
+  },
+  {
+   "name": "BONELESS SKINLESS CHICKEN THIGHS IN TIKKA MASALA SAUCE, TIKKA MASALA SAUCE",
+   "ingredients": "COOKED BONELESS SKINLESS CHICKEN THIGH, TIKKA MASALA SAUCE (TOMATO [TOMATO, TOMATO JUICE, CITRIC ACID, CALCIUM CHLORIDE], HEAVY CREAM, LABNE KEFIR CHEESE [CULTURED PASTEURIZED MILK AND CREAM, SKIM MILK, WHEY PROTEIN CONCENTRATE, SALT, PECTIN], ONION, TOMATO, WATER, SALT, GARLIC, SOYBEAN OIL, MODIFIED FOOD STARCH, TURMERIC, GINGER, WHITE DISTILLED VINEGAR POWDER [MALTODEXTRIN, WHITE DISTILLED VINEGAR], CUMIN, DRIED CORIANDER, DRIED RED CHILI PEPPER, BLACK PEPPER, SODIUM BENZOATE [PRESERVATIVE], POTASSIUM SORBATE [PRESERVATIVE], CULTURED DEXTROSE, CINNAMON, ROSEMARY OLEORESIN [CANOLA OIL, NATURAL EXTRACTIVES OF ROSEMARY], GROUND CARDAMOM, NUTMEG, DRIED CLOVES), WATER, CONTAINS 2% OR LESS OF SEASONING (SALT, CULTURED DEXTROSE [CULTURED DEXTROSE, MALTODEXTRIN], VINEGAR POWDER, TAPIOCA STARCH, GARLIC POWDER, ONION POWDER), OLIVE OIL, NATURAL FLAVOR.",
+   "nutrients": {
+    "kcal": 157.0,
+    "protein_g": 15.0,
+    "carbs_g": 2.86,
+    "sugars_g": 1.43,
+    "fat_g": 9.29,
+    "sat_fat_g": 4.29,
+    "fibre_g": 0.7,
+    "sodium_mg": 679.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     65.7618,
+     28.3035,
+     129.091
+    ],
+    "iron_mg": [
+     0.581581,
+     0.245269,
+     1.17541
+    ],
+    "potassium_mg": [
+     233.186,
+     93.5324,
+     347.515
+    ]
+   }
+  },
+  {
+   "name": "CAMPBELL'S CLASSIC HEALTHY REQUEST CONDENSED SHELF STABLE SOUP CHICKEN NOODLE",
+   "ingredients": "INGREDIENTS: CHICKEN STOCK, ENRICHED EGG NOODLES (WHEAT FLOUR, EGGS, EGG WHITES, NIACIN, FERROUS SULFATE, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), CHICKEN MEAT, CARROTS, CONTAINS LESS THAN 2% OF: CHICKEN FAT, POTATO STARCH, SALT, SEASONING (POTASSIUM CHLORIDE, SEA SALT, NATURAL FLAVORING), WATER, RECONSTITUTED SKIM MILK, NATURAL FLAVORING, YEAST EXTRACT, MALTODEXTRIN, MILK SOLIDS, MODIFIED FOOD STARCH, BETA CAROTENE (FOR COLOR), SOY PROTEIN ISOLATE, SODIUM PHOSPHATE, SESAME SEEDS, BEEF EXTRACT, ONION EXTRACT, DRIED CHICKEN, GARLIC EXTRACT. CONTAINS: EGG, WHEAT, MILK, SESAME, SOY",
+   "nutrients": {
+    "kcal": 40.0,
+    "protein_g": 1.6,
+    "carbs_g": 5.6,
+    "sugars_g": 0.0,
+    "fat_g": 1.6,
+    "sat_fat_g": 0.4,
+    "fibre_g": 0.0,
+    "sodium_mg": 312.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     4.40766,
+     0.00975073,
+     19.7976
+    ],
+    "iron_mg": [
+     0.26345,
+     0.0203599,
+     0.530107
+    ],
+    "potassium_mg": [
+     107.601,
+     70.4804,
+     288.997
+    ]
+   }
+  },
+  {
+   "name": "APPLE CINNAMON TOASTED MUESLI, APPLE CINNAMON",
+   "ingredients": "ORGANIC GLUTEN-FREE OATS, ORGANIC SUNFLOWER SEEDS, DRIED APPLES, ORGANIC SEEDLESS RAISINS, ORGANIC UNSWEETENED COCONUT, ORGANIC GOLDEN FLAX SEEDS, ORGANIC PUMPKIN SEEDS, PURE MAPLE SYRUP, ALMONDS, ORGANIC BROWN RICE CRISPS, CINNAMON.",
+   "nutrients": {
+    "kcal": 429.0,
+    "protein_g": 14.29,
+    "carbs_g": 50.0,
+    "sugars_g": 10.71,
+    "fat_g": 21.43,
+    "sat_fat_g": 5.36,
+    "fibre_g": 10.7,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "iron_mg": [
+     4.36168,
+     2.88214,
+     6.08049
+    ],
+    "potassium_mg": [
+     422.606,
+     298.85,
+     695.596
+    ]
+   }
+  },
+  {
+   "name": "TONIC WATER",
+   "ingredients": "CARBONATED WATER, HIGH FRUCTOSE CORN SYRUP, CITRIC ACID, NATURAL FLAVOR, QUININE HYDROCHLORIDE.",
+   "nutrients": {
+    "kcal": 36.0,
+    "protein_g": 0.0,
+    "carbs_g": 9.44,
+    "sugars_g": 9.44,
+    "fat_g": 0.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     1.10982,
+     0.0,
+     12.1566
+    ],
+    "iron_mg": [
+     0.0439987,
+     0.0,
+     0.694913
+    ],
+    "potassium_mg": [
+     0.0,
+     0.0,
+     14.5366
+    ]
+   }
+  },
+  {
+   "name": "PEPPER JACK REDUCED FAT MONTEREY JACK CHEESE WITH JALAPENO PEPPERS, PEPPER JACK",
+   "ingredients": "PASTEURIZED PART-SKIM MILK, CHEESE CULTURE, SALT, JALAPENO PEPPERS, ENZYMES, VITAMIN A PALMITATE.",
+   "nutrients": {
+    "kcal": 321.0,
+    "protein_g": 21.43,
+    "carbs_g": 3.57,
+    "sugars_g": 3.57,
+    "fat_g": 21.43,
+    "sat_fat_g": 14.29,
+    "fibre_g": 0.0,
+    "sodium_mg": 714.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     687.911,
+     443.298,
+     762.093
+    ],
+    "iron_mg": [
+     0.000999555,
+     0.0,
+     0.23231
+    ],
+    "potassium_mg": [
+     68.304,
+     0.0,
+     139.468
+    ]
+   }
+  },
+  {
+   "name": "LOW-MOISTURE PART-SKIM MOZZARELLA CHEESE, MOZZARELLA",
+   "ingredients": "PASTEURIZED PART-SKIM MILK, CHEESE CULTURE, SALT, ENZYMES.",
+   "nutrients": {
+    "kcal": 286.0,
+    "protein_g": 25.0,
+    "carbs_g": 3.57,
+    "sugars_g": 0.0,
+    "fat_g": 21.43,
+    "sat_fat_g": 12.5,
+    "fibre_g": 0.0,
+    "sodium_mg": 714.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     710.275,
+     612.051,
+     817.393
+    ],
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.309733
+    ],
+    "potassium_mg": [
+     74.8429,
+     0.0,
+     143.685
+    ]
+   }
+  },
+  {
+   "name": "CINNAMON HORCHATA, CINNAMON",
+   "ingredients": "CANE SUGAR*+, COCOA BUTTER*+, COCOA BEANS*+, WHOLE MILK POWDER*, CRISPED BROWN RICE*, CRISPED QUINOA*, CINNAMON*+.",
+   "nutrients": {
+    "kcal": 566.0,
+    "protein_g": 7.55,
+    "carbs_g": 50.94,
+    "sugars_g": 41.51,
+    "fat_g": 37.74,
+    "sat_fat_g": 20.75,
+    "fibre_g": 7.5,
+    "sodium_mg": 66.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "FLAVORED JUICE COCKTAIL FROM CONCENTRATE, CRANBERRY GRAPE",
+   "ingredients": "FILTERED WATER, HIGH FRUCTOSE CORN SYRUP, GRAPE JUICE CONCENTRATE, SUGAR, CRANBERRY JUICE CONCENTRATE, FUMARIC ACID, NATURAL FLAVORS, SODIUM CITRATE, ASCORBIC ACID (VITAMIN C), RED 40 AND BLUE 1 (COLORS).",
+   "nutrients": {
+    "kcal": 58.0,
+    "protein_g": 0.0,
+    "carbs_g": 14.58,
+    "sugars_g": 14.58,
+    "fat_g": 0.0,
+    "sodium_mg": 33.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.830106,
+     0.0,
+     21.86
+    ],
+    "iron_mg": [
+     0.0398448,
+     0.0,
+     0.483421
+    ],
+    "potassium_mg": [
+     13.1803,
+     1.57505,
+     20.5468
+    ]
+   }
+  },
+  {
+   "name": "DOUGH FOR PASTRIES",
+   "ingredients": "FLOUR, (BLEACHED WHEAT FLOUR, ENZYME, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID) VEGETABLE SHORTENING PARTIALLY HYDROGENATED, SOYBEAN OIL AND COTTONSEED OIL WITH DIMETHYLPOLYSILOXANE ADDED TO REDUCE FOAMING, WATER AND SALT.",
+   "nutrients": {
+    "kcal": 263.0,
+    "protein_g": 7.02,
+    "carbs_g": 52.63,
+    "sugars_g": 2.63,
+    "fat_g": 1.32,
+    "sat_fat_g": 0.0,
+    "fibre_g": 2.6,
+    "sodium_mg": 596.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     13.6681,
+     0.296424,
+     57.278
+    ],
+    "iron_mg": [
+     2.77488,
+     1.49085,
+     3.96628
+    ],
+    "potassium_mg": [
+     115.134,
+     35.4766,
+     172.29
+    ]
+   }
+  },
+  {
+   "name": "SPAANS, MERINGUE COOKIE, VANILLA, VANILLA",
+   "ingredients": "SUGAR, EGG WHITES, NATURAL FLAVOR.",
+   "nutrients": {
+    "kcal": 286.0,
+    "protein_g": 3.57,
+    "carbs_g": 67.86,
+    "sugars_g": 67.86,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 54.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     12.4976,
+     0.0,
+     69.9113
+    ],
+    "iron_mg": [
+     0.101591,
+     0.0,
+     1.18096
+    ]
+   }
+  },
+  {
+   "name": "NUGGETS SWEET BABY CORN",
+   "ingredients": "BABY CORN, WATER, SALT, CITRIC ACID",
+   "nutrients": {
+    "kcal": 27.0,
+    "protein_g": 1.54,
+    "carbs_g": 3.85,
+    "sugars_g": 0.77,
+    "fat_g": 0.38,
+    "sat_fat_g": 0.0,
+    "fibre_g": 2.3,
+    "sodium_mg": 285.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     5.21116,
+     0.0,
+     39.9283
+    ],
+    "iron_mg": [
+     0.367998,
+     0.00297491,
+     0.957905
+    ],
+    "potassium_mg": [
+     102.466,
+     46.7487,
+     190.385
+    ]
+   }
+  },
+  {
+   "name": "SPARTAN, DICED TOMATOES WITH GREEN CHILIES",
+   "ingredients": "TOMATOES, TOMATO JUICE, CHOPPED GREEN CHILI PEPPERS, SALT, VINEGAR, SPICES, CILANTRO, CALCIUM CHLORIDE, CITRIC ACID.",
+   "nutrients": {
+    "kcal": 119.0,
+    "protein_g": 4.76,
+    "carbs_g": 23.81,
+    "sugars_g": 14.29,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 4.8,
+    "sodium_mg": 1333.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "CHICKEN FLAVOR INSTANT BOUILLON CUBES, CHICKEN",
+   "ingredients": "SALT, SUGAR, CORN SYRUP SOLIDS, HYDROLYZED CORN PROTEIN, MONOSODIUM GLUTAMATE, SODIUM BICARBONATE, CONTAINS LESS THAN 2% OF: SILICON DIOXIDE (ANTI-CAKING AGENT), CHICKEN*, NATURAL AND ARTIFICIAL FLAVORS, ONION POWDER, CHICKEN BROTH*, CHICKEN FAT, COOKED CHICKEN*, MALTODEXTRIN, GARLIC POWDER, AUTOLYZED YEAST EXTRACT, YEAST EXTRACT (CONTAINS GLUTEN), TURMERIC (COLOR), DISODIUM INOSINATE, DISODIUM GUANYLATE, SPICE, CARAMEL COLOR, RENDERED CHICKEN FAT, YEAST* (FROM BARLEY), SOY SAUCE* (WHEAT, SOYBEANS, SALT), CALCIUM PHOSPHATE.",
+   "nutrients": {
+    "kcal": 143.0,
+    "protein_g": 0.0,
+    "carbs_g": 28.57,
+    "sugars_g": 28.57,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 25714.0
+   },
+   "estimates": {
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.50336
+    ]
+   }
+  },
+  {
+   "name": "WATERMELON & LIME WITH CANDY SEEDS FLAVORED FROZEN CONFECTION POPS, WATERMELON",
+   "ingredients": "WATER, SUGAR, CORN SYRUP, HIGH FRUCTOSE CORN SYRUP, CANDY SEEDS {SUGAR, RICE FLOUR, HYDROGENATED COTTONSEED OIL, VEGETABLE OIL (PALM, PALM KERNEL), ARTIFICIAL FLAVOR, CONFECTIONER'S GLAZE, XANTHAN GUM, GUM ARABIC, RED 40, BLUE 1, YELLOW 5, SOY LECITHIN, CARNAUBA WAX}, CONTAINS 1% OR LESS OF CITRIC ACID, CONCENTRATED PEAR JUICE, NATURAL AND ARTIFICIAL FLAVORS, STRAWBERRY PUREE, CONCENTRATED STRAWBERRY JUICE, SODIUM CITRATE, CITRIC ACID, POLYSORBATE 80, GUAR GUM, CELLULOSE GUM, XANTHAN GUM, RED 40, BLUE 1, TURMERIC FOR COLOR.",
+   "nutrients": {
+    "kcal": 86.0,
+    "protein_g": 0.0,
+    "carbs_g": 21.43,
+    "sugars_g": 15.71,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 14.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.0,
+     0.0,
+     3.81882
+    ],
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "potassium_mg": [
+     0.0,
+     0.0,
+     3.85233
+    ]
+   }
+  },
+  {
+   "name": "HOT COCOA DRINK MIX, DARK CHOCOLATE",
+   "ingredients": "SUGAR, COCOA (PROCESSED WITH ALKALI), GLUCOSE SYRUP SOLIDS, MALTODEXTRIN, PARTIALLY HYDROGENATED VEGETABLE OIL (MAY CONTAIN COCONUT, SOYBEAN, SUNFLOWER, PALM AND/OR CANOLA), NONFAT DRY MILK, NATURAL AND ARTIFICIAL FLAVORS, SALT, MODIFIED WHEY, CELLULOSE GUM, SODIUM CASEINATE, CORNSTARCH, LACTOSE, DIPOTASSIUM PHOSPHATE, SUCRALOSE, MONO- AND DIGLYCERIDES, SILICON DIOXIDE, SOY LECITHIN, ARTIFICIAL COLOR.",
+   "nutrients": {
+    "kcal": 400.0,
+    "protein_g": 6.67,
+    "carbs_g": 80.0,
+    "sugars_g": 40.0,
+    "fat_g": 10.0,
+    "sat_fat_g": 6.67,
+    "fibre_g": 6.7,
+    "sodium_mg": 1200.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "HARD CANDY, STRAWBERRY BUDS",
+   "ingredients": "SUGAR, CORN SYRUP, DEHYDRATED STRAWBERRY JUICE, CITRIC ACID, ARTIFICIAL FLAVOR, RED 40.",
+   "nutrients": {
+    "kcal": 400.0,
+    "protein_g": 0.0,
+    "carbs_g": 93.33,
+    "sugars_g": 66.67,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 33.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.442852,
+     0.0,
+     8.00276
+    ],
+    "iron_mg": [
+     0.00323681,
+     0.0,
+     0.0500121
+    ],
+    "potassium_mg": [
+     0.0,
+     0.0,
+     34.947
+    ]
+   }
+  },
+  {
+   "name": "Par-fried, whole muscle chicken tenderloins.  Infused with cayenne pepper spice and then coated in a crunchy, golden-brown panko breading with toasted highlights.",
+   "ingredients": "CONTAINING UP TO 24% OF A SOLUTION OF WATER, SEASONING (DEHYDRATED CAYENNE PEPPER SAUCE (AGED CAYENNE RED PEPPERS, VINEGAR, SALT, GARLIC), RICE FLOUR, SALT, MALTODEXTIN, MODIFIED CORN STARCH, DEHYDRATED GARLIC, SOY PROTEIN ISOLATE, NATURAL FLAVORS, EXTRACTIVES OF PAPRIKA (COLOR), CARRAGEENAN, SOY LECITHIN, RICE STARCH, WATER, SUNFLOWER LECITHIN, DEXTROSE, AND LESS THEN 2% SILICON DIOXIDE ADDED AS PROCESSING AID), DISTILLED WHITE VINEGAR, SODIUM PHOSPHATES, NATURAL FLAVOR. BREADED WITH WHEAT FLOUR, WAER, YELLOW CORN FLOUR, RICE FLOUR, SALT, YEAST, SPICES (INCLUDING CELERY SEED), LEAVENING (SODIUM ACID PYROPHOSPHATE, SODIUM BICARBONATE), SUGAR, SOYBEAN OIL, (AS A PROCESSING AID), XANTHAN GUM, NATURAL FLAVOR, EXTRACTIVES OF PAPRIKA. PREBROWNED IN VEGETABLE OIL.",
+   "nutrients": {
+    "kcal": 183.0,
+    "protein_g": 15.49,
+    "carbs_g": 15.49,
+    "sugars_g": 0.0,
+    "fat_g": 7.04,
+    "sat_fat_g": 1.41,
+    "fibre_g": 0.0,
+    "sodium_mg": 958.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     8.48838,
+     0.0,
+     38.0348
+    ],
+    "potassium_mg": [
+     192.505,
+     44.8057,
+     281.624
+    ]
+   }
+  },
+  {
+   "name": "FRESHLINE GREEN ZUCCHINI NOODLES, 10 OZ",
+   "ingredients": "GREEN ZUCCHINI",
+   "nutrients": {
+    "kcal": 18.0,
+    "protein_g": 1.18,
+    "carbs_g": 3.53,
+    "sugars_g": 1.18,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 1.2,
+    "sodium_mg": 12.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     16.9588,
+     0.00130001,
+     36.8455
+    ],
+    "iron_mg": [
+     0.355821,
+     0.00132397,
+     1.02237
+    ],
+    "potassium_mg": [
+     182.283,
+     70.0835,
+     249.499
+    ]
+   }
+  },
+  {
+   "name": "OREGON HAZELNUT & SALTED CARAMEL ICE CREAM, OREGON HAZELNUT & SALTED CARAMEL",
+   "ingredients": "CREAM, SKIM MILK, MILK, SUGAR, HAZELNUTS, CONDENSED SKIM MILK, WATER, HAZELNUT EXTRACT, BUTTER, PASTEURIZED EGG YOLKS, COCONUT OIL, SALT, GUAR GUM, PECTIN, TARA GUM, NATURAL FLAVOR.",
+   "nutrients": {
+    "kcal": 253.0,
+    "protein_g": 4.21,
+    "carbs_g": 25.26,
+    "sugars_g": 25.26,
+    "fat_g": 14.74,
+    "sat_fat_g": 8.42,
+    "fibre_g": 1.1,
+    "sodium_mg": 111.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     133.853,
+     104.635,
+     153.629
+    ],
+    "iron_mg": [
+     0.306206,
+     0.00819105,
+     0.608521
+    ],
+    "potassium_mg": [
+     175.254,
+     75.749,
+     229.154
+    ]
+   }
+  },
+  {
+   "name": "SWEETENED DRIED PINEAPPLE, SWEETENED",
+   "ingredients": "PINEAPPLE, SUGAR, CITRIC ACID, SODIUM METABISULFITE (PRESERVATIVE), NATURAL FLAVOR.",
+   "nutrients": {
+    "kcal": 375.0,
+    "protein_g": 0.0,
+    "carbs_g": 92.5,
+    "sugars_g": 77.5,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 2.5,
+    "sodium_mg": 288.0
+   },
+   "estimates": {
+    "potassium_mg": [
+     51.4189,
+     0.416318,
+     207.768
+    ]
+   }
+  },
+  {
+   "name": "MEDITERRANEAN -STYLE CHICKEN PASTA",
+   "ingredients": "COOKED ENRICHED MACARONI PRODUCT (WATER, DURUM SEMOLINA [ENRICHED WITH NIACIN, FERROUS SULFATE, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID]), WATER, COOKED WHITE CHICKEN (CHICKEN BREAST WITH RIB MEAT, WATER, SOY PROTEIN ISOLATE, 2% OR LESS OF SALT, SODIUM PHOSPHATE, MODIFIED FOOD STARCH, MALTODEXTRIN AND NATURAL FLAVOR), CARROTS, LESS THAN 2% OF ROMANO CHEESE (PASTEURIZED PART SKIM COW'S MILK, CHEESE CULTURE, SALT, ENZYMES) BELL PEPPERS, BALSAMIC VINEGAR (WITH WATER), MODIFIED FOOD STARCH, LEMON JUICE (WATER, LEMON JUICE CONCENTRATE, LEMON OIL), OLIVE OIL, SEA SALT, GRANULATED SUGAR, CANOLA OIL, GRANULATED GARLIC, MUSTARD FLOUR, YEAST EXTRACT, SPICES, XANTHAN GUM.",
+   "nutrients": {
+    "kcal": 101.0,
+    "protein_g": 5.29,
+    "carbs_g": 15.86,
+    "sugars_g": 1.32,
+    "fat_g": 1.98,
+    "sat_fat_g": 0.66,
+    "fibre_g": 0.9,
+    "sodium_mg": 185.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     33.8474,
+     14.026,
+     40.7299
+    ],
+    "iron_mg": [
+     0.681177,
+     0.467452,
+     0.883557
+    ],
+    "potassium_mg": [
+     153.73,
+     126.071,
+     199.917
+    ]
+   }
+  },
+  {
+   "name": "LA PREFERIDA, BLACK BEANS",
+   "ingredients": "PREPARED BLACK BEANS, WATER, SALT.",
+   "nutrients": {
+    "kcal": 85.0,
+    "protein_g": 5.38,
+    "carbs_g": 14.62,
+    "sugars_g": 0.77,
+    "fat_g": 0.77,
+    "sat_fat_g": 0.0,
+    "fibre_g": 5.4,
+    "sodium_mg": 308.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     33.6746,
+     16.6962,
+     49.0295
+    ],
+    "iron_mg": [
+     1.47781,
+     1.22463,
+     1.83634
+    ],
+    "potassium_mg": [
+     293.877,
+     236.909,
+     364.464
+    ]
+   }
+  },
+  {
+   "name": "VINTAGE ENGLISH CHEDDAR CHEESE",
+   "ingredients": "CULTURED PASTEURIZED MILK, SALT, ENZYMES",
+   "nutrients": {
+    "kcal": 429.0,
+    "protein_g": 25.0,
+    "carbs_g": 3.57,
+    "sugars_g": 0.0,
+    "fat_g": 35.71,
+    "sat_fat_g": 21.43,
+    "fibre_g": 0.0,
+    "sodium_mg": 750.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     710.561,
+     487.817,
+     780.838
+    ],
+    "iron_mg": [
+     0.0125973,
+     0.0,
+     0.329232
+    ],
+    "potassium_mg": [
+     41.7752,
+     0.0,
+     102.395
+    ]
+   }
+  },
+  {
+   "name": "STUFFED SHELLS PASTA SHELLS STUFFED WITH RICOTTA, PARMESAN AND ROMANO CHEESES, TOPPED WITH A RICH MEAT SAUCE, STUFFED SHELLS",
+   "ingredients": "STUFFED SHELLS (RICOTTA CHEESE [WHEY, VINEGAR, SALT], WATER, ENRICHED SEMOLINA FLOUR [SEMOLINA FLOUR {SEMOLINA, NIACIN, FERROUS SULFATE, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID}], CRACKER MEAL [ENRICHED WHEAT FLOUR {NIACIN, FERROUS SULFATE, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID}, SOYBEAN OIL, SALT], PASTEURIZED EGGS, CORNSTARCH, ROMANO CHEESE [PASTEURIZED COW'S AND SHEEP'S MILK, CHEESE CULTURE, SALT, ENZYMES], SALT, PARMESAN CHEESE [PASTEURIZED PART-SKIM MILK, CHEESE CULTURES, SALT, ENZYMES), GARLIC, SPICES, PARSLEY, TURMERIC), WATER, TOMATOES (TOMATOES, TOMATO PUREE, CITRIC ACID), MOZZARELLA CHEESE (PASTEURIZED PART-SKIM MILK, CHEESE CULTURES, SALT, ENZYMES), TOMATO PASTE, COOKED BEEF, CORNSTARCH, CANOLA OIL, GARLIC (GARLIC, WATER), SALT, SUGAR, DEHYDRATED ONION, SPICES, RICE EXTRACT.",
+   "nutrients": {
+    "kcal": 119.0,
+    "protein_g": 6.17,
+    "carbs_g": 13.22,
+    "sugars_g": 2.64,
+    "fat_g": 4.41,
+    "sat_fat_g": 2.2,
+    "fibre_g": 0.9,
+    "sodium_mg": 352.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     73.9852,
+     51.9337,
+     100.62
+    ],
+    "iron_mg": [
+     0.812749,
+     0.517549,
+     1.15873
+    ],
+    "potassium_mg": [
+     183.792,
+     110.67,
+     202.298
+    ]
+   }
+  },
+  {
+   "name": "FINE ENRICHED CORN MEAL",
+   "ingredients": "CORNMEAL (ENRICHED WITH NIACIN, IRON, THIAMIN, RIBOFLAVIN AND FOLATE)",
+   "nutrients": {
+    "kcal": 370.0,
+    "protein_g": 8.0,
+    "carbs_g": 78.0,
+    "sugars_g": 0.0,
+    "fat_g": 2.0,
+    "sat_fat_g": 0.2,
+    "fibre_g": 7.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     19.4405,
+     0.0,
+     62.7273
+    ]
+   }
+  },
+  {
+   "name": "VALU TIME, MICROWAVE POPCORN, THEATER BUTTER, THEATER BUTTER",
+   "ingredients": "POPCORN, PALM OIL WITH PRESERVATIVE (TBHQ), CONTAINS 2% OR LESS OF EACH OF THE FOLLOWING: SALT, NATURAL FLAVOR, COLOR (ANNATTO EXTRACT).",
+   "nutrients": {
+    "kcal": 515.0,
+    "protein_g": 6.06,
+    "carbs_g": 51.52,
+    "sugars_g": 0.0,
+    "fat_g": 30.3,
+    "sat_fat_g": 15.15,
+    "fibre_g": 9.1,
+    "sodium_mg": 758.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     1.47309,
+     0.0,
+     41.7188
+    ]
+   }
+  },
+  {
+   "name": "UNCURED PULLED CHICKEN, UNCURED",
+   "ingredients": "WHITE MEAT CHICKEN BREAST, CHICKEN BROTH (WATER, BROWN SUGAR, 2% OR LESS OF: CHICKEN FAT, SALT, SUGAR, SPICES, DEHYDRATED GARLIC, LACTOSE, HYDROLYZED SOY PROTEIN, SOYBEAN OIL, GARLIC POWDER, MALTODEXTRIN, DEXTROSE, DEHYDRATED ONION, DISODIUM INSOINATE, DISODIUM GUANYLATE, NATURAL FLAVORS, NATURAL SMOKE FLAVOR, PAPRIKA, CHILI PEPPER, TURMERIC, MUSTARD, TORULA YEAST, CITRIC ACID, CORN SYRUP SOLIDS, MAPLE SYRUP, SPICE EXTRACTIVES, MOLASSES, VANILLA EXTRACT, LEMON JUICE SOLIDS, SUNFLOWER OIL, SILICON DIOXIDE, CALCIUM SILICATE).",
+   "nutrients": {
+    "kcal": 131.0,
+    "protein_g": 25.0,
+    "carbs_g": 1.19,
+    "sugars_g": 1.19,
+    "fat_g": 2.98,
+    "sat_fat_g": 1.19,
+    "fibre_g": 0.0,
+    "sodium_mg": 119.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     10.5955,
+     0.137295,
+     34.6344
+    ],
+    "iron_mg": [
+     0.537348,
+     0.0726894,
+     0.896966
+    ],
+    "potassium_mg": [
+     341.99,
+     142.306,
+     396.031
+    ]
+   }
+  },
+  {
+   "name": "CRISP & CRUNCHY CHEESE CURLS, CHEESE",
+   "ingredients": "ENRICHED CORN MEAL (CORN MEAL, FERROUS SULFATE, NIACIN, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), VEGETABLE OIL (CONTAINS ONE OR MORE OF THE FOLLOWING: COTTONSEED OIL, PALM OIL, CORN OIL, CANOLA OIL, COCONUT OIL, SUNFLOWER OIL, AND/OR SOYBEAN OIL), WHEY, MALTODEXTRIN, CHEDDAR CHEESE (PASTEURIZED MILK, CHEESE CULTURES, SALT, ENZYMES), MILKFAT, SALT, WHEY PROTEIN CONCENTRATE, MONOSODIUM GLUTAMATE, BUTTERMILK SOLIDS, NATURAL FLAVOR, SODIUM PHOSPHATE, LACTIC ACID, YELLOW #6, AUTOLYZED YEAST EXTRACT, YELLOW #5, DISODIUM INOSINATE, DISODIUM GUANYLATE, ARTIFICIAL FLAVOR, BETA CAROTENE (FOR COLOR).",
+   "nutrients": {
+    "kcal": 571.0,
+    "protein_g": 7.14,
+    "carbs_g": 53.57,
+    "sugars_g": 3.57,
+    "fat_g": 39.29,
+    "sat_fat_g": 8.93,
+    "fibre_g": 0.0,
+    "sodium_mg": 500.0
+   },
+   "estimates": {
+    "iron_mg": [
+     1.32957,
+     0.772032,
+     1.998
+    ],
+    "potassium_mg": [
+     171.757,
+     67.3198,
+     245.85
+    ]
+   }
+  },
+  {
+   "name": "FIRE ROASTED SALSA, HOT",
+   "ingredients": "FIRE ROASTED TOMATOES (DICED TOMATOES, TOMATO JUICE, SALT, CITRIC ACID, YEAST EXTRACT, CALCIUM CHLORIDE, NATURAL FLAVOR, ONION JUICE, GARLIC POWDER, ONION POWDER), DICED TOMATOES WITH GREEN CHILES (TOMATOES WITH JUICE, WATER, CHOPPED GREEN CHILI PEPPERS, SALT, CALCIUM CHLORIDE, CITRIC ACID, SPICE, NATURAL FLAVOR), GREEN PEPPERS, CUCUMBERS, SERRANO CHILE PEPPERS, JALAPENO PEPPERS, CILANTRO, LIME JUICE, BLACK PEPPER, GROUND CUMIN, GARLIC POWDER, IODIZED SALT (SALT, SODIUM SILICOALUMINATE, DEXTROSE, POTASSIUM IODATE, AND SODIUM BICARBONATE)",
+   "nutrients": {
+    "kcal": 27.0,
+    "protein_g": 0.88,
+    "carbs_g": 4.42,
+    "sugars_g": 2.65,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 1.8,
+    "sodium_mg": 204.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     19.5546,
+     3.11771,
+     58.5292
+    ],
+    "iron_mg": [
+     0.394364,
+     0.0,
+     1.26009
+    ],
+    "potassium_mg": [
+     213.283,
+     104.331,
+     257.737
+    ]
+   }
+  },
+  {
+   "name": "DARK CHOCOLATE WITH ORANGE & ALMONDS 60% COCOA, DARK CHOCOLATE WITH ORANGE & ALMONDS",
+   "ingredients": "CHOCOLATE LIQUOR, SUGAR, COCOA BUTTER, ALMONDS 10%, BUTTERFAT, ORANGE OIL 2%, NATURAL FLAVOR.",
+   "nutrients": {
+    "kcal": 567.0,
+    "protein_g": 6.67,
+    "carbs_g": 50.0,
+    "sugars_g": 36.67,
+    "fat_g": 40.0,
+    "sat_fat_g": 23.33,
+    "fibre_g": 10.0,
+    "sodium_mg": 0.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     58.4896,
+     12.8043,
+     90.5391
+    ]
+   }
+  },
+  {
+   "name": "CRANBERRY GINGER FLAVORED CAFFEINE FREE ALE, CRANBERRY GINGER",
+   "ingredients": "CARBONATED WATER, HIGH FRUCTOSE CORN SYRUP, NATURAL AND ARTIFICIAL FLAVOR, CITRIC ACID, POTASSIUM BENZOATE (A PRESERVATIVE), CARAMEL COLOR, MALIC ACID, RED 40, TARTARIC ACID.",
+   "nutrients": {
+    "kcal": 37.0,
+    "protein_g": 0.0,
+    "carbs_g": 9.86,
+    "sugars_g": 9.86,
+    "fat_g": 0.0,
+    "sodium_mg": 10.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     0.772859,
+     0.0,
+     21.9434
+    ],
+    "iron_mg": [
+     0.011749,
+     0.0,
+     0.468944
+    ],
+    "potassium_mg": [
+     4.69697,
+     3.05828,
+     11.1979
+    ]
+   }
+  },
+  {
+   "name": "PASTA MADE WITH SWEET POTATO, PENNE, SWEET POTATO",
+   "ingredients": "LENTIL, PEA AND SWEET POTATO FLOURS.",
+   "nutrients": {
+    "kcal": 357.0,
+    "protein_g": 23.21,
+    "carbs_g": 62.5,
+    "sugars_g": 3.57,
+    "fat_g": 1.79,
+    "sat_fat_g": 0.0,
+    "fibre_g": 7.1,
+    "sodium_mg": 0.0
+   },
+   "estimates": {}
+  },
+  {
+   "name": "COCK FLAVORED SEASONING, COCK",
+   "ingredients": "SALT, SUGAR, CORNMEAL, MONOSODIUM GLUTAMATE, CORNSTARCH, SPICES, CANOLA OIL, HYDROLYZED SOY PROTEIN, DEHYDRATED VEGETABLES (GARLIC, ONION), CITRIC ACID, SILICON DIOXIDE (ANTI-CAKING AGENT), FD&C YELLOW #5 LAKE",
+   "nutrients": {
+    "kcal": 0.0,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "sugars_g": 0.0,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 0.0,
+    "sodium_mg": 17000.0
+   },
+   "estimates": {
+    "iron_mg": [
+     0.0,
+     0.0,
+     0.672835
+    ]
+   }
+  },
+  {
+   "name": "CARAMEL APPLE CARAMEL CORN WITH APPLE SLICES, CARAMEL APPLE",
+   "ingredients": "SUGAR, CORN SYRUP, POPCORN , SLICED APPLE CHIPS (APPLE, SAFFLOWER, SUN FLOWER AND/OR CANOLA OIL, CORN SYRUP, CITRIC ACID, ASCORBIC ACID), BUTTER (CREAM, SALT), SALT, NATURAL FLAVORS, CINNAMON, CANOLA OIL, SOY LECITHIN, CITRIC ACID, BETA CAROTENE (COLOR).",
+   "nutrients": {
+    "kcal": 467.0,
+    "protein_g": 6.67,
+    "carbs_g": 83.33,
+    "sugars_g": 23.33,
+    "fat_g": 13.33,
+    "sat_fat_g": 3.33,
+    "fibre_g": 6.7,
+    "sodium_mg": 417.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     6.9123,
+     0.0,
+     38.6746
+    ],
+    "potassium_mg": [
+     149.67,
+     23.6085,
+     189.663
+    ]
+   }
+  },
+  {
+   "name": "LOWES FOODS, WHOLE GREEN BEANS",
+   "ingredients": "GREEN BEANS, WATER, SALT.",
+   "nutrients": {
+    "kcal": 17.0,
+    "protein_g": 0.83,
+    "carbs_g": 3.33,
+    "sugars_g": 1.67,
+    "fat_g": 0.0,
+    "sat_fat_g": 0.0,
+    "fibre_g": 1.7,
+    "sodium_mg": 242.0
+   },
+   "estimates": {
+    "calcium_mg": [
+     20.1741,
+     15.0473,
+     32.1423
+    ],
+    "iron_mg": [
+     0.420591,
+     0.0919917,
+     0.947253
+    ],
+    "potassium_mg": [
+     88.7869,
+     67.9008,
+     199.061
+    ]
+   }
+  }
+ ]
+}

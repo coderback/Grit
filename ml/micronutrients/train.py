@@ -144,6 +144,7 @@ TRICKY = [
 
 def report(result: dict[str, Score], model: Model, rows, products, counts) -> str:
     pct = lambda v: "–" if np.isnan(v) else f"{v:.0%}"
+    three = lambda v: f"{float(f'{v:.3g}'):,.10g}"
     lower = lambda k: NAMES[k][0].lower() + NAMES[k][1:]
     line = lambda cells: "| " + " | ".join(map(str, cells)) + " |"
     grid = lambda head, body: "\n".join([line(head), "|" + "---|" * len(head), *map(line, body)])
@@ -175,7 +176,7 @@ def report(result: dict[str, Score], model: Model, rows, products, counts) -> st
             by_kind[c].append(f"{median_miss(middle[here], label[here], daily):.0%} of {matters.sum():,}" if matters.sum() >= 50 else "–")
         pick = np.random.default_rng(5).choice(np.flatnonzero(ok & (label >= MATTERS * daily)), 5, replace=False)
         unit = k.rsplit("_", 1)[1]
-        examples += [[shorten(rows.name[i].title(), 50, placeholder="…"), NAMES[k], f"{label[i]:.3g} {unit}", f"≈ {middle[i]:.3g} ({low[i]:.3g} to {high[i]:.3g})"] for i in pick]
+        examples += [[shorten(rows.name[i].title(), 50, placeholder="…"), NAMES[k], f"{three(label[i])} {unit}", f"≈ {three(middle[i])} ({three(low[i])} to {three(high[i])})"] for i in pick]
 
     return f"""# Micronutrient estimates: accuracy report
 

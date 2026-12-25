@@ -10,6 +10,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from micronutrients.data import DAILY
+from micronutrients.evaluate import median_miss
+from micronutrients.model import MIN_READ, width
+from micronutrients.model import Model as Micronutrients
 from portions.evaluate import miss
 from portions.train import PATH as PORTIONS
 from strength.evaluate import check
@@ -19,6 +23,8 @@ SAMPLES = Path(__file__).parent / "samples"
 # Small groups wander by a few points by chance, so this is looser than the
 # 3 points the full test allows
 SAMPLE_TOLERANCE = 6.0
+# The full test allows a typical miss of 25%
+SAMPLE_MISS = 0.30
 
 
 def strength() -> list[str]:
@@ -38,8 +44,25 @@ def portion_defaults() -> list[str]:
     return [] if ours < usda * 0.95 else ["Portion defaults aren't closer than USDA's"]
 
 
+def micronutrients() -> list[str]:
+    rows = pd.read_csv(SAMPLES / "micronutrients.csv")
+    model, problems = Micronutrients.load(), []
+    x = model.table(rows)
+    readable = [model.read(i) >= MIN_READ for i in rows.ingredients]
+    print("\nMicronutrients: typical miss on sample products from held-out brands")
+    for k, m in model.data["nutrients"].items():
+        middle, low, high = model.predict(x, k)
+        a = readable & (width(low, high, DAILY[k]) <= m["widest"]) & rows[k].notna().to_numpy()
+        ours = median_miss(middle[a], rows[k][a], DAILY[k])
+        others = {n: median_miss(rows[f"{n}:{k}"][a], rows[k][a], DAILY[k]) for n in ("category", "nearest")}
+        print(f"  {k}: {ours:.0%} on {a.sum()} foods; category {others['category']:.0%}, nearest food {others['nearest']:.0%}")
+        if not (ours <= SAMPLE_MISS and ours < min(others.values())):
+            problems.append(f"Micronutrient estimates for {k} are too far out")
+    return problems
+
+
 if __name__ == "__main__":
-    failed = strength() + portion_defaults()
+    failed = strength() + portion_defaults() + micronutrients()
     if failed:
         print("\nFailed:", *failed, sep="\n- ")
         sys.exit(1)
