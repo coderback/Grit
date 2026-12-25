@@ -42,7 +42,7 @@ jobs:
           node-version: 22
       - name: Install
         working-directory: .
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Generate Prisma client
         run: npx prisma generate
       - name: Apply migrations
@@ -96,7 +96,7 @@ jobs:
           node-version: 22
       - name: Install
         working-directory: .
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Apply the backend's migrations
         working-directory: packages/backend
         run: npx prisma migrate deploy
@@ -146,7 +146,7 @@ jobs:
           node-version: 22
       - name: Install
         working-directory: .
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Typecheck
         run: npx tsc --noEmit
       - name: Lint

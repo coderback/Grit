@@ -59,7 +59,7 @@ jobs:
           node-version: 22
       - name: Install
         if: steps.secret.outputs.ready == 'true'
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Import
         if: steps.secret.outputs.ready == 'true'
         run: |

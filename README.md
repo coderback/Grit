@@ -196,7 +196,7 @@ node -v   # must be >= 22.11
 npm install
 ```
 
-`package-lock.json` is gitignored, so dependency versions resolve fresh on each install.
+`package-lock.json` is committed, so everyone, CI and the app's EAS builds get the same dependency versions. Use `npm ci` for an exact install. After changing a `package.json`, run `npm install` and commit the lock file with it; CI fails if they don't match.
 
 ### 2. Configure environment
 
@@ -239,7 +239,7 @@ A cloud instance can't run a simulator. Use it for type-checking and linting, or
 
 ### Deploying the backend (Railway)
 
-[`packages/backend/railway.toml`](./packages/backend/railway.toml) builds with Nixpacks (`npm run build`) and starts `node dist/main`. Set the root directory to `packages/backend`, add the env vars above in Railway, and run `npx prisma migrate deploy` before or as part of each release. Railway's health check calls `GET /health`, which also checks the database.
+[`packages/backend/railway.toml`](./packages/backend/railway.toml) builds with Nixpacks (`npm run build`) and starts `node dist/main`. Set the root directory to `packages/backend`, add the env vars above in Railway, and run `npx prisma migrate deploy` before or as part of each release. Railway's health check calls `GET /health`, which also checks the database. Railway sees only `packages/backend`, not the lock file at the root, so it still installs the newest versions each `package.json` range allows.
 
 ### CI
 
