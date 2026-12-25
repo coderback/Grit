@@ -201,7 +201,7 @@ national tables calculate their recipes (Phase 8.3). Import `fdc`, `cofid`
 and `cnf` first: the job stops, naming them, if an ingredient is missing.
 
 - `src/sources/recipes.ts` does the arithmetic; each region's recipes are
-  data, in `src/sources/recipes-<region>.ts` (Nigeria: `recipes-ng.ts`, 30
+  data, in `src/sources/recipes-<region>.ts` (Nigeria: `recipes-ng.ts`, 75
   dishes).
 - A recipe lists its ingredients as they go into the pot (by food id),
   with water, and a yield: the cooked weight as a share of the
@@ -211,13 +211,17 @@ and `cnf` first: the job stops, naming them, if an ingredient is missing.
 - Cooked dishes leave out vitamin C, folate and thiamin, which heat
   destroys. A nutrient is left out when ingredients making up 5% or more
   of the weight (water aside) lack it.
+- Where the database lacks an ingredient, a food with close published
+  calories and macros can stand in (`standIn`: chickpeas for bambara
+  beans). Only its calories and macros count, so such a dish usually has no
+  vitamins or minerals, and its ingredients say "counted as chickpeas".
 - Foods are `grit_<recipe id>`, source `grit`, kind `dish`, measured,
   not verified, quality 0.7, with local names (Yoruba `yo`, Igbo `ig`,
   Hausa `ha`, Pidgin `pcm`, `en-NG`) and local portions. What goes into
   each is in `food_components` (grams as put in the pot per 100 g of
   dish).
 - Changing a recipe and re-running updates it; with `--full`, dishes taken
-  out are removed.
+  out are removed. A local name taken out stays until it's deleted by hand.
 
 ## Options
 

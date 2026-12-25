@@ -114,6 +114,24 @@ describe('recipeRecord', () => {
     );
   });
 
+  it('counts a stand-in for calories and macros only, and says so', () => {
+    const r = recipe({
+      ingredients: [
+        { food: 'rice', grams: 100, label: 'fonio', standIn: 'rice' },
+      ],
+      yield: 1,
+      cooked: false,
+    });
+    const { record } = recipeRecord(r, values);
+    expect(record.nutrients).toEqual({
+      kcal: 360,
+      protein_g: 7,
+      carbs_g: 80,
+      fat_g: 0.5,
+    });
+    expect(record.ingredients).toBe('fonio (counted as rice)');
+  });
+
   it('gives each ingredient per 100 g of the dish, once', () => {
     const r = recipe({
       ingredients: [
@@ -151,7 +169,8 @@ describe('the Nigerian recipes', () => {
     for (const r of RECIPES_NG) {
       expect(r.id).toMatch(/^ng-[a-z0-9-]+$/);
       expect(r.countries).toEqual(['ng']);
-      expect(r.yield).toBeGreaterThan(0.4);
+      // Kilishi dries to about a third of its weight
+      expect(r.yield).toBeGreaterThan(0.3);
       expect(r.yield).toBeLessThanOrEqual(1);
       for (const i of r.ingredients) expect(i.grams).toBeGreaterThan(0);
       expect(r.servings.filter((s) => s.typical)).toHaveLength(1);

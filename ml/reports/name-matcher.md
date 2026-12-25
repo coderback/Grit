@@ -24,6 +24,12 @@ first where the old one wasn't for 83 phrases, and the reverse for 18.
 | A wrong food | 8.4% | **2.4%** |
 | No match, so the AI's own estimate | 24.3% | 15.9% |
 
+**Since then,** 45 more Nigerian dishes were added, some of them because this
+test found them missing. The figures above are from before that. On the new
+database, 452 phrases have a right food: 82.7% right first, 93.6% in five. Don't
+read that as a better matcher, because the dishes were chosen partly from these
+phrases, and whoever wrote the recipes also graded them.
+
 ## How it works
 
 There's no trained model: rules passed the gate, so the plan's embeddings and

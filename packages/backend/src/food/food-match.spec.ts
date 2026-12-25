@@ -159,7 +159,7 @@ describe('graded food names', () => {
       of++;
       if (best.grade === 'right') first++;
     }
-    expect(of).toBe(438);
+    expect(of).toBe(452);
 
     expect(first / of).toBeGreaterThan(0.75);
   });

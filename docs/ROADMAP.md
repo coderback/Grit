@@ -359,16 +359,21 @@ by hand since production had no search data yet.
     retries of products waiting to go to Open Food Facts;
   - Stats shows "92% of this week's logs are verified".
 - **Regional foods, Nigeria first (8.3):**
-  - 30 Nigerian dishes as GRIT's own recipes: rice dishes, stews and
+  - 75 Nigerian dishes as GRIT's own recipes: rice dishes, stews and
     soups (egusi, efo riro, ewedu, okra, pepper soup), swallows (eba,
     amala, pounded yam, fufu, semo, tuwo), beans (moi moi, akara, beans
-    porridge), yam and plantain, suya and snacks, pap and drinks;
+    porridge), yam and plantain, suya and snacks, pap and drinks. The
+    last 45 (banga, afang, ogbono, okpa, nkwobi, kilishi, ayamase and
+    others) go live when the `recipes` import is next run;
   - each is worked out from measured foods already in the database
     (USDA, CoFID, CNF), like a national table's recipes: ingredients as
     they go into the pot, divided by the cooked weight. Cooked dishes leave
     out vitamin C, folate and thiamin rather than overstate them, and a
     nutrient that ingredients making up 5% or more of the weight lack is
     left out;
+  - seven dishes use a stand-in for an ingredient the database lacks
+    (chickpeas for okpa's bambara beans), for calories and macros only:
+    banga, afang, oha, bitterleaf and ogbono soups, okpa and nkwobi;
   - what goes into each dish is kept (`food_components`), so values trace
     to their sources;
   - local names in Yoruba, Igbo, Hausa, Pidgin and Nigerian English, so
@@ -393,9 +398,9 @@ are retried nightly. The app needs a new build for the "Add it" flow.
 
 **Not done yet in Phase 8:**
 - More regions: the next ones by search misses, once there's search data.
-- Dishes built on ingredients the database lacks (ogbono, bitter leaf,
-  locust beans): they wait for a West African table (FAO's needs its
-  permission for commercial use). Red palm oil's vitamin A isn't counted
+- Isi ewu and ponmo have no recipe, and seven dishes have no vitamins or
+  minerals: they wait for a West African table (FAO's needs its permission
+  for commercial use). Red palm oil's vitamin A isn't counted
   (USDA's palm oil is refined), and portion weights are GRIT's estimates,
   to check against a Nigerian food photo atlas.
 - Users in a region aren't yet prompted more often to add products.
@@ -440,7 +445,7 @@ are retried nightly. The app needs a new build for the "Add it" flow.
   - French foods (`ciqual`) wait for the source's website, which is down for
     maintenance until 4 January 2027. Then run the Food data workflow for it.
 
-- **Name matcher** (built, not deployed yet): search and Smart log put the food
+- **Name matcher** (live): search and Smart log put the food
   itself first, so "steak" no longer gives steak sauce.
   - The right food is first for 81% of 438 test phrases (66% before) and in the
     first five for 92% (85% before). Smart log picks a wrong food for 2% (8%
@@ -448,8 +453,8 @@ are retried nightly. The app needs a new build for the "Add it" flow.
   - **Gate passed**, with nothing to spare on the first five. See
     [`ml/reports/name-matcher.md`](../ml/reports/name-matcher.md).
   - Rules were enough, so there's no trained model, migration or import.
-  - A third of the Nigerian test phrases have no right food in the database:
-    more recipes would help there.
+  - A third of the Nigerian test phrases had no right food in the database.
+    The 45 newer dishes cover 14 of those 22.
 
 Still planned (see [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped
 by the research in

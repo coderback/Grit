@@ -300,6 +300,7 @@ practice,jollof rice,ng,fdc_fndds-56205000,"Rice, cooked, NFS",wrong
 practice,jollof rice,ng,fdc_fndds-56205001,"Rice, white, cooked, NS as to fat",wrong
 practice,jollof rice,ng,fdc_fndds-56205008,"Rice, white, cooked, no added fat",wrong
 practice,jollof rice,ng,fdc_fndds-58150310,"Rice, fried, NFS",wrong
+practice,jollof rice,ng,grit_ng-palm-oil-rice,Palm oil rice,close
 practice,egusi soup,ng,fdc_fndds-58400000,"Soup, NFS",right
 practice,egusi soup,ng,grit_ng-egusi-soup,Egusi soup,right
 practice,egusi soup,ng,cnf_501904,"Chinese dish, soup, egg drop, restaurant prepared",wrong
@@ -358,7 +359,8 @@ practice,suya,ng,fineli_29682,"Saithe, boiled, without salt",wrong
 practice,suya,ng,fineli_34667,Peanut butter without added salt,wrong
 practice,suya,ng,fineli_35887,"Liver, boiled, without salt",wrong
 practice,suya,ng,fineli_383,"Nut, peanut, salt",wrong
-practice,ayamase,ng,,,
+practice,suya,ng,grit_ng-chicken-suya,Chicken suya,close
+practice,ayamase,ng,grit_ng-ayamase,Ayamase,right
 practice,akara,ng,grit_ng-akara,Akara,right
 practice,akara,ng,cnf_3332,Okara,wrong
 practice,akara,ng,fineli_30157,"Barbeque sausage, grilled",wrong
@@ -388,6 +390,7 @@ practice,puff puff,ng,fdc_ndb-11399,"Potato puffs, frozen, oven-heated",wrong
 practice,puff puff,ng,fdc_ndb-43483,"Millet, puffed",wrong
 practice,puff puff,ng,fineli_1554,Cheese puffs,wrong
 practice,ogbono,ng,fineli_384,"Beansprouts and alfalfa sprouts, average",wrong
+practice,ogbono,ng,grit_ng-ogbono-soup,Ogbono soup,right
 practice,fried plantain,ng,cnf_502135,"Plantain, green, fried",right
 practice,fried plantain,ng,cofid_13-569,"Plantain, ripe, fried in rapeseed oil",right
 practice,fried plantain,ng,fdc_ndb-9446,"Plantains, green, fried",right
@@ -402,6 +405,8 @@ practice,dodo,ng,fdc_fndds-24402100,"Dove, cooked, NS as to cooking method",wron
 practice,dodo,ng,fdc_fndds-53520000,"Doughnut, NFS",wrong
 practice,dodo,ng,fdc_fndds-55702100,"Dosa, plain",wrong
 practice,dodo,ng,fdc_ndb-11616,"Dock, raw",wrong
+practice,dodo,ng,grit_ng-beans-and-plantain,Beans and plantain,wrong
+practice,dodo,ng,grit_ng-gizdodo,Gizdodo,wrong
 practice,efo riro,ng,grit_ng-efo-riro,Efo riro,right
 practice,efo riro,ng,ciqual_12500,"Roquefort cheese, from ewe's milk",wrong
 practice,efo riro,ng,cnf_46,"Cheese, roquefort (blue)",wrong
@@ -2510,6 +2515,7 @@ practice,rice and beans,us,fdc_fndds-58160132,"Beans and rice, with meat",wrong
 practice,rice and beans,us,fdc_fndds-75207021,"Bean sprouts, cooked",wrong
 practice,rice and beans,us,fdc_ndb-16328,"Beans, kidney, all types, mature seeds, cooked, boiled, with salt",wrong
 practice,rice and beans,us,fdc_ndb-16350,"Beans, white, mature seeds, cooked, boiled, with salt",wrong
+practice,rice and beans,us,grit_ng-rice-and-beans,Rice and beans,right
 practice,noodles,gb,cnf_4479,"Pasta, egg noodles, unenriched, cooked, salted",right
 practice,noodles,gb,cofid_11-724,"Noodles, egg, medium, dried, boiled in unsalted water",right
 practice,noodles,gb,cofid_11-725,"Noodles, rice, fine, dried, boiled in unsalted water",right
@@ -3886,7 +3892,7 @@ practice,okra soup,ng,fdc_ndb-6045,"Soup, onion, canned, condensed",wrong
 practice,okra soup,ng,fdc_ndb-6048,"Soup, oyster stew, canned, condensed",wrong
 practice,okra soup,ng,fdc_ndb-6094,"Soup, onion, dry, mix",wrong
 practice,okra soup,ng,grit_ng-egusi-soup,Egusi soup,wrong
-practice,edikang ikong,ng,,,
+practice,edikang ikong,ng,grit_ng-edikang-ikong,Edikang ikong,right
 practice,pepper soup,ng,grit_ng-goat-pepper-soup,Goat meat pepper soup,right
 practice,pepper soup,ng,cnf_501520,"Soup, red pepper and black bean, ready-to-serve, reduced sodium",wrong
 practice,pepper soup,ng,cnf_502690,"Soup, tomato and red pepper, ready-to-serve, low sodium",wrong
@@ -3894,6 +3900,9 @@ practice,pepper soup,ng,fdc_fndds-28311010,"Soup, pepperpot",wrong
 practice,pepper soup,ng,fineli_34467,Roasted sweet pepper soup,wrong
 practice,pepper soup,ng,fineli_7181,"Minestrone soup with beef, beans, sweet pepper, leek and carrot",wrong
 practice,pepper soup,ng,fineli_7538,"Chicken macaroni soup with beans, sweet pepper, leek and carrot",wrong
+practice,pepper soup,ng,grit_ng-catfish-pepper-soup,Catfish pepper soup,right
+practice,pepper soup,ng,grit_ng-yam-pepper-soup,Yam pepper soup,close
+practice,pepper soup,ng,grit_ng-chicken-pepper-soup,Chicken pepper soup,right
 practice,goat meat pepper soup,ng,grit_ng-goat-pepper-soup,Goat meat pepper soup,right
 practice,goat meat pepper soup,ng,cnf_501520,"Soup, red pepper and black bean, ready-to-serve, reduced sodium",wrong
 practice,goat meat pepper soup,ng,fdc_fndds-28310335,"Soup, pho, no meat",wrong
@@ -3903,6 +3912,7 @@ practice,goat meat pepper soup,ng,fineli_7163,"Meat soup, beef chuck",wrong
 practice,goat meat pepper soup,ng,fineli_7164,"Meat soup, pork",wrong
 practice,goat meat pepper soup,ng,fineli_7165,"Meat soup, beef steak",wrong
 practice,goat meat pepper soup,ng,fineli_7181,"Minestrone soup with beef, beans, sweet pepper, leek and carrot",wrong
+practice,goat meat pepper soup,ng,grit_ng-asun,Asun,wrong
 practice,oha soup,ng,fdc_fndds-58400000,"Soup, NFS",right
 practice,oha soup,ng,ciqual_25910,"Soup, onion, prepacked, to be reheated",wrong
 practice,oha soup,ng,cnf_1092,"Soup, oxtail, dehydrated, water added",wrong
@@ -3921,6 +3931,7 @@ practice,oha soup,ng,fdc_ndb-6094,"Soup, onion, dry, mix",wrong
 practice,oha soup,ng,fdc_ndb-6494,"Soup, onion, dry, mix, prepared with water",wrong
 practice,oha soup,ng,grit_ng-egusi-soup,Egusi soup,wrong
 practice,oha soup,ng,grit_ng-okra-soup,Okra soup,wrong
+practice,oha soup,ng,grit_ng-oha-soup,Oha soup,right
 practice,ofada stew,ng,fdc_fndds-27360000,"Stew, NFS",close
 practice,ofada stew,ng,cnf_501783,"Stew, moose",wrong
 practice,ofada stew,ng,cofid_19-479,"Stew, Irish, homemade",wrong
@@ -3928,6 +3939,7 @@ practice,ofada stew,ng,fdc_fndds-21410000,"Beef, stew meat",wrong
 practice,ofada stew,ng,fdc_fndds-75317010,"Vegetables, stew type, cooked, fat added",wrong
 practice,ofada stew,ng,fdc_fndds-75317020,"Vegetables, stew type, cooked, no added fat",wrong
 practice,ofada stew,ng,grit_ng-tomato-stew,Nigerian tomato stew,wrong
+practice,ofada stew,ng,grit_ng-ayamase,Ayamase,right
 practice,asaro,ng,grit_ng-yam-porridge,Yam porridge,right
 practice,asaro,ng,fdc_fndds-14131500,Queso Asadero,wrong
 practice,asaro,ng,fdc_ndb-1166,"Cheese, mexican, queso asadero",wrong
@@ -3956,6 +3968,7 @@ practice,nigerian fried rice,ng,fdc_fndds-58150330,"Rice, fried, with pork",wron
 practice,nigerian fried rice,ng,fdc_fndds-58150510,"Rice, fried, with shrimp",wrong
 practice,nigerian fried rice,ng,fdc_fndds-82101000,"Vegetable oil, NFS",wrong
 practice,nigerian fried rice,ng,fdc_ndb-36602,"Restaurant, Chinese, fried rice, without meat",wrong
+practice,nigerian fried rice,ng,grit_ng-coconut-rice,Nigerian coconut rice,wrong
 practice,coconut rice,ng,fdc_fndds-58161200,"Rice, cooked with coconut milk",right
 practice,coconut rice,ng,ciqual_15006,"Coconut, pulp, fresh",wrong
 practice,coconut rice,ng,ciqual_18011,Coconut water,wrong
@@ -3973,6 +3986,7 @@ practice,coconut rice,ng,fdc_fndds-51806010,"Bread, rice",wrong
 practice,coconut rice,ng,fdc_fndds-53215500,"Cookie, coconut",wrong
 practice,coconut rice,ng,fdc_fndds-56205000,"Rice, cooked, NFS",wrong
 practice,coconut rice,ng,fdc_fndds-82101500,Coconut oil,wrong
+practice,coconut rice,ng,grit_ng-coconut-rice,Nigerian coconut rice,right
 practice,obe ata,ng,grit_ng-tomato-stew,Nigerian tomato stew,right
 practice,obe ata,ng,cnf_1612,"Oheloberry, raw",wrong
 practice,obe ata,ng,cnf_2317,"Tomato, red, ripe, stewed (scalloped with breadcrumbs)",wrong
@@ -3984,6 +3998,10 @@ practice,obe ata,ng,fdc_ndb-11660,"Tomatoes, red, ripe, cooked, stewed",wrong
 practice,obe ata,ng,fdc_ndb-9192,"Oheloberries, raw",wrong
 practice,obe ata,ng,grit_ng-egusi-soup,Egusi soup,wrong
 practice,obe ata,ng,grit_ng-okra-soup,Okra soup,wrong
+practice,obe ata,ng,grit_ng-ogbono-soup,Ogbono soup,wrong
+practice,obe ata,ng,grit_ng-chicken-stew,Nigerian chicken stew,close
+practice,obe ata,ng,grit_ng-fish-stew,Nigerian fish stew,close
+practice,obe ata,ng,grit_ng-ayamase,Ayamase,close
 practice,kosai,ng,grit_ng-akara,Akara,right
 practice,kosai,ng,cnf_2495,"Pickles, cucumber, dill (includes Kosher and Polish)",wrong
 practice,kosai,ng,fdc_ndb-11937,"Pickles, cucumber, dill or kosher dill",wrong
@@ -4021,12 +4039,14 @@ practice,asun,ng,fdc_fndds-56207130,"Bulgur, NS as to fat",wrong
 practice,asun,ng,fdc_fndds-72118220,"Greens, NS as to form, cooked",wrong
 practice,asun,ng,fdc_fndds-75220020,"Okra, NS as to form, cooked",wrong
 practice,asun,ng,fdc_fndds-99995135,Wheat bun as ingredient in sandwiches,wrong
+practice,asun,ng,grit_ng-asun,Asun,right
 practice,abacha,ng,ciqual_10041,"Abalone or ormer or sea ear, raw",wrong
 practice,abacha,ng,ciqual_40601,"Offal, cooked (average)",wrong
 practice,abacha,ng,cnf_660,"Chicken, capon, giblets, raw",wrong
 practice,abacha,ng,cofid_16-169,"Bacha, raw",wrong
 practice,abacha,ng,fdc_fndds-26301110,Abalone,wrong
 practice,abacha,ng,fdc_ndb-15155,"Mollusks, abalone, mixed species, raw",wrong
+practice,abacha,ng,grit_ng-abacha,Abacha,right
 practice,ogi,ng,grit_ng-pap,Pap,right
 practice,ogi,ng,cnf_1629,"Papaya nectar, canned",wrong
 practice,ogi,ng,cofid_14-397,"Papaya, flesh only, raw, weighed with skin and pips",wrong
@@ -4060,6 +4080,7 @@ practice,fried plantain and beans,ng,fdc_ndb-16328,"Beans, kidney, all types, ma
 practice,fried plantain and beans,ng,fdc_ndb-16350,"Beans, white, mature seeds, cooked, boiled, with salt",wrong
 practice,fried plantain and beans,ng,fdc_ndb-9446,"Plantains, green, fried",wrong
 practice,fried plantain and beans,ng,fineli_29100,"Wok-vegetables, fried, green bean-carrot-sweet pepper-sweet corn-parsnip",wrong
+practice,fried plantain and beans,ng,grit_ng-beans-and-plantain,Beans and plantain,right
 practice,palm oil,ng,ciqual_16150,"Palm oil, refined",right
 practice,palm oil,ng,cnf_423,"Vegetable oil, palm",right
 practice,palm oil,ng,cofid_17-039,"Oil, palm",right
@@ -6437,6 +6458,7 @@ test,beef jerky,us,fdc_fndds-23321900,Venison/deer jerky,wrong
 test,beef jerky,us,fdc_ndb-7956,"Sausage, beef, fresh, cooked",wrong
 test,beef jerky,us,fineli_33068,"Beef jelly, home-made",wrong
 test,beef jerky,us,fineli_747,Beef jelly,wrong
+test,beef jerky,us,grit_ng-kilishi,Kilishi,close
 test,pork scratchings,gb,cofid_17-132,Pork scratchings,right
 test,pork scratchings,gb,cofid_18-216,"Pork, crackling, cooked",right
 test,pork scratchings,gb,fdc_fndds-22709010,Pork skin rinds,close
@@ -6513,6 +6535,7 @@ test,beef stew,gb,cofid_19-590,"Stew, beef, with dumplings, homemade",wrong
 test,beef stew,gb,fdc_fndds-21410000,"Beef, stew meat",wrong
 test,beef stew,gb,fdc_fndds-27311430,"Stew, beef, with pasta",wrong
 test,beef stew,gb,fineli_34683,Cabbage stew with beef steak mince and carrot,wrong
+test,beef stew,gb,grit_ng-beef-stew,Nigerian beef stew,close
 test,meatballs,us,fdc_ndb-7972,"Meatballs, frozen, Italian style",right
 test,meatballs,us,fineli_33612,"Meatball, average of industrial products",right
 test,meatballs,us,fineli_35226,"Meatball, beef mince, fried",right
@@ -8718,19 +8741,24 @@ test,ewedu,ng,ciqual_12500,"Roquefort cheese, from ewe's milk",wrong
 test,ewedu,ng,ciqual_12828,"Cheese, from ewe's whey",wrong
 test,ewedu,ng,cnf_4779,"Coffee, brewed, espresso, restaurant prepared",wrong
 test,ewedu,ng,fdc_ndb-14210,"Beverages, coffee, brewed, espresso, restaurant-prepared",wrong
-test,gbegiri,ng,,,
+test,gbegiri,ng,grit_ng-gbegiri,Gbegiri,right
 test,ofe onugbu,ng,fineli_33885,"Quark, flavoured, profeel protein quark, lactose-free",wrong
 test,ofe onugbu,ng,fineli_34596,"Quark, flavoured, profeel protein quark with jam, lactose-free",wrong
 test,ofe onugbu,ng,fineli_34862,"Milk, 0% fat, valio profeel voimamaitojuoma, 1 ug added vitamin d, lactose-free",wrong
 test,ofe onugbu,ng,fineli_35003,"Meal replacement, whey protein powder, profeel, 44% protein",wrong
 test,ofe onugbu,ng,grit_ng-egusi-soup,Egusi soup,wrong
 test,ofe onugbu,ng,grit_ng-okra-soup,Okra soup,wrong
+test,ofe onugbu,ng,grit_ng-bitterleaf-soup,Bitterleaf soup,right
+test,ofe onugbu,ng,grit_ng-oha-soup,Oha soup,wrong
+test,ofe onugbu,ng,grit_ng-afang-soup,Afang soup,wrong
+test,ofe onugbu,ng,grit_ng-banga-soup,Banga soup,wrong
 test,bitterleaf soup,ng,cofid_17-795,"Soup, gazpacho, homemade",wrong
 test,bitterleaf soup,ng,cofid_17-796,"Soup, goulash, homemade",wrong
 test,bitterleaf soup,ng,fdc_fndds-28340120,"Soup, broth",wrong
 test,bitterleaf soup,ng,fdc_fndds-28355250,"Soup, bisque",wrong
 test,bitterleaf soup,ng,fdc_fndds-58400000,"Soup, NFS",wrong
 test,bitterleaf soup,ng,fdc_fndds-75601100,"Soup, borscht",wrong
+test,bitterleaf soup,ng,grit_ng-bitterleaf-soup,Bitterleaf soup,right
 test,banga soup,ng,cofid_17-796,"Soup, goulash, homemade",wrong
 test,banga soup,ng,fdc_fndds-27350110,"Soup, bouillabaisse",wrong
 test,banga soup,ng,fdc_fndds-27443110,"Chicken or turkey a la king with vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, cream, white, or soup-based sauce",wrong
@@ -8742,6 +8770,7 @@ test,banga soup,ng,fdc_fndds-58401010,"Soup, barley",wrong
 test,banga soup,ng,fdc_fndds-75601100,"Soup, borscht",wrong
 test,banga soup,ng,fineli_30604,Sweet potato soup,wrong
 test,banga soup,ng,fineli_34445,Sweet potato coconut soup,wrong
+test,banga soup,ng,grit_ng-banga-soup,Banga soup,right
 test,catfish pepper soup,ng,cofid_16-008,"Catfish, flesh only, steamed",close
 test,catfish pepper soup,ng,cofid_16-009,"Catfish, flesh only, steamed, weighed with bones",close
 test,catfish pepper soup,ng,cnf_501520,"Soup, red pepper and black bean, ready-to-serve, reduced sodium",wrong
@@ -8751,6 +8780,8 @@ test,catfish pepper soup,ng,fdc_fndds-28311010,"Soup, pepperpot",wrong
 test,catfish pepper soup,ng,fineli_34467,Roasted sweet pepper soup,wrong
 test,catfish pepper soup,ng,fineli_7181,"Minestrone soup with beef, beans, sweet pepper, leek and carrot",wrong
 test,catfish pepper soup,ng,grit_ng-goat-pepper-soup,Goat meat pepper soup,wrong
+test,catfish pepper soup,ng,grit_ng-catfish-pepper-soup,Catfish pepper soup,right
+test,catfish pepper soup,ng,grit_ng-yam-pepper-soup,Yam pepper soup,wrong
 test,nsala,ng,cnf_2073,"Cornsalad (lamb's lettuce), raw",wrong
 test,nsala,ng,fdc_ndb-11190,"Cornsalad, raw",wrong
 test,nsala,ng,fineli_32076,"Salad, italian salad with mayonnaise, saarioinen",wrong
@@ -8759,12 +8790,14 @@ test,nsala,ng,fineli_331,Iceberg lettuce,wrong
 test,nsala,ng,fineli_3318,"Salad, italian salad with mayonnaise",wrong
 test,nsala,ng,fineli_34233,Romaine lettuce,wrong
 test,nsala,ng,fineli_7631,"Salad, italian salad without mayonnaise",wrong
+test,nsala,ng,grit_ng-nsala-soup,Nsala soup,right
 test,afang soup,ng,ciqual_25969,Soup (average),wrong
 test,afang soup,ng,cofid_17-796,"Soup, goulash, homemade",wrong
 test,afang soup,ng,fdc_fndds-28315150,"Soup, pozole",wrong
 test,afang soup,ng,fdc_fndds-28340120,"Soup, broth",wrong
 test,afang soup,ng,fdc_fndds-28355250,"Soup, bisque",wrong
 test,afang soup,ng,fdc_fndds-58400000,"Soup, NFS",wrong
+test,afang soup,ng,grit_ng-afang-soup,Afang soup,right
 test,draw soup,ng,grit_ng-ewedu,Ewedu soup,right
 test,draw soup,ng,grit_ng-okra-soup,Okra soup,right
 test,draw soup,ng,fdc_fndds-28315150,"Soup, pozole",wrong
@@ -8774,6 +8807,7 @@ test,draw soup,ng,fdc_fndds-58400000,"Soup, NFS",wrong
 test,draw soup,ng,fdc_fndds-58408010,"Soup, wonton",wrong
 test,draw soup,ng,fdc_fndds-75647000,"Soup, seaweed",wrong
 test,draw soup,ng,fineli_4001,"Apple kissel, apple soup, dried apples",wrong
+test,draw soup,ng,grit_ng-ogbono-soup,Ogbono soup,right
 test,garri,ng,ciqual_54035,"Gari, cassava flour, dried, fermented",right
 test,garri,ng,cofid_11-899,"Flour, gari (cassava flour)",right
 test,garri,ng,ciqual_25108,"Samosas or samoosas or filled filo pastry, prepacked, cooked",wrong
@@ -8798,6 +8832,7 @@ test,fufu,ng,cofid_15-806,"Fu-fu, sweet potato, homemade",wrong
 test,fufu,ng,cofid_17-683,"Fudge, homemade",wrong
 test,fufu,ng,fdc_fndds-13140900,Fudgesicle,wrong
 test,fufu,ng,fdc_ndb-21033,"Fast foods, sundae, hot fudge",wrong
+test,fufu,ng,grit_ng-oat-swallow,Oat swallow,wrong
 test,akpu,ng,fdc_fndds-71970200,Fufu,right
 test,akpu,ng,grit_ng-fufu,Fufu,right
 test,akpu,ng,fineli_31216,"Bean, adzuki bean, dried",wrong
@@ -8820,6 +8855,8 @@ test,semo,ng,fineli_1278,"Semolina lingonberry porridge, whipped",wrong
 test,semo,ng,fineli_1283,"Semolina gruel, whole grain semolina, milk",wrong
 test,tuwo shinkafa,ng,grit_ng-tuwo-shinkafa,Tuwo shinkafa,right
 test,tuwo shinkafa,ng,grit_ng-tuwo-masara,Tuwo masara,wrong
+test,tuwo shinkafa,ng,grit_ng-wheat-swallow,Wheat swallow,wrong
+test,tuwo shinkafa,ng,grit_ng-rice-and-beans,Rice and beans,wrong
 test,ofada rice,ng,fdc_fndds-56205001,"Rice, white, cooked, NS as to fat",right
 test,ofada rice,ng,fdc_fndds-56205008,"Rice, white, cooked, no added fat",right
 test,ofada rice,ng,fdc_fndds-56205000,"Rice, cooked, NFS",close
@@ -8830,6 +8867,7 @@ test,ofada rice,ng,fdc_fndds-51806010,"Bread, rice",wrong
 test,ofada rice,ng,fdc_ndb-100427,"Brown rice, flour, coarse ground, pre-gelatinized, organic",wrong
 test,ofada rice,ng,fdc_ndb-19414,"Snacks, rice cakes, brown rice, multigrain",wrong
 test,ofada rice,ng,fdc_ndb-19416,"Snacks, rice cakes, brown rice, rye",wrong
+test,ofada rice,ng,grit_ng-ofada-rice,Ofada rice,right
 test,beans and plantain,ng,fdc_fndds-71900200,"Plantain, cooked with oil",close
 test,beans and plantain,ng,fdc_fndds-71905000,"Plantain, raw",close
 test,beans and plantain,ng,fdc_ndb-16328,"Beans, kidney, all types, mature seeds, cooked, boiled, with salt",close
@@ -8846,11 +8884,14 @@ test,beans and plantain,ng,fdc_ndb-16350,"Beans, white, mature seeds, cooked, bo
 test,beans and plantain,ng,fdc_ndb-21061,"Fast foods, burrito, with beans and cheese",wrong
 test,beans and plantain,ng,fdc_ndb-21063,"Fast foods, burrito, with beans and beef",wrong
 test,beans and plantain,ng,fdc_ndb-36037,"Restaurant, family style, chili with meat and beans",wrong
+test,beans and plantain,ng,grit_ng-beans-and-plantain,Beans and plantain,right
 test,ewa agoyin,ng,grit_ng-beans-porridge,Beans porridge,close
 test,ewa agoyin,ng,cnf_502129,"Cereal, ready to eat, Puffed Wheat, Safeway",wrong
 test,ewa agoyin,ng,fdc_ndb-1289,"Kefir, lowfat, plain, LIFEWAY",wrong
 test,ewa agoyin,ng,fdc_ndb-1290,"Kefir, lowfat, strawberry, LIFEWAY",wrong
 test,ewa agoyin,ng,grit_ng-okra-soup,Okra soup,wrong
+test,ewa agoyin,ng,grit_ng-ewa-agoyin,Ewa agoyin,right
+test,ewa agoyin,ng,grit_ng-rice-and-beans,Rice and beans,wrong
 test,porridge beans,ng,grit_ng-beans-porridge,Beans porridge,right
 test,porridge beans,ng,cnf_3270,"Beans, pinto, boiled",close
 test,porridge beans,ng,fdc_fndds-41100990,"Beans, NFS",close
@@ -8920,6 +8961,8 @@ test,yam and egg sauce,ng,fdc_fndds-58146442,"Pasta with cream sauce and seafood
 test,yam and egg sauce,ng,fdc_ndb-11602,"Yam, cooked, boiled, drained, or baked, without salt",wrong
 test,yam and egg sauce,ng,fdc_ndb-11897,"Yam, cooked, boiled, drained, or baked, with salt",wrong
 test,yam and egg sauce,ng,fdc_ndb-21005,"Fast Foods, biscuit, with egg and sausage",wrong
+test,yam and egg sauce,ng,grit_ng-yam-and-egg-sauce,Yam and egg sauce,right
+test,yam and egg sauce,ng,grit_ng-egg-sauce,Nigerian egg sauce,wrong
 test,boiled plantain,ng,cofid_13-324,"Plantain, boiled in unsalted water, flesh only",right
 test,boiled plantain,ng,fdc_ndb-9543,"Plantains, green, boiled",right
 test,boiled plantain,ng,ciqual_53100,"Plantain banana, raw",close
@@ -8980,6 +9023,7 @@ test,waakye,ng,cnf_3870,"Cracker, rye, wafers, plain",wrong
 test,waakye,ng,cnf_3871,"Cracker, rye, wafers, seasoned",wrong
 test,waakye,ng,fdc_ndb-18226,"Crackers, rye, wafers, plain",wrong
 test,waakye,ng,fdc_ndb-18227,"Crackers, rye, wafers, seasoned",wrong
+test,waakye,ng,grit_ng-rice-and-beans,Rice and beans,right
 test,fried rice,ng,cnf_502006,"Chicken fried rice, with peas, onion and eggs",right
 test,fried rice,ng,cnf_502411,"Chinese dish, fried rice without meat, restaurant prepared",right
 test,fried rice,ng,cofid_11-444,"Rice, egg fried, takeaway",right
@@ -9014,6 +9058,7 @@ test,white rice and stew,ng,fdc_ndb-20052,"Rice, white, short-grain, enriched, u
 test,white rice and stew,ng,fdc_ndb-20053,"Rice, white, short-grain, enriched, cooked",wrong
 test,white rice and stew,ng,fdc_ndb-20058,"Rice, white, steamed, Chinese restaurant",wrong
 test,white rice and stew,ng,fdc_ndb-20453,"Rice, white, short-grain, cooked, unenriched",wrong
+test,white rice and stew,ng,grit_ng-rice-and-stew,Rice and stew,right
 test,beef stew,ng,cofid_19-473,"Stew, beef, homemade",right
 test,beef stew,ng,fdc_fndds-27311410,"Stew, beef",right
 test,beef stew,ng,ciqual_25065,"Beef stew with carrots, prepacked",close
@@ -9030,6 +9075,7 @@ test,beef stew,ng,fdc_fndds-21410000,"Beef, stew meat",wrong
 test,beef stew,ng,fdc_fndds-27116350,"Stewed seasoned ground beef, Mexican style",wrong
 test,beef stew,ng,fdc_fndds-27311430,"Stew, beef, with pasta",wrong
 test,beef stew,ng,fineli_34683,Cabbage stew with beef steak mince and carrot,wrong
+test,beef stew,ng,grit_ng-beef-stew,Nigerian beef stew,right
 test,chicken stew,ng,fdc_fndds-27341520,"Stew, chicken",right
 test,chicken stew,ng,fineli_34706,Chicken stew with tomato,right
 test,chicken stew,ng,fineli_7503,Chicken vegetable stew,close
@@ -9046,12 +9092,14 @@ test,chicken stew,ng,fdc_ndb-5127,"Chicken, stewing, giblets, raw",wrong
 test,chicken stew,ng,fineli_32174,"Chicken stew, vegetables and pineapple",wrong
 test,chicken stew,ng,fineli_34578,"Chicken stew, chicken burgundy",wrong
 test,chicken stew,ng,fineli_7519,"Chicken stew, cooking cream and vegetables",wrong
+test,chicken stew,ng,grit_ng-chicken-stew,Nigerian chicken stew,right
 test,fish stew,ng,fdc_fndds-27151070,"Stew, fish",right
 test,fish stew,ng,fineli_32889,"Fish stew, low-fat milk",close
 test,fish stew,ng,fineli_32890,"Fish stew, fat-free milk",close
 test,fish stew,ng,fineli_8097,Fish and vegetable stew,close
 test,fish stew,ng,fineli_33332,"Fish root vegetable stew, imported white fish",wrong
 test,fish stew,ng,fineli_8039,Fish potato stew,wrong
+test,fish stew,ng,grit_ng-fish-stew,Nigerian fish stew,right
 test,moin moin,ng,grit_ng-moi-moi,Moi moi,right
 test,moin moin,ng,ciqual_12735,"Mimolette cheese, young, from cow's milk (cured less than 6 months)",wrong
 test,moin moin,ng,ciqual_12764,"Tete de Moine cheese (PDO), from cow's milk",wrong
@@ -9089,6 +9137,7 @@ test,buns,ng,fineli_32490,"Bun, cinnamon bun, gifflar cinnamon bun, pågen",wron
 test,buns,ng,fineli_32980,"White bread, hot dog bun, kohberg, lidl",wrong
 test,buns,ng,fineli_33345,"Bun, shrove bun, whipped cream, jam and almond paste",wrong
 test,buns,ng,grit_ng-puff-puff,Puff-puff,wrong
+test,buns,ng,grit_ng-buns,Nigerian buns,right
 test,meat pie,ng,cnf_4075,"Pie, beef, commercial",right
 test,meat pie,ng,cofid_18-506,"Pie, beef, puff or shortcrust pastry, individual, retail",right
 test,meat pie,ng,ciqual_25009,"Shepherd's pie or cottage pie with meat, prepacked",wrong
@@ -9098,6 +9147,7 @@ test,meat pie,ng,cnf_5801,"Game meat, native, beaver, feet, roasted",wrong
 test,meat pie,ng,fdc_fndds-41812400,"Pot pie, no meat",wrong
 test,meat pie,ng,fdc_fndds-77205610,"Ripe plantain meat pie, Puerto Rican style",wrong
 test,meat pie,ng,fdc_ndb-22529,"Beef Pot Pie, frozen entree, prepared",wrong
+test,meat pie,ng,grit_ng-meat-pie,Nigerian meat pie,right
 test,nigerian meat pie,ng,cofid_18-505,"Pie, beef, puff or shortcrust pastry, family size, retail",right
 test,nigerian meat pie,ng,cnf_501592,"Beef pot pie, frozen, prepared",close
 test,nigerian meat pie,ng,fdc_fndds-27317010,"Pot pie, beef",close
@@ -9107,10 +9157,12 @@ test,nigerian meat pie,ng,cnf_5801,"Game meat, native, beaver, feet, roasted",wr
 test,nigerian meat pie,ng,fdc_fndds-41812400,"Pot pie, no meat",wrong
 test,nigerian meat pie,ng,fdc_fndds-77205610,"Ripe plantain meat pie, Puerto Rican style",wrong
 test,nigerian meat pie,ng,grit_ng-fried-rice,Nigerian fried rice,wrong
+test,nigerian meat pie,ng,grit_ng-meat-pie,Nigerian meat pie,right
 test,kilishi,ng,fdc_fndds-21602100,Beef jerky,close
 test,kilishi,ng,fdc_fndds-22002800,Pork jerky,wrong
 test,kilishi,ng,fdc_fndds-23321900,Venison/deer jerky,wrong
 test,kilishi,ng,fdc_ndb-19002,"Snacks, beef jerky, chopped and formed",wrong
+test,kilishi,ng,grit_ng-kilishi,Kilishi,right
 test,beef suya,ng,grit_ng-suya,Suya,right
 test,beef suya,ng,ciqual_6101,"Beef, braised",close
 test,beef suya,ng,fdc_fndds-21000100,"Beef, NFS",close
@@ -9142,6 +9194,7 @@ test,chicken suya,ng,fdc_ndb-4542,"Fat, chicken",wrong
 test,chicken suya,ng,fdc_ndb-5335,"Chicken, feet, boiled",wrong
 test,chicken suya,ng,fdc_ndb-7018,Chicken spread,wrong
 test,chicken suya,ng,fineli_750,Chicken,wrong
+test,chicken suya,ng,grit_ng-chicken-suya,Chicken suya,right
 test,goat meat,ng,cnf_3584,"Game meat, goat, roasted",right
 test,goat meat,ng,fdc_fndds-23150100,Goat,right
 test,goat meat,ng,fdc_ndb-17169,"Game meat, goat, cooked, roasted",right
@@ -9154,6 +9207,7 @@ test,goat meat,ng,fdc_fndds-20000000,"Meat, NFS",wrong
 test,goat meat,ng,fdc_fndds-20000200,"Meat, ground, NFS",wrong
 test,goat meat,ng,fineli_604,"Milk, goat milk",wrong
 test,goat meat,ng,grit_ng-goat-pepper-soup,Goat meat pepper soup,wrong
+test,goat meat,ng,grit_ng-asun,Asun,wrong
 test,ponmo,ng,ciqual_12042,"Pont l'Evêque cheese, from cow's milk",wrong
 test,ponmo,ng,ciqual_26083,"Pond smelt, raw",wrong
 test,ponmo,ng,fdc_fndds-52208010,"Corn pone, baked",wrong
@@ -9252,7 +9306,7 @@ test,fried fish,ng,fineli_32232,"Fish, average, fried in butter",close
 test,fried fish,ng,fdc_fndds-26309140,"Crayfish, fried",wrong
 test,fried fish,ng,fdc_fndds-27451010,"Fried fish with sauce, Puerto Rican style",wrong
 test,fried fish,ng,fineli_32691,"Fish fingers, fried, industrial",wrong
-test,nkwobi,ng,,,
+test,nkwobi,ng,grit_ng-nkwobi,Nkwobi,right
 test,isi ewu,ng,fineli_11507,Rice starch,wrong
 test,isi ewu,ng,fineli_158,"Rice, wholegrain",wrong
 test,isi ewu,ng,fineli_30440,Rice chocolate,wrong
@@ -9266,6 +9320,7 @@ test,okpa,ng,cofid_13-652,"Okra, boiled in unsalted water",wrong
 test,okpa,ng,fdc_fndds-75220020,"Okra, NS as to form, cooked",wrong
 test,okpa,ng,fdc_fndds-75220021,"Okra, fresh, cooked, fat added",wrong
 test,okpa,ng,fineli_3331,"Onion pie, shortcrust pastry",wrong
+test,okpa,ng,grit_ng-okpa,Okpa,right
 test,pap,ng,grit_ng-pap,Pap,right
 test,pap,ng,ciqual_13035,"Papaya, flesh without skin, raw",wrong
 test,pap,ng,ciqual_2045,Papaya nectar,wrong
@@ -9403,6 +9458,7 @@ test,groundnut soup,ng,cofid_17-796,"Soup, goulash, homemade",wrong
 test,groundnut soup,ng,cofid_17-810,"Soup, minestrone, homemade",wrong
 test,groundnut soup,ng,fdc_fndds-58400000,"Soup, NFS",wrong
 test,groundnut soup,ng,fdc_fndds-75604600,"Soup, gazpacho",wrong
+test,groundnut soup,ng,grit_ng-groundnut-soup,Nigerian groundnut soup,right
 test,pawpaw,ng,ciqual_13035,"Papaya, flesh without skin, raw",right
 test,pawpaw,ng,cofid_14-390,"Papaya, flesh only, raw",right
 test,pawpaw,ng,fdc_fndds-63133010,"Papaya, raw",right
@@ -9428,6 +9484,7 @@ test,ugu,ng,fdc_ndb-11959,"Arugula, raw",wrong
 test,ugu,ng,fineli_33690,"Yoghurt, flavoured, 2.6% fat, low-lactose, 30% less sugar",wrong
 test,ugu,ng,fineli_34159,"Rocket, arugula",wrong
 test,ugu,ng,fineli_34261,"Yoghurt, flavoured, 2.7% fat",wrong
+test,ugu,ng,grit_ng-edikang-ikong,Edikang ikong,wrong
 test,kenkey,ng,fdc_fndds-53305800,"Pie, key lime",wrong
 test,kenkey,ng,fdc_ndb-1158,"Yogurt, Greek, 2% fat, key lime blend, CHOBANI",wrong
 test,kenkey,ng,fdc_ndb-16258,SILK Key Lime soy yogurt,wrong
