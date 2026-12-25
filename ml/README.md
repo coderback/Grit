@@ -12,6 +12,7 @@ trained on, and beats simpler methods. Each one's report is in `reports/`.
 | Strength levels | `packages/backend/data/strength-levels.json` (17 KB) | [strength-levels.md](reports/strength-levels.md) |
 | Portion defaults | `packages/food-data/data/portions.json` (350 KB) | [portion-defaults.md](reports/portion-defaults.md) |
 | Name matcher | rules in `packages/backend/src/food/food-match.ts` | [name-matcher.md](reports/name-matcher.md) |
+| Micronutrient estimates | `packages/backend/data/micronutrients.json` (2.2 MB) | [micronutrients.md](reports/micronutrients.md) |
 
 ## Set up
 
@@ -61,6 +62,42 @@ Which food someone means by "steak" or "chips". Rules, not a trained model, so
 there's nothing to train: [the report](reports/name-matcher.md) says how to run
 the test. `samples/food-names.csv` holds the graded phrases, and
 `samples/food-name-readings.json` what the AI read for each.
+
+## Micronutrient estimates
+
+Likely calcium, iron and potassium for a packaged food whose label leaves them
+out, from its ingredients list, name and macros. Always with a range.
+
+```bash
+npm run export-foods -w packages/food-data -- ../../ml/data/foods.csv   # from the repository root
+cd ml && python -m micronutrients.train    # about 15 minutes on 4 cores, plus a 450 MB download
+```
+
+The first command writes the lab-tested foods one baseline uses. The second
+downloads USDA's branded foods to `ml/data/branded/` (not committed), trains,
+tests, and writes the report. Each nutrient passes or fails on its own. **Only
+those that pass** go in the model, with the cases the backend's test compares
+against and the CI sample. Commit them together. USDA has a new release twice a
+year: set `RELEASE` in `data.py`. Once a year is enough.
+
+| File | What it does |
+|---|---|
+| `micronutrients/data.py` | Downloads, cleans, and splits products by brand |
+| `micronutrients/ingredients.py` | Reads an ingredients list into rough shares |
+| `micronutrients/features.py` | Products as numbers: macros, ingredients, name |
+| `micronutrients/model.py` | Fits the trees, and writes and reads the model |
+| `micronutrients/baselines.py` | The two simpler methods to beat |
+| `micronutrients/evaluate.py` | The gate, for each nutrient |
+| `micronutrients/train.py` | Runs it all and writes the report |
+
+The backend reads the model in `packages/backend/src/food/micronutrients.ts`,
+when a product is saved. `ingredients.py` and that file must read a list the same
+way: change both, then train again. Products saved before a new model keep the
+estimates they have.
+
+**Data:** U.S. Department of Agriculture, Agricultural Research Service.
+FoodData Central, <https://fdc.nal.usda.gov>, public domain.
+`samples/micronutrients.csv` holds 1,000 products from held-out brands.
 
 ## Portion defaults
 

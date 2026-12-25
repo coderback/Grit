@@ -786,8 +786,10 @@ A model ships only if it beats every baseline on its test set.
      food and meal from NHANES dietary recalls.
    - **Output:** precomputed into `FoodServing` with `typical = true`.
    - **Gate:** closer to the true grams than the model's own guesses.
-3. **Micronutrient estimator:** fills in what labels leave out, in three
-   layers.
+3. **Micronutrient estimator** (built for calcium, iron and potassium; see
+   `ml/reports/micronutrients.md`. One model does the three layers' work, with
+   shares from the list order; the other nutrients failed or can't be tested):
+   fills in what labels leave out, in three layers.
    1. **Fortification detector:** finds added nutrients in the ingredient
       list ("ferrous fumarate", "cholecalciferol"). Typical levels by
       category are learned from products that declare them.

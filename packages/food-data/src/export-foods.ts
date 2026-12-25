@@ -13,7 +13,8 @@ import {
 import type { Job } from './run';
 
 /**
- * The generic foods as a CSV for training models (`ml/portions`), read from
+ * The generic foods as a CSV for training models (`ml/portions`, and a
+ * baseline for `ml/micronutrients`), read from
  * the same files the importers use, with each source's own default serving.
  * No database needed:
  *
@@ -25,6 +26,11 @@ const NUTRIENTS = [
   'carbs_g',
   'fat_g',
   'alcohol_g',
+  'calcium_mg',
+  'iron_mg',
+  'potassium_mg',
+  'vit_c_mg',
+  'vit_d_ug',
 ] as const;
 
 const cell = (v: string | number | null | undefined) => {

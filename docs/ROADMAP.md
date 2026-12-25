@@ -362,9 +362,8 @@ by hand since production had no search data yet.
   - 75 Nigerian dishes as GRIT's own recipes: rice dishes, stews and
     soups (egusi, efo riro, ewedu, okra, pepper soup), swallows (eba,
     amala, pounded yam, fufu, semo, tuwo), beans (moi moi, akara, beans
-    porridge), yam and plantain, suya and snacks, pap and drinks. The
-    last 45 (banga, afang, ogbono, okpa, nkwobi, kilishi, ayamase and
-    others) go live when the `recipes` import is next run;
+    porridge), yam and plantain, suya and snacks, pap and drinks. All
+    75 are live;
   - each is worked out from measured foods already in the database
     (USDA, CoFID, CNF), like a national table's recipes: ingredients as
     they go into the pot, divided by the cooked weight. Cooked dishes leave
@@ -456,12 +455,30 @@ are retried nightly. The app needs a new build for the "Add it" flow.
   - A third of the Nigerian test phrases had no right food in the database.
     The 45 newer dishes cover 14 of those 22.
 
+- **Micronutrient estimates** (built; needs a new app build to be seen):
+  labels leave most vitamins and minerals out, so GRIT works out likely
+  **calcium, iron and potassium** from the ingredients list and macros.
+  - Shown as "≈" with a likely range on the Nutrients screen. A label's or a
+    lab's value always wins, and an estimate alone never marks anything low.
+    It says nothing when it's unsure or can't read the list.
+  - **Gate passed** for those three, on 73,506 US products from brands it had
+    never seen: half of its estimates are within 18 to 19% of the label, and
+    it calls "good source" right for 94 to 99%. The two simpler methods miss
+    by 37 to 76%. See
+    [`ml/reports/micronutrients.md`](../ml/reports/micronutrients.md).
+  - Vitamins C and D failed, so they stay hidden. The rest can't be tested: at
+    most 7% of labels give them.
+  - It's weak on foods that aren't known for the nutrient, such as iron in
+    cheese and dips. Only US labels were tested, and it reads English lists.
+  - Worked out when a product is scanned or added, so there's no migration or
+    import. Products saved earlier don't get estimates.
+
 Still planned (see [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped
 by the research in
 [`reports/GRIT health fitness nutrition moat.md`](../reports/GRIT%20health%20fitness%20nutrition%20moat.md)):
 
 - **Phase 9 — ML and research (about 5 weeks):**
-  - nutrition: the micronutrient estimator and a public accuracy page;
+  - nutrition: a public accuracy page;
   - fitness: personal burn calibration and a cycle-aware weight trend.
 
 ## Later

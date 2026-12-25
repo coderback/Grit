@@ -238,7 +238,8 @@ describe('Nutrients (database)', () => {
       // Only the cheese has calcium data: too little to judge
       expect(by.calcium_mg).toMatchObject({ coverage: 0.25, status: null });
 
-      // A manual entry without data, an estimate and junk all read as no data
+      // A manual entry without data, an estimate without its range and junk
+      // all read as no data
       const v = await woman();
       await logDay(v.id, '2026-10-12', [
         ['White toast', 300, { kcal: 300, iron_mg: 1.0 }],
@@ -271,6 +272,49 @@ describe('Nutrients (database)', () => {
         coverage: 0.17,
         status: null,
       });
+    });
+
+    it('gives estimates and their range only to apps that ask for them', async () => {
+      const u = await woman();
+      await logDay(u.id, '2026-10-14', [
+        ['Lentil soup', 600, { kcal: 600, iron_mg: 5 }],
+      ]);
+      await db.prisma.foodLog.create({
+        data: {
+          userId: u.id,
+          name: 'Oat bar',
+          mealType: 'snack',
+          calories: 400,
+          loggedAt: new Date('2026-10-14T16:00:00Z'),
+          nutrients: {
+            iron_mg: { amount: 2, basis: 'estimated', low: 1.4, high: 3.1 },
+          },
+        },
+      });
+      const iron = async (estimates?: boolean) => {
+        const day = await nutrients.day(
+          u.supabaseId,
+          '2026-10-14',
+          0,
+          estimates,
+        );
+        return {
+          share: day.coverage,
+          ...day.nutrients.find((n) => n.code === 'iron_mg')!,
+        };
+      };
+      expect(await iron(true)).toMatchObject({
+        share: 1,
+        amount: 7,
+        low: 6.4,
+        high: 8.1,
+        percent: 39,
+        coverage: 1,
+        status: 'low',
+      });
+      const plain = await iron();
+      expect(plain).toMatchObject({ share: 0.6, amount: 5, coverage: 0.6 });
+      expect(plain).not.toHaveProperty('low');
     });
 
     it("doesn't judge a day that isn't logged fully enough", async () => {

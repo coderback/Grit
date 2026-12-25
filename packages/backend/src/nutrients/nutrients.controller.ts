@@ -2,8 +2,9 @@ import { Controller, Get, Query, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../auth/auth.guard';
 import { CurrentUser } from '../common/current-user.decorator';
 import { UtcOffset } from '../common/utc-offset.decorator';
-import { DateQueryDto } from '../common/dto';
 import { localToday } from '../common/day';
+import { DateQueryDto } from '../common/dto';
+import { NutrientsDayDto } from './nutrients.dto';
 import { NutrientsService } from './nutrients.service';
 
 type Me = { supabaseId: string };
@@ -17,13 +18,14 @@ export class NutrientsController {
   @Get('nutrients/day')
   day(
     @CurrentUser() user: Me,
-    @Query() query: DateQueryDto,
+    @Query() query: NutrientsDayDto,
     @UtcOffset() offset: number,
   ) {
     return this.nutrients.day(
       user.supabaseId,
       query.date ?? localToday(offset),
       offset,
+      query.estimates === '1',
     );
   }
 

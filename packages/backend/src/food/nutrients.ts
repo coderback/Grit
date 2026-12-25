@@ -234,7 +234,10 @@ export const MICRONUTRIENTS: readonly NutrientCode[] = NUTRIENTS.filter(
   (n) => n.group === 'vitamin' || n.group === 'mineral',
 ).map((n) => n.code);
 
-/** Where a value comes from. Only measured and label values are shown in Phase 7. */
+/**
+ * Where a value comes from. Estimates (micronutrients.ts) only fill in what a
+ * label leaves out, and are always shown as "≈".
+ */
 export type NutrientBasis = 'measured' | 'label' | 'estimated';
 
 /** Per 100 g, by code. */
@@ -242,7 +245,16 @@ export type NutrientValues = Partial<Record<NutrientCode, number>>;
 
 /** A logged amount's nutrients, as stored in `FoodLog.nutrients`. */
 export type NutrientSnapshot = Partial<
-  Record<NutrientCode, { amount: number; basis: NutrientBasis }>
+  Record<
+    NutrientCode,
+    {
+      amount: number;
+      basis: NutrientBasis;
+      /** The likely range, for estimates */
+      low?: number;
+      high?: number;
+    }
+  >
 >;
 
 /**

@@ -418,6 +418,99 @@ describe('barcodes and single foods', () => {
   });
 });
 
+describe('what a label leaves out', () => {
+  const cheddar: FoodRecord = {
+    source: 'off',
+    externalId: '9999000000024',
+    fetchedAt: new Date('2026-02-01'),
+    name: 'Blorvak whole milk cheddar cheese',
+    brand: 'Testbar',
+    kind: 'branded',
+    ingredients: 'Pasteurized milk, cheese cultures, salt, enzymes',
+    countries: ['gb'],
+    barcodes: ['9999000000024'],
+    servings: [],
+    nutrients: {
+      kcal: 400,
+      protein_g: 25,
+      carbs_g: 1.5,
+      sugars_g: 0.5,
+      fat_g: 33,
+      sat_fat_g: 20,
+      fibre_g: 0,
+      sodium_mg: 640,
+    },
+    basis: 'label',
+    quality: 0.6,
+    verified: false,
+  };
+  const calcium = (foodId: string) =>
+    db.prisma.foodNutrient.findUnique({
+      where: { foodId_nutrient: { foodId, nutrient: 'calcium_mg' } },
+    });
+
+  it('is estimated from the ingredients, with a range, and logged as an estimate', async () => {
+    const saved = await foodDb.saveRecord(cheddar);
+    const row = await calcium('off_9999000000024');
+    expect(row?.basis).toBe('estimated');
+    // Cheddar has about 700 mg
+    expect(row!.amount).toBeGreaterThan(500);
+    expect(row!.amount).toBeLessThan(900);
+    expect(row!.low!).toBeLessThanOrEqual(row!.amount);
+    expect(row!.high!).toBeGreaterThanOrEqual(row!.amount);
+    // Never among the label's own values
+    expect(saved!.nutrients).not.toHaveProperty('calcium_mg');
+
+    const user = await db.user();
+    const log = await food.logFood(user.supabaseId, {
+      name: cheddar.name,
+      mealType: 'snack',
+      calories: 200,
+      foodId: 'off_9999000000024',
+      grams: 50,
+    });
+    type Guess = { amount: number; low: number; high: number; basis: string };
+    const logged = (log.nutrients as Record<string, Guess>).calcium_mg;
+    expect(logged.basis).toBe('estimated');
+    expect(logged.amount).toBeCloseTo(row!.amount / 2, 0);
+    expect(logged.low).toBeCloseTo(row!.low! / 2, 0);
+
+    // Half the portion after all: the range shrinks with the amount
+    const edited = await food.updateFoodLog(user.supabaseId, log.id, {
+      calories: 100,
+    });
+    const half = (edited.nutrients as Record<string, Guess>).calcium_mg;
+    expect(half.basis).toBe('estimated');
+    expect(half.amount).toBeCloseTo(logged.amount / 2, 0);
+    expect(half.high).toBeCloseTo(logged.high / 2, 0);
+  });
+
+  it("isn't estimated when the label gives it", async () => {
+    await foodDb.saveRecord({
+      ...cheddar,
+      externalId: '9999000000031',
+      barcodes: ['9999000000031'],
+      nutrients: { ...cheddar.nutrients, calcium_mg: 120 },
+    });
+    expect(await calcium('off_9999000000031')).toMatchObject({
+      amount: 120,
+      basis: 'label',
+      low: null,
+      high: null,
+    });
+  });
+
+  it("isn't estimated without an ingredients list", async () => {
+    await foodDb.saveRecord({
+      ...cheddar,
+      externalId: '9999000000048',
+      barcodes: ['9999000000048'],
+      ingredients: null,
+    });
+    expect(await calcium('off_9999000000048')).toBeNull();
+  });
+});
+
 describe('logging a database food', () => {
   it("keeps a snapshot of the eaten amount's nutrients and counts the food's popularity", async () => {
     const user = await db.user();

@@ -16,7 +16,7 @@ import { assertAiConsent } from '../common/ai-consent';
 import { giveBackParse, takeParse } from '../common/parse-quota';
 import { localToday } from '../common/day';
 import { hasProEdTerm } from '../common/safety';
-import { FoodDbService } from '../food/food-db.service';
+import { FoodDbService, nutrientRows } from '../food/food-db.service';
 import { FoodDuplicatesService } from '../food/food-duplicates.service';
 import {
   FoodQualityService,
@@ -377,12 +377,7 @@ export class ContributionsService {
       }),
       this.prisma.foodNutrient.deleteMany({ where: { foodId } }),
       this.prisma.foodNutrient.createMany({
-        data: Object.entries(clean.nutrients).map(([nutrient, amount]) => ({
-          foodId,
-          nutrient,
-          amount,
-          basis: 'label',
-        })),
+        data: nutrientRows(clean).map((row) => ({ foodId, ...row })),
       }),
       this.prisma.foodServing.deleteMany({ where: { foodId } }),
       this.prisma.foodServing.createMany({

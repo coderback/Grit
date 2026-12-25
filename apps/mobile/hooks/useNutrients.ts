@@ -8,7 +8,7 @@ export type { DayNutrient, NutrientDay, NutrientWeek, OftenLowNutrient } from '@
 export function useNutrientsDay(date: string) {
   return useQuery<NutrientDay>({
     queryKey: ['nutrients-day', date],
-    queryFn: () => api.get('/nutrients/day', { params: { date } }).then((r) => r.data),
+    queryFn: () => api.get('/nutrients/day', { params: { date, estimates: '1' } }).then((r) => r.data),
   });
 }
 

@@ -11,6 +11,7 @@ import {
   nutrientStatus,
   nutrientTargets,
   oftenLow,
+  parseEstimates,
   parseNutrients,
   percentOfTarget,
   roundShare,
@@ -134,6 +135,75 @@ describe('parseNutrients', () => {
     for (const bad of [null, undefined, 'iron', 3, [], true]) {
       expect(parseNutrients(bad)).toEqual({});
     }
+  });
+});
+
+describe('estimates', () => {
+  const guessed = (
+    kcal: number,
+    amount: number,
+    low: number,
+    high: number,
+  ): NutrientLog => ({
+    name: 'Cereal bar',
+    calories: kcal,
+    loggedAt: at('2026-10-14T12:00:00Z'),
+    nutrients: { iron_mg: { amount, basis: 'estimated', low, high } },
+  });
+
+  it('are read apart from known amounts, and only with their range', () => {
+    const snapshot = {
+      iron_mg: { amount: 3, basis: 'estimated', low: 2, high: 5 },
+      zinc_mg: { amount: 3, basis: 'estimated' },
+      calcium_mg: { amount: 100, basis: 'label' },
+    };
+    expect(parseNutrients(snapshot)).toEqual({ calcium_mg: 100 });
+    expect(parseEstimates(snapshot)).toEqual({
+      iron_mg: { amount: 3, low: 2, high: 5 },
+    });
+    expect(parseEstimates(null)).toEqual({});
+  });
+
+  it('are summed apart, with their share of the day', () => {
+    const day = nutrientDay('2026-10-14', [
+      log('Soup', 600, { iron_mg: 4 }),
+      guessed(200, 3, 2, 5),
+      guessed(200, 1, 0.5, 2),
+    ]);
+    expect(day.totals.iron_mg).toBe(4);
+    expect(day.coverage.iron_mg).toBeCloseTo(0.6);
+    expect(day.estimated.iron_mg).toEqual({
+      amount: 4,
+      low: 2.5,
+      high: 7,
+      coverage: 0.4,
+    });
+    expect(day.dataCoverage).toBeCloseTo(0.6);
+    expect(day.dataCoverageWithEstimates).toBe(1);
+    expect(day.sources.iron_mg).toEqual([{ name: 'Soup', amount: 4 }]);
+    // 8 of 18 mg
+    expect(percentOfTarget(day, 'iron_mg', 18)).toBe(44);
+  });
+
+  it('never make a nutrient low by themselves', () => {
+    const status = (...logs: NutrientLog[]) =>
+      nutrientStatus('iron_mg', nutrientDay('d', logs), 18, true);
+    // Only estimates, all of them tiny
+    expect(status(guessed(1000, 1, 0.5, 2))).toBeNull();
+    // Known data says low, and the top of the estimate doesn't change that
+    expect(
+      status(log('Rice', 700, { iron_mg: 2 }), guessed(300, 1, 0.5, 2)),
+    ).toBe('low');
+    // ...but here it might
+    expect(
+      status(log('Rice', 700, { iron_mg: 2 }), guessed(300, 8, 4, 14)),
+    ).toBeNull();
+    // The bottom of the range is enough
+    expect(
+      status(log('Rice', 700, { iron_mg: 2 }), guessed(300, 14, 11, 18)),
+    ).toBe('ok');
+    // Too little of the day either way
+    expect(status(log('Rice', 700, null), guessed(300, 14, 11, 18))).toBeNull();
   });
 });
 
