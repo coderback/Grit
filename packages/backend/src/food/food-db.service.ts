@@ -6,11 +6,13 @@ import { barcodeCandidates, searchKey } from './food-text';
 import { foodFit, foodQuery, type Fit, type Reading } from './food-match';
 import { otherNamesOf, synonymsOf } from './synonyms';
 import type { NormalizedFood } from './food.types';
+import { estimateMicronutrients } from './micronutrients';
 import {
   isNutrientCode,
   type NutrientBasis,
   type NutrientCode,
   type NutrientSnapshot,
+  type NutrientValues,
 } from './nutrients';
 
 /**
@@ -488,13 +490,7 @@ export class FoodDbService {
           barcodes: { create: clean.barcodes.map((code) => ({ code })) },
           servings: { create: clean.servings },
           nutrients: {
-            create: Object.entries(clean.nutrients).map(
-              ([nutrient, amount]) => ({
-                nutrient,
-                amount,
-                basis: clean.basis,
-              }),
-            ),
+            create: nutrientRows(clean),
           },
           names: { create: clean.names },
           sources: {
@@ -529,8 +525,8 @@ export class FoodDbService {
   // ── Nutrients of an eaten amount ──────────────────────────────────────────
 
   /**
-   * A logged amount's nutrients, from measured and label values only. Null
-   * when the food has none.
+   * A logged amount's nutrients: measured and label values, and estimates
+   * with their range for what a label leaves out. Null when it has none.
    */
   async snapshot(
     foodId: string,
@@ -538,15 +534,25 @@ export class FoodDbService {
   ): Promise<NutrientSnapshot | null> {
     if (!(grams > 0)) return null;
     const rows = await this.prisma.foodNutrient.findMany({
-      where: { foodId, basis: { in: ['measured', 'label'] } },
-      select: { nutrient: true, amount: true, basis: true },
+      where: { foodId },
+      select: {
+        nutrient: true,
+        amount: true,
+        basis: true,
+        low: true,
+        high: true,
+      },
     });
+    const eaten = (per100: number) => round4((per100 * grams) / 100);
     const out: NutrientSnapshot = {};
     for (const r of rows) {
       if (!isNutrientCode(r.nutrient)) continue;
       out[r.nutrient] = {
-        amount: round4((r.amount * grams) / 100),
+        amount: eaten(r.amount),
         basis: r.basis as NutrientBasis,
+        ...(r.basis === 'estimated'
+          ? { low: eaten(r.low ?? r.amount), high: eaten(r.high ?? r.amount) }
+          : {}),
       };
     }
     return Object.keys(out).length ? out : null;
@@ -561,6 +567,33 @@ export class FoodDbService {
         this.logger.warn(`Couldn't count a log for ${foodId}: ${String(err)}`),
     );
   }
+}
+
+/**
+ * What a product's nutrient rows hold: its own values, and estimates for the
+ * vitamins and minerals its label leaves out.
+ */
+export function nutrientRows(food: {
+  name: string;
+  kind: string;
+  ingredients: string | null;
+  nutrients: NutrientValues;
+  basis: NutrientBasis;
+}) {
+  const known = Object.entries(food.nutrients).map(([nutrient, amount]) => ({
+    nutrient,
+    amount,
+    basis: food.basis,
+  }));
+  if (food.kind !== 'branded') return known;
+  const estimates = Object.entries(estimateMicronutrients(food)).map(
+    ([nutrient, range]) => ({
+      nutrient,
+      ...range,
+      basis: 'estimated' as const,
+    }),
+  );
+  return [...known, ...estimates];
 }
 
 /**

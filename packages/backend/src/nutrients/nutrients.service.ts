@@ -21,7 +21,8 @@ import {
 
 /**
  * A day's vitamins and minerals against the user's targets, and the ones
- * that were often low in a week. Only measured and label values count.
+ * that were often low in a week. Estimates are given apart from measured and
+ * label values, and never make anything low.
  */
 @Injectable()
 export class NutrientsService {
@@ -36,8 +37,16 @@ export class NutrientsService {
     return user;
   }
 
-  /** Totals against targets for one local day, with how much of it has data. */
-  async day(supabaseId: string, date: string, offset: number) {
+  /**
+   * Totals against targets for one local day, with how much of it has data.
+   * Apps that can show "≈" ask for estimates; for others they're left out.
+   */
+  async day(
+    supabaseId: string,
+    date: string,
+    offset: number,
+    withEstimates = false,
+  ) {
     const user = await this.resolveUser(supabaseId);
     const { start, end } = dayRange(date, offset);
     const logs = await this.prisma.foodLog.findMany({
@@ -57,11 +66,15 @@ export class NutrientsService {
       date,
       calories: Math.round(day.calories),
       entries: day.entries,
-      coverage: roundShare(day.dataCoverage),
+      coverage: roundShare(
+        withEstimates ? day.dataCoverageWithEstimates : day.dataCoverage,
+      ),
       judged,
       inProgress,
       nutrients: NUTRIENTS.map((n) => {
-        const amount = day.totals[n.code] ?? 0;
+        const known = day.totals[n.code] ?? 0;
+        const guess = withEstimates ? day.estimated[n.code] : undefined;
+        const amount = known + (guess?.amount ?? 0);
         const target = n.kind === 'none' ? null : (targets[n.code] ?? null);
         return {
           code: n.code,
@@ -72,7 +85,16 @@ export class NutrientsService {
           amount: displayAmount(amount),
           target,
           percent: target ? Math.round((amount / target) * 100) : null,
-          coverage: roundShare(day.coverage[n.code] ?? 0),
+          coverage: roundShare(
+            Math.min(1, (day.coverage[n.code] ?? 0) + (guess?.coverage ?? 0)),
+          ),
+          // Part of the amount is estimated: the likely range of the whole
+          ...(guess
+            ? {
+                low: displayAmount(known + guess.low),
+                high: displayAmount(known + guess.high),
+              }
+            : {}),
           status:
             n.kind === 'limit' && target && amount > target
               ? ('over' as const)

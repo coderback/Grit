@@ -43,9 +43,6 @@ export const OFTEN_LOW_MIN_DAYS = 3;
 /** ...and low on more than this share of them. */
 export const OFTEN_LOW_SHARE = 0.5;
 
-/** Bases shown in Phase 7; estimates arrive in Phase 9. */
-const SHOWN_BASES: readonly unknown[] = ['measured', 'label'];
-
 export type NutrientAmounts = Partial<Record<NutrientCode, number>>;
 export type NutrientStatus = 'low' | 'ok' | 'over';
 
@@ -63,6 +60,14 @@ export interface NutrientSource {
   amount: number;
 }
 
+/** What was estimated: the amount, its likely range, and its share of the day's calories. */
+export type NutrientEstimates = Partial<
+  Record<
+    NutrientCode,
+    { amount: number; low: number; high: number; coverage: number }
+  >
+>;
+
 export interface NutrientDay {
   /** Local date, YYYY-MM-DD */
   date: string;
@@ -71,10 +76,14 @@ export interface NutrientDay {
   entries: number;
   /** Sums of the measured and label values */
   totals: NutrientAmounts;
+  /** Sums of what was estimated, kept apart so it's always shown as "≈" */
+  estimated: NutrientEstimates;
   /** 0–1 by code: share of the day's calories from logs carrying it */
   coverage: NutrientAmounts;
   /** 0–1: share of the day's calories from logs with vitamin or mineral data */
   dataCoverage: number;
+  /** The same, counting logs with only estimates too */
+  dataCoverageWithEstimates: number;
   /** The logged foods giving the most of each nutrient, most first */
   sources: Partial<Record<NutrientCode, NutrientSource[]>>;
 }
@@ -82,9 +91,12 @@ export interface NutrientDay {
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
+const isAmount = (v: unknown): v is number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0;
+
 /**
- * The amounts in a stored snapshot. Anything unexpected (unknown codes,
- * non-numbers, negative amounts, estimated values, a malformed blob) is
+ * The measured and label amounts in a stored snapshot. Anything unexpected
+ * (unknown codes, non-numbers, negative amounts, a malformed blob) is
  * dropped, so it reads as "no data" rather than as a number.
  */
 export function parseNutrients(value: unknown): NutrientAmounts {
@@ -93,10 +105,25 @@ export function parseNutrients(value: unknown): NutrientAmounts {
   for (const [code, entry] of Object.entries(value)) {
     if (!isNutrientCode(code) || !isObject(entry)) continue;
     const { amount, basis } = entry;
-    if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0)
+    if (!isAmount(amount) || (basis !== 'measured' && basis !== 'label'))
       continue;
-    if (!SHOWN_BASES.includes(basis)) continue;
     out[code] = amount;
+  }
+  return out;
+}
+
+/** The estimates in a stored snapshot; one without its range is dropped. */
+export function parseEstimates(value: unknown) {
+  const out: Partial<
+    Record<NutrientCode, { amount: number; low: number; high: number }>
+  > = {};
+  if (!isObject(value)) return out;
+  for (const [code, entry] of Object.entries(value)) {
+    if (!isNutrientCode(code) || !isObject(entry)) continue;
+    const { amount, basis, low, high } = entry;
+    if (basis !== 'estimated') continue;
+    if (!isAmount(amount) || !isAmount(low) || !isAmount(high)) continue;
+    out[code] = { amount, low, high };
   }
   return out;
 }
@@ -108,8 +135,10 @@ export function nutrientDay(
 ): NutrientDay {
   let calories = 0;
   let dataKcal = 0;
+  let dataOrEstimateKcal = 0;
   const totals: NutrientAmounts = {};
   const coveredKcal: NutrientAmounts = {};
+  const estimated: NutrientEstimates = {};
   const byFood = new Map<NutrientCode, Map<string, number>>();
 
   for (const log of logs) {
@@ -118,6 +147,28 @@ export function nutrientDay(
     const amounts = parseNutrients(log.nutrients);
     if (MICRONUTRIENTS.some((code) => amounts[code] !== undefined)) {
       dataKcal += kcal;
+    }
+    const estimates = parseEstimates(log.nutrients);
+    if (
+      MICRONUTRIENTS.some(
+        (code) => amounts[code] !== undefined || estimates[code] !== undefined,
+      )
+    ) {
+      dataOrEstimateKcal += kcal;
+    }
+    for (const [key, e] of Object.entries(estimates)) {
+      const code = key as NutrientCode;
+      const sum = (estimated[code] ??= {
+        amount: 0,
+        low: 0,
+        high: 0,
+        coverage: 0,
+      });
+      sum.amount += e.amount;
+      sum.low += e.low;
+      sum.high += e.high;
+      // Calories here, a share below
+      sum.coverage += kcal;
     }
     const name = log.name?.trim();
     for (const [code, amount] of Object.entries(amounts) as [
@@ -143,6 +194,7 @@ export function nutrientDay(
   ][]) {
     coverage[code] = share(kcal);
   }
+  for (const e of Object.values(estimated)) e.coverage = share(e.coverage);
   const sources: NutrientDay['sources'] = {};
   for (const [code, foods] of byFood) {
     sources[code] = [...foods]
@@ -156,8 +208,10 @@ export function nutrientDay(
     calories,
     entries: logs.length,
     totals,
+    estimated,
     coverage,
     dataCoverage: share(dataKcal),
+    dataCoverageWithEstimates: share(dataOrEstimateKcal),
     sources,
   };
 }
@@ -209,9 +263,16 @@ export function nutrientTargets(
   };
 }
 
+/** A day's best guess at an amount: what's known plus what's estimated. */
+export function amountWithEstimates(day: NutrientDay, code: NutrientCode) {
+  return (day.totals[code] ?? 0) + (day.estimated[code]?.amount ?? 0);
+}
+
 /**
  * Low, ok or over (limits only) for one nutrient on one day; null when
- * there's no target or not enough data to say.
+ * there's no target or not enough data to say. Estimates never make anything
+ * low: that takes enough known data, and the top of their range not lifting
+ * it. They can make it ok, if the bottom of their range is enough.
  */
 export function nutrientStatus(
   code: NutrientCode,
@@ -221,11 +282,25 @@ export function nutrientStatus(
 ): NutrientStatus | null {
   const kind = nutrientInfo(code)?.kind ?? 'none';
   if (kind === 'none' || !target || target <= 0) return null;
+  if (!judged) return null;
   const coverage = day.coverage[code] ?? 0;
-  if (!judged || coverage < MIN_NUTRIENT_COVERAGE) return null;
+  const enough = coverage >= MIN_NUTRIENT_COVERAGE;
   const amount = day.totals[code] ?? 0;
-  if (kind === 'limit') return amount > target ? 'over' : 'ok';
-  return amount < LOW_FRACTION * target * coverage ? 'low' : 'ok';
+  if (kind === 'limit')
+    return enough ? (amount > target ? 'over' : 'ok') : null;
+
+  const guess = day.estimated[code];
+  const needed = LOW_FRACTION * target;
+  if (!guess) {
+    if (!enough) return null;
+    return amount < needed * coverage ? 'low' : 'ok';
+  }
+  const all = Math.min(1, coverage + guess.coverage);
+  if (all < MIN_NUTRIENT_COVERAGE) return null;
+  if (amount + guess.low >= needed * all) return 'ok';
+  const low =
+    enough && amount < needed * coverage && amount + guess.high < needed * all;
+  return low ? 'low' : null;
 }
 
 /** Target nutrients low on a day that is judged (see isJudgedDay). */
@@ -240,13 +315,13 @@ export function lowOnDay(
   ).map((n) => n.code);
 }
 
-/** A day's amount as a whole-number percent of the target. */
+/** A day's amount, estimates included, as a whole-number percent of the target. */
 export function percentOfTarget(
   day: NutrientDay,
   code: NutrientCode,
   target: number,
 ) {
-  return Math.round(((day.totals[code] ?? 0) / target) * 100);
+  return Math.round((amountWithEstimates(day, code) / target) * 100);
 }
 
 export interface OftenLow {
@@ -282,7 +357,7 @@ export function oftenLow(
     if (lowDays <= judgedOn.length * OFTEN_LOW_SHARE) continue;
     const avgPercent = Math.round(
       judgedOn.reduce(
-        (s, d) => s + ((d.totals[n.code] ?? 0) / target) * 100,
+        (s, d) => s + (amountWithEstimates(d, n.code) / target) * 100,
         0,
       ) / judgedOn.length,
     );

@@ -23,6 +23,7 @@ import type {
 } from './food.dto';
 import type { NormalizedFood, OFFProduct, SearchHit } from './food.types';
 import { FoodDbService, MIN_QUERY_LENGTH } from './food-db.service';
+import { round4 } from './food-record';
 import { normaliseBarcode } from './food-text';
 import { isNutrientCode, type NutrientSnapshot } from './nutrients';
 import { offRecord } from './off-product';
@@ -145,14 +146,23 @@ export function scaledSnapshot(
   const out: NutrientSnapshot = {};
   for (const [code, v] of Object.entries(snapshot)) {
     if (!isNutrientCode(code) || !v || typeof v !== 'object') continue;
-    const { amount, basis } = v as { amount?: unknown; basis?: unknown };
-    if (
-      typeof amount !== 'number' ||
-      (basis !== 'measured' && basis !== 'label')
+    const { amount, basis, low, high } = v as Record<string, unknown>;
+    if (typeof amount !== 'number') continue;
+    const scaled = (n: number) => round4(n * ratio);
+    if (basis === 'measured' || basis === 'label') {
+      out[code] = { amount: scaled(amount), basis };
+    } else if (
+      basis === 'estimated' &&
+      typeof low === 'number' &&
+      typeof high === 'number'
     ) {
-      continue;
+      out[code] = {
+        amount: scaled(amount),
+        basis,
+        low: scaled(low),
+        high: scaled(high),
+      };
     }
-    out[code] = { amount: Number((amount * ratio).toPrecision(4)), basis };
   }
   return out;
 }
