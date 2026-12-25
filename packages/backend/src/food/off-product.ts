@@ -352,6 +352,20 @@ function nameOf(doc: OffProductDoc): string {
 }
 
 /**
+ * A brand as people write it. The search service gives brands as tags
+ * ("xx:prep-kitchen"); anything else is kept as it is.
+ */
+export function brandName(brand: string | undefined): string | undefined {
+  const tag = /^[a-z]{2}:(.+)$/.exec(brand?.trim() ?? '')?.[1];
+  if (!tag) return brand;
+  return tag
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+/**
  * The front image at 200 px. Older documents carry the URL; schema 1004
  * documents only the image's revision, from which OFF builds the path
  * (the code padded to 13 digits, split 3/3/3/rest).
@@ -405,7 +419,7 @@ export function offRecord(
   const brands = Array.isArray(doc.brands)
     ? doc.brands
     : (doc.brands ?? '').split(',');
-  const brand = brands.map((b) => b.trim()).find(Boolean) ?? null;
+  const brand = brandName(brands.map((b) => b.trim()).find(Boolean)) ?? null;
 
   const servingGrams = num(doc.serving_quantity);
   const unit = (doc.serving_quantity_unit ?? 'g').toLowerCase();

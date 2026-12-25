@@ -203,6 +203,7 @@ describe('FoodService', () => {
             { ...nutella, brands: 'Ferrero' },
             { ...nutella, code: '2', brands: ["Ben & Jerry's", 'Unilever'] },
             { ...nutella, code: '3', brands: [] },
+            { ...nutella, code: '4', brands: ['xx:prep-kitchen'] },
           ],
         },
       });
@@ -213,6 +214,8 @@ describe('FoodService', () => {
         'Ferrero',
         "Ben & Jerry's",
         null,
+        // The search service's tags read as names
+        'Prep Kitchen',
       ]);
     });
 
