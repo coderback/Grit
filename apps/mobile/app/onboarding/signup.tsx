@@ -6,6 +6,7 @@ import { Colors } from '../../constants/colors';
 import { useAuthStore } from '../../stores/authStore';
 import { supabase } from '../../lib/supabase';
 import { syncOnboardingProfile } from '../../lib/onboardingProfile';
+import { createAccount, refreshMe } from '../../lib/postSignIn';
 import { SocialSignIn } from '../../components/auth/SocialSignIn';
 
 export default function SignupScreen() {
@@ -43,6 +44,7 @@ export default function SignupScreen() {
       }
 
       try {
+        await createAccount(data.session);
         await syncOnboardingProfile();
       } catch {
         Alert.alert(
@@ -50,6 +52,7 @@ export default function SignupScreen() {
           "Your account is ready, but your plan didn't save. We'll retry next time you log in.",
         );
       }
+      await refreshMe();
       router.replace('/(tabs)/');
     } catch (err: any) {
       Alert.alert('Sign up failed', err?.message ?? 'Something went wrong. Please try again.');

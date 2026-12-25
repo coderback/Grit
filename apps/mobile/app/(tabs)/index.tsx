@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import {
-  View, Text, ScrollView, Pressable, RefreshControl,
+  View, Text, ScrollView, Pressable, RefreshControl, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -45,6 +45,10 @@ function CalorieRing({ eaten, goal, burned = 0 }: { eaten: number; goal: number;
   const pct = Math.min(1, net / Math.max(goal, 1));
   const isOver = net > goal;
 
+  // Smaller on narrow phones, so the numbers beside it stay in the card
+  const { width } = useWindowDimensions();
+  const size = Math.min(220, width - 188);
+
   const R = 88, CX = 110, CY = 110;
   const CIRC = 2 * Math.PI * R;
   const filled = pct * CIRC;
@@ -56,8 +60,8 @@ function CalorieRing({ eaten, goal, burned = 0 }: { eaten: number; goal: number;
   const tickAngles = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
 
   return (
-    <View style={{ width: 220, height: 220, flexShrink: 0, position: 'relative' }}>
-      <Svg width={220} height={220} viewBox="0 0 220 220" style={{ position: 'absolute' }}>
+    <View style={{ width: size, height: size, flexShrink: 0, position: 'relative' }}>
+      <Svg width={size} height={size} viewBox="0 0 220 220" style={{ position: 'absolute' }}>
         <Defs>
           <LinearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <Stop offset="0%" stopColor={isOver ? Colors.error : Colors.orange} />
@@ -277,12 +281,12 @@ export default function HomeScreen() {
         }
       >
         {/* Greeting */}
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 6 }}>
-          <View>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingTop: 6 }}>
+          <View style={{ flex: 1 }}>
             <Text style={{ fontSize: 14, color: Colors.muted, fontFamily: 'DMSans-Regular' }}>
               {greeting()},
             </Text>
-            <Text style={{ fontSize: 28, fontFamily: 'DMSans-Bold', color: Colors.text, letterSpacing: -0.5, lineHeight: 34 }}>
+            <Text numberOfLines={1} style={{ fontSize: 28, fontFamily: 'DMSans-Bold', color: Colors.text, letterSpacing: -0.5, lineHeight: 34 }}>
               {me?.displayName ?? '…'} 👊
             </Text>
           </View>

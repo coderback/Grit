@@ -67,7 +67,7 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: (habit: Habit) => 
       />
 
       {!expanded && grid.length > 0 && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 18, paddingBottom: 6 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 4 }}>
           {/* Last 7 days, oldest first */}
           {grid.slice(-7).map((day) => (
             <View

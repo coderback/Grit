@@ -270,7 +270,7 @@ export function AddProductSheet({ barcode, mode = 'add', onDone, onClose }: AddP
                 placeholder="e.g. 1 bar"
                 placeholderTextColor={Colors.muted}
                 maxLength={120}
-                style={{ ...fieldStyle(), flex: 2 }}
+                style={{ ...fieldStyle(), flex: 2, minWidth: 0 }}
                 accessibilityLabel="Serving"
               />
               <SheetTextInput
@@ -279,7 +279,7 @@ export function AddProductSheet({ barcode, mode = 'add', onDone, onClose }: AddP
                 keyboardType="decimal-pad"
                 placeholder="g"
                 placeholderTextColor={Colors.muted}
-                style={{ ...fieldStyle(), flex: 1 }}
+                style={{ ...fieldStyle(), flex: 1, minWidth: 0 }}
                 accessibilityLabel="Serving weight in grams"
               />
             </View>

@@ -9,7 +9,7 @@ import Animated, {
   useSharedValue, useAnimatedStyle, withSpring, withDelay,
 } from 'react-native-reanimated';
 import { useChallenge, useDeleteChallenge, useLeaveChallenge } from '@/hooks/useChallenges';
-import { amount, daysLeftLabel, hasEnded } from '@/lib/challenges';
+import { amount, daysLeftLabel, hasEnded, measureName } from '@/lib/challenges';
 import { confirmAction } from '@/lib/confirm';
 import { useMe } from '@/hooks/useMe';
 import { ErrorNotice } from '@/components/ui/QueryStatus';
@@ -218,7 +218,9 @@ export default function ChallengeDetailScreen() {
         )}
 
         <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 12, textAlign: 'center' }}>
-          Progress comes from workouts logged between the start and end of the challenge.
+          {measureName(challenge.type) === 'steps'
+            ? 'Steps come from your health app and the activities you log, from the start to the end of the challenge.'
+            : 'Progress comes from workouts logged between the start and end of the challenge.'}
         </Text>
 
         {/* Share invite */}

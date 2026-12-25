@@ -45,7 +45,7 @@ export default function WorkoutDetailScreen() {
         ) : (
           <>
             <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 14 }}>
-              {new Date(w.startedAt).toLocaleString()} · {w.activityLog.durationMin} min · {w.setCount} sets · {Math.round(kgToUnit(w.volumeKg, unit))} {unit} moved
+              {new Date(w.startedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })} · {w.activityLog.durationMin} min · {w.setCount} sets · {Math.round(kgToUnit(w.volumeKg, unit))} {unit} moved
               {w.prCount ? ` · 🏆 ${w.prCount} PR${w.prCount > 1 ? 's' : ''}` : ''}
             </Text>
             {groups.map((g, i) => (

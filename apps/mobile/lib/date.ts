@@ -20,12 +20,13 @@ export function addDaysStr(date: string, days: number): string {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-/** "Today", "Yesterday", or e.g. "Mon 13 Oct". */
+/** "Today", "Yesterday", or e.g. "Mon 13 Oct", with the year if it isn't this one. */
 export function dayLabel(date: string, today: string = localDateStr()): string {
   if (date === today) return 'Today';
   if (date === addDaysStr(today, -1)) return 'Yesterday';
   const [y, m, d] = date.split('-').map(Number);
-  return `${WEEKDAYS[new Date(y, m - 1, d).getDay()]} ${d} ${MONTHS[m - 1]}`;
+  const label = `${WEEKDAYS[new Date(y, m - 1, d).getDay()]} ${d} ${MONTHS[m - 1]}`;
+  return date.slice(0, 4) === today.slice(0, 4) ? label : `${label} ${y}`;
 }
 
 /** "13 – 19 Oct" or "27 Oct – 2 Nov" for a Monday-to-Sunday week. */
