@@ -7,6 +7,7 @@ import { Colors } from '@/constants/colors';
 import { useExerciseHistory } from '@/hooks/useWorkouts';
 import { useMe } from '@/hooks/useMe';
 import { kgToUnit } from '@/lib/units';
+import { dayLabel } from '@/lib/date';
 import { ScreenHeader, Section } from '@/components/settings/SettingsUI';
 import { ExerciseSheet } from '@/components/exercises/ExerciseSheet';
 import { StrengthLevelLine } from '@/components/workout/StrengthLevelLine';
@@ -35,7 +36,7 @@ function Chart({ points, color, unit }: { points: { date: string; value: number 
       ))}
       <SvgText x={PAD} y={14} fill={Colors.muted} fontSize={11}>{`${max} ${unit}`}</SvgText>
       <SvgText x={PAD} y={H - 8} fill={Colors.muted} fontSize={11}>{`${min} ${unit}`}</SvgText>
-      <SvgText x={W - PAD} y={H - 8} fill={Colors.muted} fontSize={11} textAnchor="end">{points[points.length - 1].date.slice(5)}</SvgText>
+      <SvgText x={W - PAD} y={H - 8} fill={Colors.muted} fontSize={11} textAnchor="end">{dayLabel(points[points.length - 1].date)}</SvgText>
     </Svg>
   );
 }
@@ -117,7 +118,7 @@ export default function ExerciseHistoryScreen() {
             <Section title="Sessions">
               {data.sessions.map((s) => (
                 <View key={s.sessionId} style={{ paddingVertical: 8, borderBottomWidth: 1, borderColor: Colors.border, gap: 3 }}>
-                  <Text style={{ color: Colors.text, fontFamily: 'DMSans-Bold', fontSize: 14 }}>{s.date}</Text>
+                  <Text style={{ color: Colors.text, fontFamily: 'DMSans-Bold', fontSize: 14 }}>{dayLabel(s.date)}</Text>
                   <Text style={{ color: Colors.muted, fontFamily: 'JetBrainsMono-Regular', fontSize: 12 }}>
                     {s.sets
                       .map((x) => `${x.warmup ? 'W ' : ''}${x.durationSec ? `${x.durationSec}s` : x.weightKg ? `${kgToUnit(x.weightKg, unit)}×${x.reps}` : x.reps}${x.pr ? ' 🏆' : ''}`)

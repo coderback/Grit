@@ -10,6 +10,8 @@ describe('local dates', () => {
     expect(dayLabel('2026-11-04', '2026-11-04')).toBe('Today');
     expect(dayLabel('2026-11-03', '2026-11-04')).toBe('Yesterday');
     expect(dayLabel('2026-11-02', '2026-11-04')).toBe('Mon 2 Nov');
+    expect(dayLabel('2025-12-24', '2026-11-04')).toBe('Wed 24 Dec 2025');
+    expect(dayLabel('2026-12-31', '2027-01-01')).toBe('Yesterday');
   });
   it('finds the Monday and labels the week', () => {
     expect(weekStartStr('2026-11-08')).toBe('2026-11-02'); // Sunday

@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../../constants/colors';
 import { useOnboardingStore } from '../../stores/onboardingStore';
+import { kgToUnit, unitToKg } from '../../lib/units';
 import { weightLossAllowed } from '../../lib/safety';
 
 function ProgressBar({ step, total }: { step: number; total: number }) {
@@ -28,10 +29,13 @@ const GOALS: {
 ];
 
 export default function GoalScreen() {
-  const { primaryGoal, desiredWeightKg, weightKg, edScreen, set } = useOnboardingStore();
+  const { primaryGoal, desiredWeightKg, weightKg, weightUnit, edScreen, set } = useOnboardingStore();
   // After a "yes" to the eating-disorder question, no weight-loss goal
   const lossAllowed = weightLossAllowed(edScreen);
-  const [desired, setDesired] = useState(desiredWeightKg ? String(desiredWeightKg) : weightKg ? String(weightKg) : '');
+  const [desired, setDesired] = useState(() => {
+    const kg = desiredWeightKg ?? weightKg;
+    return kg ? String(kgToUnit(kg, weightUnit)) : '';
+  });
 
   const showDesired = primaryGoal && primaryGoal !== 'maintain';
   const isValid = !!primaryGoal && (!showDesired || (desired.trim() && !isNaN(parseFloat(desired))));
@@ -39,9 +43,12 @@ export default function GoalScreen() {
   function handleContinue() {
     set({
       primaryGoal: primaryGoal!,
-      desiredWeightKg: showDesired ? parseFloat(desired) : null,
+      desiredWeightKg: showDesired ? unitToKg(parseFloat(desired), weightUnit) : null,
+      // Maintaining has no pace to choose, so that step is skipped. This is
+      // only what Goals & Targets starts from if the goal changes later.
+      ...(showDesired ? {} : { pace: 'moderate' as const }),
     });
-    router.push('/onboarding/pace');
+    router.push(showDesired ? '/onboarding/pace' : '/onboarding/friction');
   }
 
   return (
@@ -130,7 +137,7 @@ export default function GoalScreen() {
               <TextInput
                 value={desired}
                 onChangeText={setDesired}
-                placeholder="65"
+                placeholder={weightUnit === 'lb' ? '143' : '65'}
                 placeholderTextColor={Colors.muted}
                 keyboardType="decimal-pad"
                 style={{
@@ -143,7 +150,7 @@ export default function GoalScreen() {
                 }}
               />
               <View style={{ backgroundColor: Colors.surface2, borderWidth: 1, borderColor: Colors.border, borderTopRightRadius: 14, borderBottomRightRadius: 14, paddingHorizontal: 14, paddingVertical: 14 }}>
-                <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 15 }}>kg</Text>
+                <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 15 }}>{weightUnit}</Text>
               </View>
             </View>
           </View>

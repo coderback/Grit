@@ -489,12 +489,14 @@ by the research in
   meal plans, regional launches) and Phase 12 "Biomarkers and partners".
 - Let the coach propose changes to the workout plan and habits for the
   user to approve, as it already does for calorie targets.
-- A real-device check of push alerts, photo picking and the keyboard in
-  sheets.
+- A real-device check of the camera, push alerts, photo picking and the
+  keyboard in sheets (sections 8–11 of `DEVICE_TESTING.md`).
 - Fuzzy user search once there are many users (`pg_trgm` is installed since
   Phase 7).
-- Commit `package-lock.json` (it's git-ignored today) so CI and Railway
-  install the same versions.
+- Have Railway install from the root `package-lock.json`, as CI and the
+  app builds do. It builds from `packages/backend` alone today, so it
+  installs the newest versions the ranges allow. It means building from the
+  repository root, which changes the service's settings.
 
 ## Needs the account owner
 

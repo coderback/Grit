@@ -305,12 +305,13 @@ export default function ProfileScreen() {
                   borderWidth: 1,
                   borderColor: `${s.color}30`,
                   paddingVertical: 10,
-                  paddingHorizontal: 12,
+                  paddingHorizontal: 6,
                   alignItems: 'center',
                 }}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 2, justifyContent: 'center' }}>
-                  <Text style={{ fontSize: 18, fontFamily: 'JetBrainsMono-Regular', color: s.color }}>{s.value}</Text>
+                  {/* Words ("Maintain") are smaller than numbers, to fit narrow phones */}
+                  <Text numberOfLines={1} style={{ fontSize: s.unit ? 18 : 15, fontFamily: 'JetBrainsMono-Regular', color: s.color }}>{s.value}</Text>
                   {!!s.unit && <Text style={{ fontSize: 10, color: s.color, fontFamily: 'DMSans-Regular' }}>{s.unit}</Text>}
                 </View>
                 <Text style={{ fontSize: 10, color: Colors.muted, fontFamily: 'DMSans-Regular', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 2 }}>

@@ -81,7 +81,7 @@ export default function ResetPasswordScreen() {
           <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 15, lineHeight: 21 }}>
             {status === 'checking' && 'Checking your reset link…'}
             {status === 'ready' && 'Choose a password with at least 8 characters.'}
-            {status === 'invalid' && `This reset link doesn't work${problem ? `: ${problem}` : ''}. Links expire after an hour and can only be used once.`}
+            {status === 'invalid' && `This reset link doesn't work${problem ? `: ${problem.replace(/\.$/, '')}` : ''}. Links expire after an hour and can only be used once.`}
           </Text>
         </View>
 

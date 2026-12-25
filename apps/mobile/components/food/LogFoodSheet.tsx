@@ -19,6 +19,7 @@ import { showToast } from '@/stores/toastStore';
 import { useHideTabBar } from '@/stores/uiStore';
 import { Colors } from '@/constants/colors';
 import { loggedAtFor } from '@/lib/date';
+import { mealForHour } from '@/lib/meals';
 import { notify } from '@/lib/confirm';
 import { portionGrams } from '@/lib/quickFoods';
 import {
@@ -59,7 +60,7 @@ export function LogFoodSheet({ food: given, initialMeal, date, onClose }: LogFoo
   const [checking, setChecking] = useState(false);
   const food = checked ?? given;
 
-  const [mealType, setMealType] = useState<MealType>(initialMeal ?? 'breakfast');
+  const [mealType, setMealType] = useState<MealType>(initialMeal ?? mealForHour(new Date().getHours()));
   const [qty, setQty] = useState('1');
 
   // Foods from the database carry nutrition per 100 g (or ml) plus servings
@@ -387,9 +388,9 @@ export function LogFoodSheet({ food: given, initialMeal, date, onClose }: LogFoo
           </View>
         )}
 
-        {/* Qty + meal type row */}
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          <View style={{ flex: 1 }}>
+        {/* Qty, then the meal on its own row so all four choices fit */}
+        <View style={{ gap: 16 }}>
+          <View>
             <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Medium', fontSize: 12, marginBottom: 6 }}>
               {qtyLabel}
             </Text>
@@ -412,17 +413,17 @@ export function LogFoodSheet({ food: given, initialMeal, date, onClose }: LogFoo
             />
           </View>
 
-          <View style={{ flex: 2 }}>
+          <View>
             <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Medium', fontSize: 12, marginBottom: 6 }}>
               Meal
             </Text>
-            <View style={{ flexDirection: 'row', gap: 6 }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {MEAL_TYPES.map((m) => (
                 <Pressable accessibilityRole="button" aria-selected={mealType === m}
                   key={m}
                   onPress={() => setMealType(m)}
                   style={{
-                    paddingHorizontal: 10,
+                    paddingHorizontal: 12,
                     paddingVertical: 8,
                     borderRadius: 999,
                     backgroundColor: mealType === m ? Colors.orange : Colors.surface2,
@@ -433,7 +434,7 @@ export function LogFoodSheet({ food: given, initialMeal, date, onClose }: LogFoo
                   <Text style={{
                     color: mealType === m ? '#fff' : Colors.muted,
                     fontFamily: 'DMSans-Medium',
-                    fontSize: 11,
+                    fontSize: 12,
                     textTransform: 'capitalize',
                   }}>
                     {m}

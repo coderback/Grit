@@ -26,7 +26,7 @@ import { FoodDbService, MIN_QUERY_LENGTH } from './food-db.service';
 import { round4 } from './food-record';
 import { normaliseBarcode } from './food-text';
 import { isNutrientCode, type NutrientSnapshot } from './nutrients';
-import { offRecord } from './off-product';
+import { brandName, offRecord } from './off-product';
 
 // Open Food Facts asks every client to identify itself and can be slow, so
 // requests carry a User-Agent and a timeout.
@@ -226,7 +226,7 @@ export class FoodService {
 
     return data.hits.map((hit) => ({
       ...hit,
-      brands: Array.isArray(hit.brands) ? hit.brands[0] : hit.brands,
+      brands: brandName(Array.isArray(hit.brands) ? hit.brands[0] : hit.brands),
     }));
   }
 
