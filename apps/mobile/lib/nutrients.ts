@@ -30,6 +30,9 @@ export interface DayNutrient {
   /** Share of the day's kcal whose logs have this nutrient */
   coverage: number;
   status: NutrientStatus;
+  /** Set when part of the amount is estimated: the whole amount's likely range */
+  low?: number;
+  high?: number;
   /** Up to 2 logged foods giving the most */
   sources: { name: string; amount: number }[];
 }
@@ -81,15 +84,28 @@ export function formatAmount(n: number): string {
   return String(Number(n.toPrecision(2)));
 }
 
-/** "9.4 / 18 mg", "1,840 / 2,300 mg max", or "9.4 mg" with no target. */
-export function amountText(n: Pick<DayNutrient, 'amount' | 'target' | 'unit' | 'kind'>): string {
-  if (n.target == null) return `${formatAmount(n.amount)} ${n.unit}`;
-  return `${formatAmount(n.amount)} / ${formatAmount(n.target)} ${n.unit}${n.kind === 'limit' ? ' max' : ''}`;
+/** Part of the amount was worked out from ingredients lists, not read off a label. */
+export function isEstimated(n: Pick<DayNutrient, 'low' | 'high'>): boolean {
+  return n.low != null && n.high != null;
 }
 
-/** "52%", or "" when there's no target. */
-export function percentText(percent: number | null): string {
-  return percent == null ? '' : `${Math.round(percent)}%`;
+/** "Partly estimated: likely 6.1 to 13 mg", or null when nothing was estimated. */
+export function estimateLine(n: Pick<DayNutrient, 'low' | 'high' | 'unit'>): string | null {
+  if (!isEstimated(n)) return null;
+  const [low, high] = [formatAmount(n.low!), formatAmount(n.high!)];
+  return `Partly estimated: likely ${low === high ? `about ${low}` : `${low} to ${high}`} ${n.unit}`;
+}
+
+/** "9.4 / 18 mg", "≈ 9.4 / 18 mg" when estimated, "1,840 / 2,300 mg max", or "9.4 mg" with no target. */
+export function amountText(n: Pick<DayNutrient, 'amount' | 'target' | 'unit' | 'kind' | 'low' | 'high'>): string {
+  const about = isEstimated(n) ? '≈ ' : '';
+  if (n.target == null) return `${about}${formatAmount(n.amount)} ${n.unit}`;
+  return `${about}${formatAmount(n.amount)} / ${formatAmount(n.target)} ${n.unit}${n.kind === 'limit' ? ' max' : ''}`;
+}
+
+/** "52%", "≈ 52%" when estimated, or "" when there's no target. */
+export function percentText(percent: number | null, estimated = false): string {
+  return percent == null ? '' : `${estimated ? '≈ ' : ''}${Math.round(percent)}%`;
 }
 
 /** How full the bar is, 0–1. */
@@ -128,7 +144,8 @@ export function nutrientA11yLabel(n: DayNutrient, inProgress = false): string {
     ? `${formatAmount(n.amount)} ${n.unit}`
     : `${formatAmount(n.amount)} of ${formatAmount(n.target)} ${n.unit}${n.kind === 'limit' ? ' limit' : ''}`;
   const tag = statusTag(n.status, inProgress);
-  return [`${n.name}: ${amount}`, percentText(n.percent), tag?.text.toLowerCase()].filter(Boolean).join(', ');
+  return [`${n.name}: ${isEstimated(n) ? 'about ' : ''}${amount}`, percentText(n.percent), tag?.text.toLowerCase(), estimateLine(n)?.toLowerCase()]
+    .filter(Boolean).join(', ');
 }
 
 /**

@@ -1,5 +1,5 @@
 import {
-  amountText, barFraction, barTone, coverageNote, formatAmount, lowDaysText, nutrientA11yLabel, nutrientSections,
+  amountText, barFraction, barTone, coverageNote, estimateLine, formatAmount, lowDaysText, nutrientA11yLabel, nutrientSections,
   percentText, sourcesLine, statusTag, type DayNutrient,
 } from '@/lib/nutrients';
 
@@ -30,6 +30,23 @@ describe('nutrient amounts', () => {
     expect(barFraction(52)).toBeCloseTo(0.52);
     expect(barFraction(140)).toBe(1);
     expect(barFraction(null)).toBe(0);
+  });
+});
+
+describe('estimated amounts', () => {
+  const guess = nutrient({ low: 6.1, high: 13, status: null });
+  it('are always marked, with their range', () => {
+    expect(amountText(guess)).toBe('≈ 9.4 / 18 mg');
+    expect(amountText({ ...guess, target: null })).toBe('≈ 9.4 mg');
+    expect(percentText(52, true)).toBe('≈ 52%');
+    expect(estimateLine(guess)).toBe('Partly estimated: likely 6.1 to 13 mg');
+    expect(estimateLine({ ...guess, low: 9.4, high: 9.4 })).toBe('Partly estimated: likely about 9.4 mg');
+    expect(nutrientA11yLabel(guess)).toBe(
+      'Iron: about 9.4 of 18 mg, 52%, not enough data, partly estimated: likely 6.1 to 13 mg',
+    );
+  });
+  it('leave known amounts alone', () => {
+    expect(estimateLine(nutrient({}))).toBeNull();
   });
 });
 

@@ -10,7 +10,7 @@ import { useNutrientsDay } from '@/hooks/useNutrients';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { addDaysStr, dayLabel, localDateStr } from '@/lib/date';
 import {
-  amountText, barFraction, barTone, coverageNote, nutrientA11yLabel, nutrientSections, percentText, sourcesLine, statusTag,
+  amountText, barFraction, barTone, coverageNote, estimateLine, isEstimated, nutrientA11yLabel, nutrientSections, percentText, sourcesLine, statusTag,
   type DayNutrient,
 } from '@/lib/nutrients';
 
@@ -23,7 +23,8 @@ function NutrientRow({ n, isToday, inProgress }: { n: DayNutrient; isToday: bool
   // Without enough data the bar stays grey, so nothing reads as low
   const fill = tone === 'muted' ? `${Colors.muted}60` : Colors[tone];
   const sources = sourcesLine(n, isToday);
-  const percent = percentText(n.percent);
+  const percent = percentText(n.percent, isEstimated(n));
+  const estimate = estimateLine(n);
   return (
     <View accessible accessibilityLabel={`${nutrientA11yLabel(n, inProgress)}${sources ? `. ${sources}` : ''}`} style={{ gap: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -45,6 +46,9 @@ function NutrientRow({ n, isToday, inProgress }: { n: DayNutrient; isToday: bool
         <View style={{ height: '100%', width: `${barFraction(n.percent) * 100}%`, backgroundColor: fill, borderRadius: 3 }} />
       </View>
       <Text style={{ color: Colors.muted, fontFamily: 'JetBrainsMono-Regular', fontSize: 11 }}>{amountText(n)}</Text>
+      {!!estimate && (
+        <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 12, lineHeight: 16 }}>{estimate}</Text>
+      )}
       {!!sources && (
         <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 12, lineHeight: 16 }}>{sources}</Text>
       )}
@@ -120,6 +124,11 @@ export default function NutrientsScreen() {
               {data.coverage < 0.995 && (
                 <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 12, lineHeight: 17 }}>
                   Vitamins and minerals come from foods in the food database. Foods typed in by hand and Smart log estimates aren't counted.
+                </Text>
+              )}
+              {data.nutrients.some(isEstimated) && (
+                <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 12, lineHeight: 17 }}>
+                  ≈ means part of it is estimated from ingredients lists, because the label leaves it out.
                 </Text>
               )}
               {inProgress ? (
