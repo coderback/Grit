@@ -51,7 +51,8 @@ Facebook SDK, PostHog and so on).
 
 - **Consent first (Apple guideline 5.1.2(i)):** a sheet explains that Smart
   log, the AI coach and workout plans send what the user types, says or
-  photographs, plus a summary of their logs for coach replies, to Microsoft's
+  photographs, plus a summary of their logs, habits and workout plan for
+  coach replies, to Microsoft's
   Azure OpenAI service. It asks before the first use.
 - **Enforced on the server:** without consent, `POST /food/parse`,
   `POST /ai/message` and `POST /workout-plan/generate` return
@@ -69,6 +70,13 @@ Facebook SDK, PostHog and so on).
   - never eating below the app's target, skipping meals or "earning" food;
   - crisis or eating-disorder language gets a warm reply pointing to
     emergency services, a helpline or a doctor, instead of coaching.
+- **Suggested changes need a yes:** the coach can offer changes to the workout
+  plan and habits, but only the user accepting a card makes one. The server
+  checks each offer: exercises come from a list that leaves out ones loading an
+  injury in the coach's notes or the message, sessions stay at 90 minutes or
+  less, and habits about restricting food, supplements, medicine or menstrual
+  cycles are refused, as are weighing and counting for users who answered yes
+  to the eating-disorder question (`ai/coach-suggestions.ts`).
 - **No storage at the model provider:** every call is sent with
   `store: false`.
 
@@ -163,7 +171,7 @@ alongside the main privacy policy.*
 **What consumer health data GRIT collects:**
 - **What you enter:** food and drinks, workouts, habits, weight, height, date
   of birth, sex, goals, your answer to the eating-disorder question, chats
-  with the AI coach, and the coach's notes about you.
+  with the AI coach, the changes it suggests, and its notes about you.
 - **From your phone's health app, if you connect it:** workouts (with heart
   rate and distance), steps, sleep, weight, heart rate variability, resting
   heart rate, breathing rate, sleeping temperature and VO2max; and, only if
