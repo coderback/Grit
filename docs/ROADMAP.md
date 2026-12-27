@@ -473,6 +473,23 @@ are retried nightly. The app needs a new build for the "Add it" flow.
   - Worked out when a product is scanned or added, so there's no migration or
     import. Products saved earlier don't get estimates.
 
+- **Coach suggestions** (built; needs a new app build to be seen): in chat, the
+  coach can offer changes to the workout plan and habits, as cards to accept
+  or decline. Nothing changes until the user accepts.
+  - Plan: swap, add or drop exercises, change sets or length, move a workout
+    or make a rest day. It can only use exercises that suit the user's
+    equipment, level and injuries, including one mentioned in that message.
+  - Habits: add, change or remove. Fasting, skipping meals, supplements,
+    medicine and cycle tracking are refused in code as well as in the
+    instructions; so are weighing and counting for anyone who answered yes to
+    the eating-disorder question.
+  - A card stops working if the plan or habit has changed since, or if a newer
+    plan suggestion replaces it.
+  - A plan's next session now follows the workout when days are moved or
+    dropped. Before, making an earlier day a rest day skipped one.
+  - Tried with the real AI on made-up users, about 100 chats. Older app
+    versions don't get suggestions, since they can't show the cards.
+
 Still planned (see [`PLAN_PHASES_5_TO_9.md`](./PLAN_PHASES_5_TO_9.md), shaped
 by the research in
 [`reports/GRIT health fitness nutrition moat.md`](../reports/GRIT%20health%20fitness%20nutrition%20moat.md)):
@@ -487,8 +504,6 @@ by the research in
   Phase 10 "Close the loop" (recovery view, Squads v2, mood check-ins, a
   GLP-1 companion), Phase 11 "Reach and revenue" (endurance and fuelling,
   meal plans, regional launches) and Phase 12 "Biomarkers and partners".
-- Let the coach propose changes to the workout plan and habits for the
-  user to approve, as it already does for calorie targets.
 - A real-device check of the camera, push alerts, photo picking and the
   keyboard in sheets (sections 8–11 of `DEVICE_TESTING.md`).
 - Fuzzy user search once there are many users (`pg_trgm` is installed since

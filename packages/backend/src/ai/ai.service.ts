@@ -26,6 +26,8 @@ import { macroTargets } from '../common/nutrition';
 import { assertAiConsent } from '../common/ai-consent';
 import { AdaptiveService } from '../progress/adaptive.service';
 import { WorkoutsService } from '../workouts/workouts.service';
+import type { Draft } from './coach-suggestions';
+import { SuggestionsService, type SuggestionView } from './suggestions.service';
 import { recoveryLines, summarizeMetrics } from '../health/health.service';
 import { CYCLE_METRICS } from '../health/heart-rate';
 import {
@@ -55,6 +57,21 @@ const FALLBACK_NUDGE = 'Keep showing up — consistency is the whole game.';
 const MEMORY_WAIT_MS = 5000;
 // Often-low nutrients named in the coach's context, at most
 const MAX_LOW_IN_CONTEXT = 5;
+// Model calls for one message, at most: tool calls, then the reply. Turning
+// its tools off for the last one makes it say it can't make changes.
+const MAX_ROUNDS = 4;
+// Used if the model can't write the reply that goes with a suggestion
+const SUGGESTION_ONLY_REPLY =
+  "Here's a change you could make. Nothing changes until you accept it.";
+const NO_SUGGESTION_REPLY =
+  "I couldn't turn that into a change you can accept. Try asking another way, or make it yourself on the Workout plan or Habits screen.";
+
+/** What one model response held besides its text. */
+interface ChatTurn {
+  calls: OpenAI.Responses.ResponseFunctionToolCall[];
+  output: OpenAI.Responses.ResponseInputItem[];
+  finished: boolean;
+}
 
 /**
  * The coach's line on vitamins, minerals and fibre over the last 7 days, or
@@ -86,6 +103,7 @@ export class AIService {
     @Inject(AI_MODEL) private model: string,
     private adaptive: AdaptiveService,
     private workouts: WorkoutsService,
+    private suggestions: SuggestionsService,
   ) {}
 
   private async resolveUser(supabaseId: string) {
@@ -361,7 +379,13 @@ Safety rules, which always apply:
     supabaseId: string,
     userMessage: string,
     offset: number,
-  ): AsyncGenerator<{ type: string; text?: string; items?: string[] }> {
+    canSuggest = false,
+  ): AsyncGenerator<{
+    type: string;
+    text?: string;
+    items?: string[];
+    suggestions?: SuggestionView[];
+  }> {
     const user = await this.resolveUser(supabaseId);
     assertAiConsent(user);
     await this.saveUserMessage(user.id, userMessage, offset);
@@ -380,48 +404,89 @@ Safety rules, which always apply:
     });
     history.reverse();
 
-    const context = await this.buildContext(user.id, offset);
-    const systemPrompt = this.getSystemPrompt(context);
+    const [context, suggest] = await Promise.all([
+      this.buildContext(user.id, offset),
+      canSuggest ? this.suggestions.prepare(user, userMessage) : null,
+    ]);
+    const systemPrompt = [this.getSystemPrompt(context), suggest?.instructions]
+      .filter(Boolean)
+      .join('\n\n');
 
     const messages = history.map((m) => ({
       role: m.role as 'user' | 'assistant',
       content: m.content,
     }));
 
-    let fullResponse = '';
-
-    const stream = await this.openai.responses.create({
+    const request = {
       model: this.model,
       instructions: systemPrompt,
-      input: messages,
       // Reasoning tokens count toward this cap, so leave headroom beyond the visible reply
-      max_output_tokens: 4096,
-      reasoning: { effort: 'low' },
+      max_output_tokens: suggest ? 8000 : 4096,
+      reasoning: { effort: 'low' as const },
       store: false,
-      stream: true,
-    });
+      stream: true as const,
+      ...(suggest
+        ? {
+            tools: suggest.tools,
+            // Nothing is stored at the provider, so its reasoning has to come
+            // back with the tool results for it to carry on from
+            include: ['reasoning.encrypted_content' as const],
+          }
+        : {}),
+    };
 
+    let fullResponse = '';
     let finished = false;
-    for await (const event of stream) {
-      if (event.type === 'response.output_text.delta') {
-        fullResponse += event.delta;
-        yield { type: 'delta', text: event.delta };
-      } else if (
-        event.type === 'response.completed' ||
-        event.type === 'response.incomplete'
-      ) {
-        finished = true;
-      } else if (event.type === 'response.failed') {
-        throw new Error(event.response.error?.message ?? 'AI response failed');
-      } else if (event.type === 'error') {
-        throw new Error(event.message);
+    const input: OpenAI.Responses.ResponseInputItem[] = [...messages];
+    const drafts: Draft[] = [];
+    // The model stops once it calls a tool. Tell it what can be offered, so
+    // it can write the reply that goes with the card or say why there's none.
+    // It may also add a change it missed, or fix one that was refused.
+    for (let round = 0; round < MAX_ROUNDS; round++) {
+      const turn: ChatTurn = { calls: [], output: [], finished: false };
+      let wrote = false;
+      try {
+        for await (const delta of this.streamTurn(
+          { ...request, input },
+          turn,
+        )) {
+          const text = !wrote && fullResponse ? `\n\n${delta}` : delta;
+          wrote = true;
+          fullResponse += text;
+          yield { type: 'delta', text };
+        }
+      } catch (err) {
+        if (round === 0) throw err;
+        this.logger.warn(
+          `Reply after a suggestion failed: ${(err as Error).message}`,
+        );
+        break;
       }
+      finished ||= turn.finished;
+      if (!suggest || !turn.calls.length) break;
+
+      const read = this.suggestions.read(turn.calls, suggest.ctx, drafts);
+      drafts.push(...read.drafts);
+      // A reply that came with a change that's fine needs nothing more
+      if (wrote && read.drafts.length === turn.calls.length) break;
+      input.push(...turn.output, ...read.results);
+    }
+    if (!fullResponse.trim() && suggest) {
+      const text = drafts.length ? SUGGESTION_ONLY_REPLY : NO_SUGGESTION_REPLY;
+      fullResponse = text;
+      yield { type: 'delta', text };
     }
 
     if (fullResponse) {
-      await this.prisma.aIMessage.create({
+      const reply = await this.prisma.aIMessage.create({
         data: { userId: user.id, role: 'assistant', content: fullResponse },
       });
+      if (drafts.length) {
+        yield {
+          type: 'suggestions',
+          suggestions: await this.suggestions.save(reply, drafts),
+        };
+      }
     }
 
     // Tell the app what was noted, if the notes are ready by now
@@ -431,6 +496,32 @@ Safety rules, which always apply:
     ]);
     if (noted.length) yield { type: 'remembered', items: noted };
     if (finished) yield { type: 'done' };
+  }
+
+  /** One streamed model response: yields its text, and fills in the rest. */
+  private async *streamTurn(
+    request: OpenAI.Responses.ResponseCreateParamsStreaming,
+    turn: ChatTurn,
+  ): AsyncGenerator<string> {
+    const stream = await this.openai.responses.create(request);
+    for await (const event of stream) {
+      if (event.type === 'response.output_text.delta') {
+        yield event.delta;
+      } else if (event.type === 'response.output_item.done') {
+        // Everything it produced, in order, for a follow-up turn
+        turn.output.push(event.item as OpenAI.Responses.ResponseInputItem);
+        if (event.item.type === 'function_call') turn.calls.push(event.item);
+      } else if (
+        event.type === 'response.completed' ||
+        event.type === 'response.incomplete'
+      ) {
+        turn.finished = true;
+      } else if (event.type === 'response.failed') {
+        throw new Error(event.response.error?.message ?? 'AI response failed');
+      } else if (event.type === 'error') {
+        throw new Error(event.message);
+      }
+    }
   }
 
   /**
@@ -537,7 +628,14 @@ Safety rules, which always apply:
       take: 50,
       select: { id: true, role: true, content: true, createdAt: true },
     });
-    return messages.reverse();
+    const suggested = await this.suggestions.forMessages(
+      user.id,
+      messages.map((m) => m.id),
+    );
+    return messages.reverse().map((m) => ({
+      ...m,
+      suggestions: suggested.get(m.id) ?? [],
+    }));
   }
 
   async getNudge(supabaseId: string, offset: number): Promise<string> {

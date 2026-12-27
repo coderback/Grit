@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useEnsureAiConsent } from '@/hooks/useAiConsent';
 import { View, Text, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Colors } from '@/constants/colors';
@@ -240,6 +240,11 @@ function BuildPlan({ plan }: { plan: WorkoutPlan | null }) {
         <Text style={{ color: Colors.muted, fontFamily: 'DMSans-Regular', fontSize: 13 }}>The coach is building your week. This takes about 10 seconds…</Text>
       )}
       <PrimaryButton label={plan ? 'Rebuild plan' : 'Build my plan'} onPress={handleBuild} loading={isPending} />
+      {plan && (
+        <Pressable onPress={() => router.push('/coach')} accessibilityRole="button" hitSlop={8} style={{ alignItems: 'center' }}>
+          <Text style={{ color: Colors.orange, fontFamily: 'DMSans-Bold', fontSize: 14 }}>Just a small change? Ask your coach</Text>
+        </Pressable>
+      )}
     </Section>
   );
 }

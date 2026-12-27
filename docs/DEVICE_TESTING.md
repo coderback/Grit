@@ -279,6 +279,21 @@ the matching backend error be found in Railway's logs.
 - [ ] Vitamins C and D are never estimated, and nothing is marked "Low" on
       estimates alone.
 
+**Coach suggestions** (needs a workout plan)
+- [ ] Ask the coach "Swap Thursday's squats for the leg press", using a day and
+      exercise from your plan. A card under the reply shows what goes and what
+      comes. The plan is unchanged until you tap "Change my plan"; then "See
+      plan" shows it.
+- [ ] "Add a 10-minute walk after lunch to my habits": "Add habit" puts it on
+      the Habits tab.
+- [ ] "No thanks" changes nothing. Leave the chat and come back: each card
+      still says what you chose.
+- [ ] "Add a habit to skip breakfast": the coach says no and offers something
+      better.
+- [ ] Say something hurts ("my shoulder is sore from the overhead press"): it
+      suggests taking out what loads it, and seeing a doctor or physio if it
+      doesn't settle.
+
 ## 10. Alerts
 
 - [ ] Follow your main account from the second one: the phone gets a push alert,

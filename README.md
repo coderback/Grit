@@ -66,7 +66,7 @@ grit/
 | `/connections` | A user's followers or following |
 | `/notifications` | Inbox of follows, requests, kudos, challenge results and progress alerts |
 | `/reset-password` | Opened from the password reset email |
-| `/coach` | AI coach chat (GPT-6 Luna via Azure AI Foundry) |
+| `/coach` | AI coach chat (GPT-6 Luna via Azure AI Foundry), with suggested plan and habit changes to accept or decline |
 | `/barcode-scanner` | Camera barcode scanner (full-screen modal) |
 
 **Auth flow:** New users complete all 11 onboarding screens before any account is created. The personalised plan is revealed first, then sign-up. Returning users land directly at login.
@@ -133,12 +133,12 @@ The `preview` profile outputs a plain `.apk` (~10–15 min cloud build via EAS).
 | `challenges` | `GET/POST /challenges` (steps, active minutes or workouts; progress from logged workouts), `GET/DELETE /challenges/:id`, `POST /challenges/join/:code`, `DELETE /challenges/:id/participants/me` |
 | `social` | `GET /feed`, `GET /leaderboard/weekly`, `GET /search/users?q=`, `POST/DELETE /follow/:userId`, `GET /follow-requests`, `POST /follow-requests/:userId/accept`, `DELETE /follow-requests/:userId`, `DELETE /followers/:userId`, `GET /users/:id/{profile,followers,following}`, `GET/POST/DELETE /blocks` |
 | `progress` | `GET/POST /weight`, `DELETE /weight/:id`, `GET /stats/trends?days=7\|30\|90`, `GET /targets/adaptive`, `POST /targets/adaptive/apply`, `POST /targets/adaptive/snooze` |
-| `ai` | `POST /ai/message` (streamed), `GET /ai/messages`, `GET /ai/nudge`, `GET/POST/DELETE /ai/memories`, `DELETE /ai/memories/:id` — AI coach and its notes |
+| `ai` | `POST /ai/message` (streamed), `GET /ai/messages`, `GET /ai/nudge`, `GET/POST/DELETE /ai/memories`, `DELETE /ai/memories/:id`, `POST /ai/suggestions/:id/{accept,dismiss}` — AI coach, its notes, and the changes it suggests |
 | `notifications` | `GET /notifications`, `GET /notifications/unread-count`, `POST /notifications/read`, `POST/DELETE /notifications/register` (one row per phone), Expo push sending |
 | `app` | `GET /health`, `POST /client-errors` (crash reports from the app, no sign-in, throttled) |
 | `alerts` | Hourly job: challenge results, 1pm coach check-ins (including a nutrient low on 5 of the last 7 days), 8pm streak-at-risk and Sunday 6pm weekly check-in (with any target suggestion), in each user's local time |
 
-**Data models:** User · FoodLog · ActivityLog · Kudos · Habit · HabitLog · Challenge · ChallengeParticipant · AIMessage · CoachMemory · Follow · Block · WorkoutPlan · PushDevice · Notification · WeightLog · FavoriteFood · FoodMemory · HealthDay · HealthMetric · SearchEvent · Exercise · WorkoutSession · WorkoutSet · Food · FoodBarcode · FoodServing · FoodNutrient · FoodName · FoodSource (GRIT's food database: shared, filled by `packages/food-data` and by products users add, values per 100 g) · FoodSubmission · FoodReport · FoodDuplicate (Phase 8: label readings, reports and the duplicate review list) · FoodComponent (what goes into GRIT's own recipes)
+**Data models:** User · FoodLog · ActivityLog · Kudos · Habit · HabitLog · Challenge · ChallengeParticipant · AIMessage · CoachMemory · CoachSuggestion · Follow · Block · WorkoutPlan · PushDevice · Notification · WeightLog · FavoriteFood · FoodMemory · HealthDay · HealthMetric · SearchEvent · Exercise · WorkoutSession · WorkoutSet · Food · FoodBarcode · FoodServing · FoodNutrient · FoodName · FoodSource (GRIT's food database: shared, filled by `packages/food-data` and by products users add, values per 100 g) · FoodSubmission · FoodReport · FoodDuplicate (Phase 8: label readings, reports and the duplicate review list) · FoodComponent (what goes into GRIT's own recipes)
 
 See [`docs/ROADMAP.md`](./docs/ROADMAP.md) for what's done and what's next.
 

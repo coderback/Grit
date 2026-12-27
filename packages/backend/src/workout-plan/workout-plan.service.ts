@@ -16,6 +16,7 @@ import { ExercisesService } from '../exercises/exercises.service';
 import { ACTIVITY_TYPES } from '../activity/activity.constants';
 import { AI_MODEL } from '../ai/azure-openai';
 import { AIM_LABELS, FRICTION_LABELS } from '../ai/profile-labels';
+import { nextSessionAfter, trainingCount } from './plan-changes';
 import { defaultDaysPerWeek, normalizePlanDays } from './plan-days';
 import {
   WEEKDAYS,
@@ -294,12 +295,9 @@ ${library.map((e) => `- ${e.id}: ${e.name} (${e.equipment.join('/')}${e.pattern 
       where: { id: plan.id },
       data: {
         days: days as unknown as Prisma.InputJsonValue,
-        daysPerWeek: days.filter((d) => !d.rest).length,
-        // Still a session that exists after a day is made a rest day
-        nextSession: Math.min(
-          plan.nextSession,
-          Math.max(1, days.filter((d) => !d.rest).length),
-        ),
+        daysPerWeek: trainingCount(days),
+        // The workout that was next stays next as sessions are renumbered
+        nextSession: nextSessionAfter(current, days, plan.nextSession),
       },
     });
   }

@@ -6,6 +6,7 @@ import { WeightService } from '../progress/weight.service';
 import { AdaptiveService } from '../progress/adaptive.service';
 import { TrendsService } from '../progress/trends.service';
 import { AIService } from '../ai/ai.service';
+import type { SuggestionsService } from '../ai/suggestions.service';
 import { MealParseService } from '../meal-parse/meal-parse.service';
 import type { FoodService } from '../food/food.service';
 import type { WorkoutsService } from '../workouts/workouts.service';
@@ -34,7 +35,14 @@ describe('Safety and consent (database)', () => {
 
   it('refuses AI features without consent, and allows them after', async () => {
     const u = await db.user({ aiConsent: false });
-    const ai = new AIService(db.prisma, noModel, 'test', adaptive, noWorkouts);
+    const ai = new AIService(
+      db.prisma,
+      noModel,
+      'test',
+      adaptive,
+      noWorkouts,
+      {} as SuggestionsService,
+    );
     const meals = new MealParseService(
       db.prisma,
       {} as FoodService,
