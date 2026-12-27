@@ -92,6 +92,7 @@ model User {
   aiMessages        AIMessage[]
   searchEvents      SearchEvent[]
   coachMemories     CoachMemory[]
+  coachSuggestions  CoachSuggestion[]
   kudosGiven        Kudos[]
   workoutPlan       WorkoutPlan?
   blocking          Block[]                @relation("blocker")
@@ -307,10 +308,35 @@ model AIMessage {
   content   String
   createdAt DateTime @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  suggestions CoachSuggestion[]
 
   @@index([userId, createdAt])
   @@map("ai_messages")
+}
+
+// A change to the workout plan or habits the coach offered with a reply.
+// Nothing changes until the user accepts it.
+model CoachSuggestion {
+  id        String    @id @default(cuid())
+  userId    String
+  messageId String
+  // plan | habit
+  kind      String
+  reason    String
+  // What it changes, and how that looked before: see ai/coach-suggestions.ts
+  payload   Json
+  // open | accepted | dismissed | replaced (by a newer one for the plan)
+  status    String    @default("open")
+  createdAt DateTime  @default(now())
+  decidedAt DateTime?
+
+  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message AIMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([messageId])
+  @@map("coach_suggestions")
 }
 
 // Lasting facts the coach has learned about the user (an injury, foods they

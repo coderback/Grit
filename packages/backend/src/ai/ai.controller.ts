@@ -12,13 +12,17 @@ import type { Response } from 'express';
 import { AuthGuard } from '../auth/auth.guard';
 import { CurrentUser } from '../common/current-user.decorator';
 import { AIService } from './ai.service';
+import { SuggestionsService } from './suggestions.service';
 import { AddMemoryDto, SendMessageDto } from './ai.dto';
 import { UtcOffset } from '../common/utc-offset.decorator';
 
 @Controller('ai')
 @UseGuards(AuthGuard)
 export class AIController {
-  constructor(private ai: AIService) {}
+  constructor(
+    private ai: AIService,
+    private suggestions: SuggestionsService,
+  ) {}
 
   @Post('message')
   async streamMessage(
@@ -39,6 +43,7 @@ export class AIController {
         user.supabaseId,
         body.message,
         offset,
+        body.suggestions,
       )) {
         res.write(`data: ${JSON.stringify(chunk)}\n\n`);
       }
@@ -64,6 +69,21 @@ export class AIController {
   ) {
     const nudge = await this.ai.getNudge(user.supabaseId, offset);
     return { nudge };
+  }
+
+  // ── Changes the coach suggested ───────────────────────────────────────────
+
+  @Post('suggestions/:id/accept')
+  accept(@CurrentUser() user: { supabaseId: string }, @Param('id') id: string) {
+    return this.suggestions.accept(user.supabaseId, id);
+  }
+
+  @Post('suggestions/:id/dismiss')
+  dismiss(
+    @CurrentUser() user: { supabaseId: string },
+    @Param('id') id: string,
+  ) {
+    return this.suggestions.dismiss(user.supabaseId, id);
   }
 
   // ── What the coach remembers ──────────────────────────────────────────────

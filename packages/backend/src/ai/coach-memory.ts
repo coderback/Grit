@@ -42,7 +42,7 @@ Read the person's latest message. Return:
 - add: new lasting facts worth remembering for future coaching: injuries or health conditions, foods they avoid, dislike or are allergic to, foods they love, their schedule or when they can train, equipment they have, how they like to be coached, life context (shift work, new baby, training for an event). Write each as a short third-person note under 15 words, e.g. "Has a sore left knee; avoid jumping" or "Trains before work, around 6am".
 - remove: ids of notes the message makes wrong or out of date (e.g. the knee has healed). If a fact changed, remove the old note and add the new one.
 
-Don't note today's numbers, meals or workouts (the app tracks those), passing moods, questions, or anything already in the notes. Never note anything about periods, menstrual cycles, ovulation or fertility. Most messages contain nothing new: then return empty lists.`;
+Don't note today's numbers, meals or workouts (the app tracks those), passing moods, questions, or anything already in the notes. Don't note requests to change their workout plan or habits (move, swap, add, remove, shorten), and never note such a change as made: the app handles those. Do note the lasting reason behind one if they give it, such as a sore knee or a day they can't train. Never note anything about periods, menstrual cycles, ovulation or fertility. Most messages contain nothing new: then return empty lists.`;
 }
 
 const key = (text: string) =>
