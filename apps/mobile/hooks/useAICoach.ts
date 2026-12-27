@@ -4,11 +4,30 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetch } from 'expo/fetch';
 import { api, authHeaders } from '@/lib/api';
 
+/** One line of a suggested change: what goes, comes or changes. */
+export interface ChangeLine {
+  op: 'add' | 'remove' | 'change';
+  text: string;
+}
+
+/** A change to the plan or a habit the coach offered; nothing changes until it's accepted. */
+export interface CoachSuggestion {
+  id: string;
+  kind: 'plan' | 'habit';
+  action: 'add' | 'change' | 'remove';
+  /** outdated: the plan or habit has changed since; replaced: by a newer suggestion */
+  status: 'open' | 'accepted' | 'dismissed' | 'replaced' | 'outdated';
+  title: string;
+  reason: string;
+  changes: { label: string; lines: ChangeLine[] }[];
+}
+
 export interface AIMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   createdAt: string;
+  suggestions?: CoachSuggestion[];
 }
 
 /** Pull the `message` out of a Nest JSON error body, if that's what we got. */
@@ -55,6 +74,8 @@ export function useStreamMessage() {
       onError: (err: string) => void,
       /** Notes the coach took from this message, to remember next time */
       onRemembered?: (items: string[]) => void,
+      /** Changes offered with the reply */
+      onSuggestions?: (items: CoachSuggestion[]) => void,
     ) => {
       setIsStreaming(true);
 
@@ -71,7 +92,7 @@ export function useStreamMessage() {
         const response = await fetch(`${baseUrl}/ai/message`, {
           method: 'POST',
           headers: { ...headers, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message }),
+          body: JSON.stringify({ message, suggestions: true }),
         });
 
         if (!response.ok) {
@@ -103,12 +124,14 @@ export function useStreamMessage() {
             if (!raw) continue;
 
             try {
-              const chunk = JSON.parse(raw) as { type: string; text?: string; error?: string; items?: string[] };
+              const chunk = JSON.parse(raw) as { type: string; text?: string; error?: string; items?: string[]; suggestions?: CoachSuggestion[] };
               if (chunk.type === 'delta' && chunk.text) {
                 onChunk(chunk.text);
               } else if (chunk.type === 'remembered' && chunk.items?.length) {
                 qc.invalidateQueries({ queryKey: ['coach-memories'] });
                 onRemembered?.(chunk.items);
+              } else if (chunk.type === 'suggestions' && chunk.suggestions?.length) {
+                onSuggestions?.(chunk.suggestions);
               } else if (chunk.type === 'done') {
                 onDone();
               } else if (chunk.type === 'error') {
@@ -132,6 +155,20 @@ export function useStreamMessage() {
   );
 
   return { sendMessage, isStreaming };
+}
+
+/** Accepts or declines a suggested change, then refreshes what it changed. */
+export function useDecideSuggestion() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, accept }: { id: string; accept: boolean }) =>
+      api.post<CoachSuggestion>(`/ai/suggestions/${id}/${accept ? 'accept' : 'dismiss'}`).then((r) => r.data),
+    // The chat too: accepting one can put others out of date
+    onSettled: (_data, _err, { accept }) => {
+      const keys = accept ? ['ai-messages', 'workout-plan', 'habits', 'habit-streaks'] : ['ai-messages'];
+      for (const key of keys) qc.invalidateQueries({ queryKey: [key] });
+    },
+  });
 }
 
 export interface CoachMemory {

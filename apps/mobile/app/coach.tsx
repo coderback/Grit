@@ -6,11 +6,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
-import { useAIMessages, useStreamMessage } from '@/hooks/useAICoach';
+import { useAIMessages, useStreamMessage, type CoachSuggestion } from '@/hooks/useAICoach';
 import { useEnsureAiConsent } from '@/hooks/useAiConsent';
 import { useMe } from '@/hooks/useMe';
 import { ErrorNotice } from '@/components/ui/QueryStatus';
 import { ChatBubble } from '@/components/coach/ChatBubble';
+import { SuggestionCard } from '@/components/coach/SuggestionCard';
 import { Colors } from '@/constants/colors';
 
 interface LocalMessage {
@@ -18,6 +19,7 @@ interface LocalMessage {
   /** note: what the coach just took down to remember */
   role: 'user' | 'assistant' | 'note';
   content: string;
+  suggestions?: CoachSuggestion[];
 }
 
 export default function CoachScreen() {
@@ -29,6 +31,9 @@ export default function CoachScreen() {
   const [streamingContent, setStreamingContent] = useState('');
   const scrollRef = useRef<ScrollView>(null);
   const pendingNote = useRef<string | null>(null);
+  const pendingSuggestions = useRef<CoachSuggestion[]>([]);
+  // How each suggestion stands now, from the server: accepting one can replace or outdate others
+  const latest = new Map(history?.flatMap((m) => m.suggestions ?? []).map((s) => [s.id, s]));
   const ensureAiConsent = useEnsureAiConsent();
   const { data: me } = useMe();
 
@@ -47,7 +52,7 @@ export default function CoachScreen() {
   // Sync history into local messages once loaded
   useEffect(() => {
     if (history && localMessages.length === 0) {
-      setLocalMessages(history.map((m) => ({ id: m.id, role: m.role, content: m.content })));
+      setLocalMessages(history.map((m) => ({ id: m.id, role: m.role, content: m.content, suggestions: m.suggestions })));
     }
   }, [history]);
 
@@ -78,11 +83,13 @@ export default function CoachScreen() {
         // Any note the coach took shows under its reply
         const note = pendingNote.current;
         pendingNote.current = null;
+        const suggestions = pendingSuggestions.current;
+        pendingSuggestions.current = [];
         setStreamingContent((prev) => {
           const now = Date.now();
           setLocalMessages((msgs) => [
             ...msgs,
-            ...(prev ? [{ id: `local-a-${now}`, role: 'assistant' as const, content: prev }] : []),
+            ...(prev ? [{ id: `local-a-${now}`, role: 'assistant' as const, content: prev, suggestions }] : []),
             ...(note ? [{ id: `local-n-${now}`, role: 'note' as const, content: note }] : []),
           ]);
           return '';
@@ -97,6 +104,9 @@ export default function CoachScreen() {
       },
       (items) => {
         pendingNote.current = items.join(' · ');
+      },
+      (items) => {
+        pendingSuggestions.current = items;
       },
     );
   }
@@ -177,7 +187,7 @@ export default function CoachScreen() {
                 color: Colors.muted, fontFamily: 'DMSans-Regular',
                 fontSize: 14, textAlign: 'center', lineHeight: 22,
               }}>
-                Ask me anything about your nutrition, activity, or habits. I can see your logs. I'm an AI, not a doctor or dietitian, so I can make mistakes.
+                Ask me anything about your nutrition, activity, or habits. I can see your logs, and suggest changes to your workout plan and habits for you to accept. I'm an AI, not a doctor or dietitian, so I can make mistakes.
               </Text>
             </View>
           ) : (
@@ -195,7 +205,10 @@ export default function CoachScreen() {
                   </Text>
                 </Pressable>
               ) : (
-                <ChatBubble key={msg.id} message={{ ...msg, role: msg.role }} />
+                <React.Fragment key={msg.id}>
+                  <ChatBubble message={{ ...msg, role: msg.role }} />
+                  {msg.suggestions?.map((s) => <SuggestionCard key={s.id} suggestion={latest.get(s.id) ?? s} />)}
+                </React.Fragment>
               ),
             )
           )}
